@@ -126,7 +126,7 @@ function renderCards() {
 
 // ---------- step 3 ----------
 function initForces() {
-  $("forces").innerHTML = FORCES.map((f) => `<div class="force"><b>${f.name} <span class="tag" id="fv_${f.id}">${S.forces[f.id]} of 5</span></b>
+  $("forces").innerHTML = FORCES.map((f) => `<div class="force"><b>${f.q} <span class="tag" id="fv_${f.id}">${S.forces[f.id]} of 5</span></b><div class="tag">${f.name}</div>
     <input type="range" min="1" max="5" step="1" id="f_${f.id}" value="${S.forces[f.id]}">
     <div class="ends"><span>${f.low}</span><span>${f.high}</span></div></div>`).join("");
   FORCES.forEach((f) => $("f_" + f.id).addEventListener("input", (e) => { S.forces[f.id] = +e.target.value; save(); renderAll(); }));
@@ -215,8 +215,8 @@ function drawCurve() {
 }
 function initRogers() {
   $("rogers").innerHTML = ROGERS.map((r) => r.id === "compatibility"
-    ? `<div class="force"><b>${r.name}</b><div class="tag">${r.q}</div><div id="compVal"></div></div>`
-    : `<div class="force"><b>${r.name} <span class="tag" id="rv_${r.id}">${S.rogers[r.id]} of 5</span></b><div class="tag">${r.q}</div><input type="range" min="1" max="5" id="r_${r.id}" value="${S.rogers[r.id]}"></div>`).join("");
+    ? `<div id="compVal" class="hidden"></div>`
+    : `<div class="force"><b>${r.q} <span class="tag" id="rv_${r.id}">${S.rogers[r.id]} of 5</span></b><div class="tag">${r.name}</div><input type="range" min="1" max="5" id="r_${r.id}" value="${S.rogers[r.id]}"></div>`).join("");
   ROGERS.filter((r) => r.id !== "compatibility").forEach((r) => $("r_" + r.id).addEventListener("input", (e) => { S.rogers[r.id] = +e.target.value; save(); renderAll(); }));
   ["budget", "weeks", "targetWeek", "stopRule"].forEach((id) => {
     $(id).value = S[id];
@@ -322,6 +322,7 @@ Please: 1) check if any of these culture or legal facts are wrong or out of date
 
 // ---------- nav ----------
 function go(n) {
+  if (!$("step" + n)) n = 1;
   S.step = n; save();
   document.querySelectorAll(".step").forEach((s) => s.classList.add("hidden"));
   $("step" + n).classList.remove("hidden");

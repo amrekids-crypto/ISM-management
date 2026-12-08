@@ -42,6 +42,8 @@ Steps in the app: 1 Setup → 2 Culture check (PESTEL tags) → 3 Five Forces + 
 
 | Claude agent 1 | 18 more countries (EE, FI, SE, NO, GB, FR, NL, ES, IT, IE, UA, CN, KR, IN, CA, AU, SG, TR), all 18 rows. To check: 2025 wage figures for GB, FR, NL, ES, IE, UA, KR, CA, AU | data-more.js | 07:42 UTC |
 
+| Claude (session A) | Questionnaire first (3 screens: about you, market, plan), one result page at the end; Five Forces and Rogers sliders written as questions | index.html, app.js, data.js, README.md | 07:50 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.

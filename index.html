@@ -14,20 +14,18 @@
 </header>
 
 <nav class="steps" id="steps" aria-label="Steps">
-  <button data-step="1" class="active">1 Your plan</button>
-  <button data-step="2">2 Culture</button>
-  <button data-step="3">3 Market</button>
-  <button data-step="4">4 Strategy</button>
-  <button data-step="5">5 Test</button>
-  <button data-step="6">Result</button>
+  <button data-step="1" class="active">1 About you</button>
+  <button data-step="2">2 The market</button>
+  <button data-step="3">3 Your plan</button>
+  <button data-step="4">Your result</button>
 </nav>
 
 <main>
-  <!-- STEP 1 -->
+  <!-- Q1 -->
   <section class="step" id="step1">
-    <p class="stepno">Step 1 of 5</p>
+    <p class="stepno">Question 1 of 3</p>
     <h1>Where do you want to sell next?</h1>
-    <p class="lead">For young Baltic start-ups choosing their first foreign market. Tell us where you are, where you want to go and what you sell, and we check the choice before you spend money.</p>
+    <p class="lead">For young Baltic start-ups choosing their first foreign market. Answer three short screens, and at the end you get a result built for your company.</p>
     <div class="grid2">
       <label>Your home country<select id="home"></select></label>
       <label>Target country<select id="target"></select></label>
@@ -42,79 +40,80 @@
         <option value="competitor">A competitor went there</option>
       </select>
     </label>
-    <h3>Your strengths</h3>
-    <p class="hint">Tap all that are true. They feed the SWOT in step 4.</p>
+    <h3>What are you good at?</h3>
+    <p class="hint">Tap all that are true.</p>
     <div class="chips" id="strengths"></div>
-    <h3>Your weaknesses</h3>
+    <h3>What holds you back?</h3>
     <div class="chips" id="weaknesses"></div>
-    <div class="navrow"><button class="next" data-go="2">Check the culture</button></div>
+    <div class="navrow"><button class="next" data-go="2">Next: the market</button></div>
   </section>
 
-  <!-- STEP 2 -->
+  <!-- Q2 -->
   <section class="step hidden" id="step2">
-    <p class="stepno">Step 2 of 5</p>
-    <h1>Culture check</h1>
-    <p class="lead">Each row puts what is normal at home next to what is normal in the target country. Untick an area to leave it out of the score.</p>
-    <div class="chips" id="cats"></div>
-    <div class="legend"><span class="g">Acceptable</span><span class="y">Risky, adapt</span><span class="r">Not acceptable as is</span></div>
-    <div id="cards"></div>
-    <div class="scorebox" id="cultureScore"></div>
-    <div class="navrow"><button class="next back" data-go="1">Back</button><button class="next" data-go="3">Rate the market</button></div>
-  </section>
-
-  <!-- STEP 3 -->
-  <section class="step hidden" id="step3">
-    <p class="stepno">Step 3 of 5</p>
-    <h1>Market check</h1>
-    <p class="lead">Rate how hard it is to make money in the target market, then see how the culture rows add up by PESTEL area.</p>
-    <h2>Porter's Five Forces</h2>
-    <p class="hint">Left means the force is weak, which is good for you. Right means it is strong.</p>
+    <p class="stepno">Question 2 of 3</p>
+    <h1>What is the market like?</h1>
+    <p class="lead">Your best guess is fine. Move each slider; 3 means "average" or "I don't know".</p>
+    <h2>Competition (Porter's Five Forces)</h2>
     <div id="forces"></div>
-    <div class="scorebox" id="marketScore"></div>
-    <h2>PESTEL from your culture check</h2>
-    <p class="hint">Every culture row has one PESTEL letter. A longer bar means a better fit.</p>
-    <div id="pestel"></div>
-    <div class="navrow"><button class="next back" data-go="2">Back</button><button class="next" data-go="4">Build the strategy</button></div>
-  </section>
-
-  <!-- STEP 4 -->
-  <section class="step hidden" id="step4">
-    <p class="stepno">Step 4 of 5</p>
-    <h1>Strategy</h1>
-    <p class="lead">Your SWOT is filled in from steps 1 to 3. Read the TOWS moves, then write your own plan and let the Rumelt check test it.</p>
-    <h2>SWOT</h2>
-    <div class="swot" id="swot"></div>
-    <h2>TOWS strategies</h2>
-    <div class="tows" id="tows"></div>
-    <h2>Rumelt check: good or bad strategy?</h2>
-    <p class="hint">A good strategy names the problem, picks one way to handle it and lists actions that fit. Goals and buzzwords don't count.</p>
-    <label>Diagnosis: what is the main problem in this market?<textarea id="diag" rows="2" placeholder="Polish buyers pay with BLIK and shops close on Sundays, so our checkout and delivery don't fit."></textarea></label>
-    <label>Guiding policy: how will you deal with it?<textarea id="policy" rows="2" placeholder="Start online only, adapt checkout before spending on ads."></textarea></label>
-    <label>Coherent actions (one per line)<textarea id="actions" rows="3" placeholder="Add BLIK via payment provider&#10;Translate shop into Polish&#10;Run €300 Instagram test in Warsaw"></textarea></label>
-    <div class="verdict" id="rumelt" aria-live="polite"></div>
-    <div class="navrow"><button class="next back" data-go="3">Back</button><button class="next" data-go="5">Plan the test</button></div>
-  </section>
-
-  <!-- STEP 5 -->
-  <section class="step hidden" id="step5">
-    <p class="stepno">Step 5 of 5</p>
-    <h1>Test small before you go big</h1>
-    <p class="lead">Decide who to sell to first, set a budget cap and a stop rule, then log each week of the test.</p>
-    <h2>Rogers: who buys first?</h2>
-    <svg id="curve" viewBox="0 0 320 140" class="curve" role="img" aria-label="Rogers adoption curve: innovators 2.5%, early adopters 13.5%, early majority 34%, late majority 34%, laggards 16%"></svg>
-    <p class="hint">Aim the test at innovators and early adopters, the first 16% of buyers. Rate your product on Rogers' five attributes.</p>
+    <h2>Your product (Rogers' five attributes)</h2>
     <div id="rogers"></div>
-    <div class="scorebox" id="adoption"></div>
+    <h2>What should we check?</h2>
+    <p class="hint">Untick areas you don't care about. They are left out of the culture score.</p>
+    <div class="chips" id="cats"></div>
+    <div class="navrow"><button class="next back" data-go="1">Back</button><button class="next" data-go="3">Next: your plan</button></div>
+  </section>
 
-    <h2>Test plan (deliberate strategy)</h2>
+  <!-- Q3 -->
+  <section class="step hidden" id="step3">
+    <p class="stepno">Question 3 of 3</p>
+    <h1>What is your plan?</h1>
+    <p class="lead">Write it in plain words. The result checks it with Rumelt's test of good and bad strategy.</p>
+    <label>What is the main problem in this market?<textarea id="diag" rows="2" placeholder="Polish buyers pay with BLIK and shops close on Sundays, so our checkout and delivery don't fit."></textarea></label>
+    <label>How will you deal with it?<textarea id="policy" rows="2" placeholder="Start online only, adapt checkout before spending on ads."></textarea></label>
+    <label>What will you actually do? (one action per line)<textarea id="actions" rows="3" placeholder="Add BLIK via payment provider&#10;Translate shop into Polish&#10;Run €300 Instagram test in Warsaw"></textarea></label>
+    <h2>Your first small test</h2>
     <div class="grid3">
       <label>Budget cap, €<input type="number" id="budget" value="500" min="0"></label>
       <label>Weeks<input type="number" id="weeks" value="4" min="1" max="12"></label>
       <label>Target sign-ups per week<input type="number" id="targetWeek" value="10" min="1"></label>
     </div>
-    <label>Stop rule<input id="stopRule" value="Stop if we reach less than 50% of target for 2 weeks in a row, or spend the full budget."></label>
+    <label>When will you stop?<input id="stopRule" value="Stop if we reach less than 50% of target for 2 weeks in a row, or spend the full budget."></label>
+    <div class="navrow"><button class="next back" data-go="2">Back</button><button class="next" data-go="4">Get my result</button></div>
+  </section>
 
-    <h2>Weekly log (Mintzberg: deliberate vs emergent)</h2>
+  <!-- RESULT -->
+  <section class="step hidden" id="step4">
+    <h1>Your entry decision</h1>
+    <div id="result"></div>
+    <div class="askai">
+      <button id="askAI" class="primary">Ask Gemini about this result</button>
+      <p class="small-note" id="askNote" aria-live="polite">This copies your full result as a prompt and opens Gemini in a new tab. Paste it there and press Enter.</p>
+      <details><summary>See the prompt</summary><textarea id="aiPrompt" rows="8" readonly></textarea></details>
+    </div>
+
+    <h2>Culture check</h2>
+    <p class="hint">What is normal at home next to what is normal in the target country. Each row has its PESTEL letter.</p>
+    <div class="legend"><span class="g">Acceptable</span><span class="y">Risky, adapt</span><span class="r">Not acceptable as is</span></div>
+    <div id="cards"></div>
+    <div class="scorebox" id="cultureScore"></div>
+
+    <h2>Market</h2>
+    <div class="scorebox" id="marketScore"></div>
+    <h3>PESTEL fit</h3>
+    <div id="pestel"></div>
+
+    <h2>Strategy</h2>
+    <h3>SWOT</h3>
+    <div class="swot" id="swot"></div>
+    <h3>TOWS moves</h3>
+    <div class="tows" id="tows"></div>
+    <div class="hidden" id="rumelt"></div>
+
+    <h2>Who buys first (Rogers)</h2>
+    <svg id="curve" viewBox="0 0 320 140" class="curve" role="img" aria-label="Rogers adoption curve: innovators 2.5%, early adopters 13.5%, early majority 34%, late majority 34%, laggards 16%"></svg>
+    <div class="scorebox" id="adoption"></div>
+
+    <h2>Track your test (Mintzberg)</h2>
     <p class="hint">Add one row per week. If you change course because of what you see, write why: that is emergent strategy.</p>
     <div class="grid3 logform">
       <label>Spent, €<input type="number" id="logSpent" min="0"></label>
@@ -128,22 +127,11 @@
     </div>
     <div id="log" class="tablewrap"></div>
     <div class="verdict" id="mintz" aria-live="polite"></div>
-    <div class="navrow"><button class="next back" data-go="4">Back</button><button class="next" data-go="6">See the result</button></div>
-  </section>
 
-  <!-- RESULT -->
-  <section class="step hidden" id="step6">
-    <h1>Your entry decision</h1>
-    <div id="result"></div>
-    <div class="askai">
-      <button id="askAI" class="primary">Ask Gemini about this result</button>
-      <p class="small-note" id="askNote" aria-live="polite">This copies your full result as a prompt and opens Gemini in a new tab. Paste it there and press Enter.</p>
-      <details><summary>See the prompt</summary><textarea id="aiPrompt" rows="8" readonly></textarea></details>
-    </div>
     <h2>Sources</h2>
     <ul id="sources" class="sources"></ul>
     <p class="small-note">Rules change. Check each fact with an official source before you spend money. Your answers are saved only in this browser.</p>
-    <div class="navrow"><button class="next back" data-go="5">Back</button><button id="reset" class="small ghost">Start over</button></div>
+    <div class="navrow"><button class="next back" data-go="3">Change my answers</button><button id="reset" class="small ghost">Start over</button></div>
   </section>
 </main>
 

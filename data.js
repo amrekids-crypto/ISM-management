@@ -219,16 +219,16 @@ const STRENGTHS = ["Low price", "Unique product", "Strong social media", "Fast d
 const WEAKNESSES = ["Small budget", "No local language speaker", "No local partner", "Team of 1 to 3 people", "No brand abroad"];
 
 const FORCES = [
-  { id: "rivalry", name: "Rivalry among competitors", low: "Few rivals", high: "Crowded market" },
-  { id: "buyers", name: "Bargaining power of buyers", low: "Buyers have few options", high: "Buyers can switch easily" },
-  { id: "suppliers", name: "Bargaining power of suppliers", low: "Many suppliers", high: "Few suppliers set terms" },
-  { id: "substitutes", name: "Threat of substitutes", low: "No real substitute", high: "Many substitutes" },
-  { id: "entrants", name: "Threat of new entrants", low: "Hard to enter", high: "Anyone can enter" }
+  { id: "rivalry", q: "How many competitors already sell something like this there?", name: "Rivalry among competitors", low: "Few rivals", high: "Crowded market" },
+  { id: "buyers", q: "How easily can buyers switch to someone else?", name: "Bargaining power of buyers", low: "Buyers have few options", high: "Buyers can switch easily" },
+  { id: "suppliers", q: "How much do your suppliers control prices and terms?", name: "Bargaining power of suppliers", low: "Many suppliers", high: "Few suppliers set terms" },
+  { id: "substitutes", q: "How many other ways can people solve the same need?", name: "Threat of substitutes", low: "No real substitute", high: "Many substitutes" },
+  { id: "entrants", q: "How easy is it for new sellers to start there?", name: "Threat of new entrants", low: "Hard to enter", high: "Anyone can enter" }
 ];
 
 const ROGERS = [
   { id: "advantage", name: "Relative advantage", q: "How much better is it than what locals use now?" },
-  { id: "compatibility", name: "Compatibility", q: "Auto-filled from your Culture Fit Score." },
+  { id: "compatibility", name: "Compatibility", q: "Worked out from your culture check in the result." },
   { id: "simplicity", name: "Simplicity", q: "How easy is it to understand and use? (5 = very easy)" },
   { id: "trialability", name: "Trialability", q: "Can people try it cheaply first?" },
   { id: "observability", name: "Observability", q: "Can others see people using it?" }

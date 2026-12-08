@@ -10,14 +10,16 @@ Sectors (10 products and services): the chosen sector decides which rules matter
 
 ## Course models inside the app (and where the user sees them)
 
-| Model | Where in the app |
-|---|---|
-| PESTEL | Step 2: every culture card has a PESTEL tag. Step 3: PESTEL bars per letter |
-| Porter's Five Forces | Step 3: five sliders give a Market Attractiveness score |
-| SWOT → TOWS | Step 4: SWOT built from user strengths/weaknesses, culture cards and forces; TOWS gives SO, ST, WO, WT strategies |
-| Rumelt: good vs bad strategy | Step 4: checks for diagnosis, guiding policy, coherent actions, fluff words, ignored red flags, "hunch" reasons (TikTok trend, a friend) |
-| Mintzberg: deliberate vs emergent | Step 5: test plan (deliberate) vs weekly log of what changed (emergent), with a budget cap and stop rule |
-| Rogers: diffusion of innovations | Step 5: adoption curve (innovators 2.5%, early adopters 13.5%) and the five attributes; compatibility comes from the Culture Fit Score |
+The app is a 3-screen questionnaire (about you, the market, your plan), then one result page built from the answers.
+
+| Model | Where the user answers | Where the user sees it in the result |
+|---|---|---|
+| PESTEL | Picks areas to check (question 2) | Culture check: every row has a PESTEL letter; PESTEL fit bars |
+| Porter's Five Forces | Five sliders written as questions (question 2) | Market score |
+| SWOT → TOWS | Strengths and weaknesses (question 1) | SWOT built from answers + culture rows + forces; TOWS moves |
+| Rumelt: good vs bad strategy | Problem, approach, actions (question 3) | Strategy check: diagnosis, guiding policy, coherent actions, fluff words, ignored red flags, "hunch" reasons |
+| Mintzberg: deliberate vs emergent | Test budget, weeks, target, stop rule (question 3) | Weekly test tracker: plan vs what really happened |
+| Rogers: diffusion of innovations | Four product sliders (question 2) | Adoption curve and Adoption score; compatibility comes from the culture check |
 
 The Result screen combines Culture Fit (40%), Market (35%) and Adoption (25%) into Go / Test small / No-Go, lists the 3 things to change before launch, and has an **Ask AI (Gemini)** button that copies the full result as a prompt and opens Gemini.
 
