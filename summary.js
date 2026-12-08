@@ -23,7 +23,7 @@ function buildSummary() {
     home: COUNTRIES[S.home].name, target: COUNTRIES[S.target].name, homeCode: S.home, targetCode: S.target,
     sector: trString(sector().name), sectorGroup: trString(sector().group),
     product: S.product.trim(),
-    reason: trString(reason().label), reasonIsHunch: reason().hunch,
+    reason: trString(reason().label), reasonIsHunch: reason().hunch, gut: S.gut || 7,
     strengths: S.strengths.map(trString), weaknesses: S.weaknesses.map(trString),
     areas: CATEGORIES.filter((c) => S.cats.includes(c.id)).map((c) => trString(c.name)),
     forces: FORCES.map((f) => ({ q: trString(f.q), name: trString(f.name), v: S.forces[f.id] })),
@@ -60,6 +60,7 @@ function aiPrompt() {
   lines.push(`- Sector: ${s.sector} (${s.sectorGroup.toLowerCase()})`);
   lines.push(`- Product: ${s.product || "(not given)"}`);
   lines.push(`- Why we picked ${s.target}: ${s.reason}${s.reasonIsHunch ? " (the tool flags this as a hunch, not evidence)" : ""}`);
+  lines.push(`- How sure we feel that ${s.target} will work: ${s.gut}/10 (the tool's evidence score is ${s.total}/100)`);
   lines.push(`- What we are good at: ${s.strengths.join(", ") || "(nothing picked)"}`);
   lines.push(`- What holds us back: ${s.weaknesses.join(", ") || "(nothing picked)"}`);
   lines.push("");
@@ -99,6 +100,7 @@ function aiPrompt() {
   lines.push("3) Improve my diagnosis, guiding policy and actions so they pass Rumelt's test.");
   lines.push("4) Give 3 concrete, cheap next steps for the first 30 days, with numbers.");
   lines.push("5) Say what test result would prove we should stop.");
+  lines.push("6) Compare our gut feeling with the evidence and tell us if we are fooling ourselves.");
   if (LANG === "lt") lines.push("Answer in Lithuanian.");
   if (LANG === "ru") lines.push("Answer in Russian.");
   return lines.join("\n");
@@ -169,6 +171,7 @@ async function exportPdf() {
   bar(trString("Culture fit (40%)"), s.culture);
   bar(trString("Market, Five Forces (35%)"), s.market);
   bar(trString("Adoption, Rogers (25%)"), s.adoption);
+  text(`${trString("Your gut feeling")}: ${s.gut * 10}  ·  ${trString("The evidence")}: ${s.total}`, { size: 9.5, color: C.muted });
   if (!s.forcesTouched) text(trString("You didn't move the market sliders, so the market score uses average values."), { size: 8.5, color: C.muted });
 
   h2(trString("Your next step"));

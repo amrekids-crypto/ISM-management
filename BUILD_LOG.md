@@ -16,6 +16,8 @@ We pasted the hackathon brief into Claude Code and asked: "Need to create a proj
 - 09:45 Questionnaire first, one personal result at the end.
 - 09:55 Fixes after an independent fact check and review.
 
+- 10:30 Unique features: gut-vs-evidence check, market map of all 24 countries, share link that carries answers in the URL; PDF summary and a fuller Gemini prompt; EN/LT/RU switch.
+
 ## Three biggest changes
 
 1. From a tool that showed results on every step to a 3-screen questionnaire that ends with one personal result. Users answer first and are not influenced by scores while answering.

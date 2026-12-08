@@ -41,6 +41,38 @@ Object.assign(I18N.ru, {
   "Budget €{b}, {w} weeks, target {t} sign-ups a week.": "Бюджет €{b}, {w} нед., цель {t} регистраций в неделю.",
   "Week {n}: spent €{s}, {r} sign-ups.": "Неделя {n}: потрачено €{s}, регистраций {r}."
 });
+Object.assign(I18N.lt, {
+  "How sure are you that this country will work?": "Kiek esate tikri, kad ši šalis pasiteisins?",
+  "Not sure at all": "Visai nesu tikras",
+  "Completely sure": "Visiškai tikras",
+  "Copy share link": "Kopijuoti nuorodą",
+  "Link copied. Anyone who opens it sees this result with your answers.": "Nuoroda nukopijuota. Kas ją atidarys, matys šį rezultatą su jūsų atsakymais.",
+  "Your gut vs the evidence": "Nuojauta prieš faktus",
+  "Your gut feeling": "Jūsų nuojauta",
+  "The evidence": "Faktai",
+  "You are much more sure than the facts are. This gap is how start-ups keep spending after the signals say stop (escalation of commitment). Let the test decide, not the feeling.": "Esate daug tikresni nei rodo faktai. Būtent dėl tokio atotrūkio startuoliai toliau leidžia pinigus, nors signalai sako sustoti (įsipareigojimo eskalacija). Tegul sprendžia testas, o ne jausmas.",
+  "The facts look better than you feel. Your doubts may be about something the app doesn't check: write them down as test questions.": "Faktai atrodo geriau nei jaučiate. Gal abejojate dėl to, ko programa netikrina: užrašykite tai kaip testo klausimus.",
+  "Your feeling roughly matches the evidence. Good: now let the small test confirm it.": "Jūsų jausmas maždaug sutampa su faktais. Gerai: tegul mažas testas tai patvirtina.",
+  "Market map: all countries for your sector": "Rinkų žemėlapis: visos šalys jūsų sektoriui",
+  "Culture fit from your home country, with your sector's key rows counted double. Your target is marked.": "Kultūrinis tinkamumas iš jūsų šalies; svarbiausios sektoriaus eilutės skaičiuojamos dvigubai. Jūsų tikslinė šalis pažymėta.",
+  "{c} is number {r} of {n} for you.": "Šalis {c} jums yra {r} vietoje iš {n}."
+});
+Object.assign(I18N.ru, {
+  "How sure are you that this country will work?": "Насколько вы уверены, что эта страна сработает?",
+  "Not sure at all": "Совсем не уверен",
+  "Completely sure": "Полностью уверен",
+  "Copy share link": "Скопировать ссылку",
+  "Link copied. Anyone who opens it sees this result with your answers.": "Ссылка скопирована. Кто её откроет, увидит этот результат с вашими ответами.",
+  "Your gut vs the evidence": "Чутьё против фактов",
+  "Your gut feeling": "Ваше чутьё",
+  "The evidence": "Факты",
+  "You are much more sure than the facts are. This gap is how start-ups keep spending after the signals say stop (escalation of commitment). Let the test decide, not the feeling.": "Вы уверены гораздо больше, чем говорят факты. Из-за такого разрыва стартапы продолжают тратить, когда сигналы уже говорят стоп (эскалация обязательств). Пусть решает тест, а не чувство.",
+  "The facts look better than you feel. Your doubts may be about something the app doesn't check: write them down as test questions.": "Факты выглядят лучше, чем вам кажется. Возможно, вы сомневаетесь в том, чего приложение не проверяет: запишите это как вопросы для теста.",
+  "Your feeling roughly matches the evidence. Good: now let the small test confirm it.": "Ваше чувство примерно совпадает с фактами. Хорошо: пусть маленький тест это подтвердит.",
+  "Market map: all countries for your sector": "Карта рынков: все страны для вашего сектора",
+  "Culture fit from your home country, with your sector's key rows counted double. Your target is marked.": "Культурное соответствие от вашей страны; ключевые для сектора строки считаются дважды. Ваша цель отмечена.",
+  "{c} is number {r} of {n} for you.": "{c} для вас на {r} месте из {n}."
+});
 const LANG_KEY = "culturefit-lang";
 let LANG = localStorage.getItem(LANG_KEY) || "en";
 const I18N_PATTERNS = {

@@ -196,3 +196,10 @@ details textarea { margin-top: 8px; font-size: 14px; line-height: 20px; }
 
 .tabflags { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; font-size: 12px; color: var(--muted); }
 .tabflags img { width: 20px; height: 15px; object-fit: cover; border: 1px solid var(--rule); vertical-align: middle; }
+
+label .ends { display: flex; justify-content: space-between; font-size: 12px; font-weight: 400; color: var(--muted); }
+.mapl .bar .lbl { display: flex; align-items: center; gap: 8px; }
+.mapl .rk { width: 20px; color: var(--muted); font-size: 12px; text-align: right; }
+.mflag { width: 20px; height: 15px; object-fit: cover; border: 1px solid var(--rule); }
+.mapl .bar.me { background: var(--sheet); outline: 2px solid var(--cover); border-radius: var(--r); padding: 4px 6px; margin-left: -6px; margin-right: -6px; }
+.mapl .bar.me .lbl { font-weight: 700; }

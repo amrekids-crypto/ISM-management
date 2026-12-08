@@ -31,6 +31,13 @@ The app is a 3-screen questionnaire (about you, the market, your plan), then one
 
 The Result screen combines Culture Fit (40%), Market (35%) and Adoption (25%) into Go / Test small / No-Go, lists the 3 things to change before launch, and has an **Ask AI (Gemini)** button that copies the full result as a prompt and opens Gemini.
 
+## What makes it different
+
+- **Gut vs evidence.** The founder says how sure they feel (1 to 10) before seeing anything. The result puts that next to the evidence score and calls out the gap (escalation of commitment).
+- **Market map.** Instead of checking one country, the app scores all 24 targets for the founder's sector and shows where their pick ranks.
+- **Share link without a server.** All answers are packed into the URL (`#s=...`), so a teammate or boss opens the same result. Nothing is stored online.
+- **Passport stamp result**, a Rumelt "fluff word" and "ignored red flag" detector, a PDF summary and a full prompt for Gemini.
+
 ## Run
 
 Static site, no build, no server, no keys. Open `index.html`, or use GitHub Pages. Answers are stored only in the browser (localStorage).

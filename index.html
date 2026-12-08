@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CultureFit: Go or No-Go</title>
 <meta name="description" content="Help a young Lithuanian start-up choose and test its first foreign market.">
-<link rel="stylesheet" href="style.css?v=0819">
+<link rel="stylesheet" href="style.css?v=0825">
 </head>
 <body>
 <header class="top">
@@ -35,6 +35,10 @@
     <label>Your product in one line <span class="opt">(optional)</span><input id="product" placeholder="Handmade linen clothes sold online"></label>
     <label>Why this country?
       <select id="reason"></select>
+    </label>
+    <label>How sure are you that this country will work? <span class="tag" id="gutVal"></span>
+      <input type="range" min="1" max="10" step="1" id="gut" value="7">
+      <span class="ends"><span>Not sure at all</span><span>Completely sure</span></span>
     </label>
     <h3>What are you good at?</h3>
     <div class="chips" id="strengths"></div>
@@ -79,7 +83,7 @@
     <h1>Your entry decision</h1>
     <div id="result"></div>
     <div class="askai">
-      <div class="btnrow"><button id="askAI" class="primary">Ask Gemini about this result</button><button id="exportPdf" class="small ghost">Download summary (PDF)</button></div>
+      <div class="btnrow"><button id="askAI" class="primary">Ask Gemini about this result</button><button id="exportPdf" class="small ghost">Download summary (PDF)</button><button id="shareLink" class="small ghost">Copy share link</button></div>
       <p class="small-note" id="askNote" aria-live="polite">This copies your full result as a prompt and opens Gemini in a new tab. Paste it there and press Enter.</p>
       <details><summary>See the prompt</summary><textarea id="aiPrompt" rows="8" readonly></textarea></details>
     </div>
@@ -132,15 +136,15 @@
 </main>
 
 <footer>Built on PESTEL, Porter's Five Forces, SWOT and TOWS, Rumelt's good and bad strategy, Mintzberg's deliberate and emergent strategy, and Rogers' diffusion of innovations.</footer>
-<script src="i18n.js?v=0819"></script>
-<script src="i18n-lt.js?v=0819"></script>
-<script src="i18n-ru.js?v=0819"></script>
-<script src="i18n-lt-2.js?v=0819"></script>
-<script src="i18n-ru-2.js?v=0819"></script>
-<script src="data.js?v=0819"></script>
-<script src="data-more.js?v=0819"></script>
-<script src="sectors.js?v=0819"></script>
-<script src="summary.js?v=0819"></script>
-<script src="app.js?v=0819"></script>
+<script src="i18n.js?v=0825"></script>
+<script src="i18n-lt.js?v=0825"></script>
+<script src="i18n-ru.js?v=0825"></script>
+<script src="i18n-lt-2.js?v=0825"></script>
+<script src="i18n-ru-2.js?v=0825"></script>
+<script src="data.js?v=0825"></script>
+<script src="data-more.js?v=0825"></script>
+<script src="sectors.js?v=0825"></script>
+<script src="summary.js?v=0825"></script>
+<script src="app.js?v=0825"></script>
 </body>
 </html>

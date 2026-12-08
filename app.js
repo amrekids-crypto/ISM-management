@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id);
 const KEY = "culturefit-v1";
 
 const defaults = {
-  step: 1, home: "LT", target: "LV", sector: "fashion", product: "", reason: "data",
+  step: 1, gut: 7, home: "LT", target: "LV", sector: "fashion", product: "", reason: "data",
   strengths: [], weaknesses: [], cats: CATEGORIES.map((c) => c.id),
   forces: { rivalry: 3, buyers: 3, suppliers: 3, substitutes: 3, entrants: 3 },
   diag: "", policy: "", actions: "",
@@ -13,6 +13,16 @@ const defaults = {
   log: []
 };
 let S = Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || "{}"));
+// a shared link carries all answers in the URL (#s=...), no server needed
+const fromLink = (() => {
+  const m = location.hash.match(/^#s=(.+)$/);
+  if (!m) return false;
+  try { S = Object.assign({}, defaults, JSON.parse(decodeURIComponent(escape(atob(m[1]))))); S.step = 4; return true; } catch (e) { return false; }
+})();
+function shareUrl() {
+  const keep = Object.assign({}, S); delete keep.step;
+  return location.href.split("#")[0] + "#s=" + btoa(unescape(encodeURIComponent(JSON.stringify(keep))));
+}
 if (!SECTORS.some((x) => x.id === S.sector)) S.sector = SECTORS[0].id;
 if (!COUNTRIES[S.home]) S.home = "LT";
 if (!COUNTRIES[S.target] || S.target === S.home) S.target = Object.keys(COUNTRIES).find((k) => k !== S.home);
@@ -383,6 +393,31 @@ function decision() {
   const fixes = [...ordered.filter((d) => d.id !== "sunday"), ...ordered.filter((d) => d.id === "sunday")].slice(0, 3).map((d) => `${trString(d.title)}: ${d.v[S.target][1]}`);
   return { c, m, a, total, reds, yell, verdict, cls, fixes };
 }
+function gutScore() { return (S.gut || 7) * 10; }
+function gutHtml(total) {
+  const g = gutScore(), gap = g - total;
+  const msg = gap >= 25 ? trString("You are much more sure than the facts are. This gap is how start-ups keep spending after the signals say stop (escalation of commitment). Let the test decide, not the feeling.")
+    : gap <= -25 ? trString("The facts look better than you feel. Your doubts may be about something the app doesn't check: write them down as test questions.")
+    : trString("Your feeling roughly matches the evidence. Good: now let the small test confirm it.");
+  const cls = gap >= 25 ? "red" : gap <= -25 ? "yellow" : "green";
+  return `<div class="bar"><span class="lbl">${trString("Your gut feeling")}</span><span class="track"><span class="fill" style="display:block;width:${g}%;background:var(--cover)"></span></span><span>${g}</span></div>
+    <div class="bar"><span class="lbl">${trString("The evidence")}</span><span class="track"><span class="fill" style="display:block;width:${total}%;background:var(--ink)"></span></span><span>${total}</span></div>
+    <div class="verdict ${cls}">${esc(msg)}</div>`;
+}
+function marketMapHtml() {
+  const keep = S.target;
+  const list = Object.keys(COUNTRIES).filter((k) => k !== S.home).map((k) => { S.target = k; return { k, v: cultureScore() }; });
+  S.target = keep;
+  list.sort((a, b) => b.v - a.v);
+  const rank = list.findIndex((x) => x.k === keep) + 1;
+  const shown = list.slice(0, 8);
+  if (rank > 8) shown.push(list[rank - 1]);
+  return `<p>${T("{c} is number {r} of {n} for you.", { c: COUNTRIES[keep].name, r: rank, n: list.length })}</p><div class="mapl">` + shown.map((x) => {
+    const i = list.indexOf(x) + 1;
+    const col = x.v >= 75 ? "var(--ok)" : x.v >= 55 ? "var(--risk)" : "var(--no)";
+    return `<div class="bar ${x.k === keep ? "me" : ""}"><span class="lbl"><span class="rk">${i}</span><img class="mflag" src="${flagUrl(x.k)}" alt="">${esc(trString(COUNTRIES[x.k].name))}</span><span class="track"><span class="fill" style="display:block;width:${x.v}%;background:${col}"></span></span><span>${x.v}</span></div>`;
+  }).join("") + `</div>`;
+}
 function renderResult() {
   const { c, m, a, total, reds, yell, verdict, cls, fixes } = decision();
   const tv = testVerdict();
@@ -396,7 +431,9 @@ function renderResult() {
     <div class="bar"><span class="lbl">Market, Five Forces (35%)</span><span class="track"><span class="fill" style="display:block;width:${m}%;background:var(--ink)"></span></span><span>${m}</span></div>
     <div class="bar"><span class="lbl">Adoption, Rogers (25%)</span><span class="track"><span class="fill" style="display:block;width:${a}%;background:var(--ink)"></span></span><span>${a}</span></div>
     ${S.forcesTouched ? "" : `<p class="tag">${trString("You didn't move the market sliders, so the market score uses average values.")}</p>`}
+    <h2>${trString("Your gut vs the evidence")}</h2>${gutHtml(total)}
     <h2>Your next step</h2><div class="verdict ${cls}">${nextStepHtml(cls, reds)}</div>
+    <h2>${trString("Market map: all countries for your sector")}</h2><p class="tag">${trString("Culture fit from your home country, with your sector's key rows counted double. Your target is marked.")}</p>${marketMapHtml()}
     <h2>3 things to change before launch</h2>${li(fixes, "Nothing major. Still run a small test.")}
     <h2>${esc(T("Sector rules: {s}", { s: sector().name }))}</h2>${li(sectorTips(), "No extra sector rules on file.")}
     <h2>Strategy check (Rumelt)</h2><p class="tag">A good strategy has a diagnosis, a guiding policy and coherent actions.</p><div class="verdict ${$("rumelt").className.split(" ")[1] || ""}">${$("rumelt").innerHTML}</div>
@@ -421,6 +458,7 @@ function renderAll() {
   $("homeFlag").src = flagUrl(S.home); $("targetFlag").src = flagUrl(S.target);
   FORCES.forEach((f) => { const el = $("fv_" + f.id); if (el) el.textContent = S.forces[f.id] + " of 5"; if ($("f_" + f.id)) $("f_" + f.id).value = S.forces[f.id]; });
   ROGERS.forEach((r) => { const el = $("rv_" + r.id); if (el) el.textContent = S.rogers[r.id] + " of 5"; });
+  $("gutVal").textContent = (S.gut || 7) + " / 10"; $("gut").value = S.gut || 7;
   renderCards(); renderMarket(); renderStrategy(); renderTest(); renderResult();
   if ($("aiPrompt")) $("aiPrompt").value = aiPrompt();
   translatePage();
@@ -449,6 +487,14 @@ $("exportPdf").onclick = async () => {
   try { await exportPdf(); } catch (e) { console.error(e); alert(trString("Could not make the PDF. Try again or use Ctrl+P.")); }
   btn.disabled = false; btn.textContent = label;
 };
+$("gut").addEventListener("input", (e) => { S.gut = +e.target.value; save(); renderAll(); });
+$("shareLink").onclick = () => {
+  const url = shareUrl();
+  const ta = document.createElement("textarea"); ta.value = url; ta.style.position = "fixed"; ta.style.top = "-1000px";
+  document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove();
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => {}, () => {});
+  $("askNote").textContent = ok ? trString("Link copied. Anyone who opens it sees this result with your answers.") : url;
+};
 $("logo").onclick = (e) => { e.preventDefault(); go(1); };
 $("reset").onclick = () => { if (confirm("Clear all answers?")) { localStorage.removeItem(KEY); location.reload(); } };
 $("sources").innerHTML = SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("");
@@ -457,3 +503,4 @@ initSetup();
 chipGroup("cats", CATEGORIES, "cats", (c) => c.name);
 initForces(); initRogers(); drawCurve();
 renderAll(); go(S.step || 1);
+if (fromLink) { save(); history.replaceState(null, "", location.pathname); }
