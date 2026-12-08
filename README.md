@@ -38,6 +38,7 @@ The Result screen combines Culture Fit (40%), Market (35%) and Adoption (25%) in
 
 - **Gut vs evidence.** The founder says how sure they feel (1 to 10) before seeing anything. The result puts that next to the evidence score and calls out the gap (escalation of commitment).
 - **Market map.** Instead of checking one country, the app scores all 36 targets for the founder's sector and shows where their pick ranks.
+- **Hype Check.** Founders often go abroad because a post went viral. Paste the comments and the app guesses each comment's language from letters, common words and flag emoji, then shows how many are in the target country's language. "5,000 comments" can turn out to be 2% Polish. No server, no API keys.
 - **Launch checklist.** Every fix, sector rule and selling tip for the chosen pair becomes a tick box, saved in the browser, so the result turns into a to-do list.
 - **Share link without a server.** All answers are packed into the URL (`#s=...`), so a teammate or boss opens the same result. Nothing is stored online.
 - **Passport stamp result**, a Rumelt "fluff word" and "ignored red flag" detector, a PDF summary and a full prompt for Gemini.

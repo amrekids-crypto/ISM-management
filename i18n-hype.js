@@ -1,0 +1,43 @@
+// LT and RU for the Hype Check
+Object.assign(I18N.lt, {
+  "Check the hype": "Patikrinkite ažiotažą",
+  "Did a TikTok, Instagram or YouTube post give you the idea? Paste its comments here, one per line. We check how many are in the language of your target country.": "Idėją davė įrašas TikTok, Instagram ar YouTube? Įklijuokite jo komentarus, po vieną eilutėje. Patikrinsime, kiek jų parašyta tikslinės šalies kalba.",
+  "Link to the post": "Nuoroda į įrašą",
+  "Comments": "Komentarai",
+  "Try with demo comments": "Išbandyti su pavyzdiniais komentarais",
+  "Clear": "Išvalyti",
+  "Hype check": "Ažiotažo patikra",
+  "home": "jūsų šalis",
+  "{n} comments read, language found for {k}.": "Perskaityta komentarų: {n}, kalba nustatyta {k}.",
+  "We couldn't tell the language of these comments. Paste more of them.": "Nepavyko nustatyti šių komentarų kalbos. Įklijuokite daugiau.",
+  "{p}% of comments are in English, but English comments can come from anywhere. Look for local cities, prices or delivery questions.": "{p}% komentarų parašyti angliškai, bet angliški komentarai gali būti iš bet kur. Ieškokite vietinių miestų, kainų ar klausimų apie pristatymą.",
+  "Real local interest: {p}% of comments are in the language of {c}.": "Tikras vietinis susidomėjimas: {p}% komentarų parašyti šalies {c} kalba.",
+  "Mixed audience: only {p}% of comments are in the language of {c}. Test carefully.": "Mišri auditorija: tik {p}% komentarų parašyti šalies {c} kalba. Testuokite atsargiai.",
+  "Global hype, not local demand: only {p}% of comments are in the language of {c}. Views are not buyers.": "Pasaulinis ažiotažas, ne vietinė paklausa: tik {p}% komentarų parašyti šalies {c} kalba. Peržiūros nėra pirkėjai.",
+  "We guess the language from letters, common words and flag emoji. Language shows who writes, not where they live.": "Kalbą spėjame pagal raides, dažnus žodžius ir vėliavų jaustukus. Kalba rodo, kas rašo, o ne kur gyvena.",
+  "Lithuanian": "Lietuvių", "Latvian": "Latvių", "Estonian": "Estų", "Polish": "Lenkų", "German": "Vokiečių", "Finnish": "Suomių", "Swedish": "Švedų",
+  "Norwegian": "Norvegų", "Danish": "Danų", "English": "Anglų", "French": "Prancūzų", "Dutch": "Nyderlandų", "Spanish": "Ispanų", "Portuguese": "Portugalų",
+  "Italian": "Italų", "Ukrainian": "Ukrainiečių", "Russian": "Rusų", "Turkish": "Turkų", "Czech": "Čekų", "Hungarian": "Vengrų", "Romanian": "Rumunų",
+  "Greek": "Graikų", "Arabic": "Arabų", "Japanese": "Japonų", "Korean": "Korėjiečių", "Chinese": "Kinų", "Hindi": "Hindi"
+});
+Object.assign(I18N.ru, {
+  "Check the hype": "Проверить хайп",
+  "Did a TikTok, Instagram or YouTube post give you the idea? Paste its comments here, one per line. We check how many are in the language of your target country.": "Идею подсказал пост в TikTok, Instagram или YouTube? Вставьте сюда комментарии к нему, по одному в строке. Мы посчитаем, сколько из них написано на языке целевой страны.",
+  "Link to the post": "Ссылка на пост",
+  "Comments": "Комментарии",
+  "Try with demo comments": "Попробовать на примере",
+  "Clear": "Очистить",
+  "Hype check": "Проверка хайпа",
+  "home": "ваша страна",
+  "{n} comments read, language found for {k}.": "Прочитано комментариев: {n}, язык определён у {k}.",
+  "We couldn't tell the language of these comments. Paste more of them.": "Не получилось определить язык этих комментариев. Вставьте побольше.",
+  "{p}% of comments are in English, but English comments can come from anywhere. Look for local cities, prices or delivery questions.": "{p}% комментариев на английском, но по-английски пишут откуда угодно. Ищите местные города, цены и вопросы про доставку.",
+  "Real local interest: {p}% of comments are in the language of {c}.": "Реальный местный интерес: {p}% комментариев на языке страны {c}.",
+  "Mixed audience: only {p}% of comments are in the language of {c}. Test carefully.": "Смешанная аудитория: только {p}% комментариев на языке страны {c}. Тестируйте осторожно.",
+  "Global hype, not local demand: only {p}% of comments are in the language of {c}. Views are not buyers.": "Это общий хайп, а не местный спрос: только {p}% комментариев на языке страны {c}. Просмотры ещё не покупатели.",
+  "We guess the language from letters, common words and flag emoji. Language shows who writes, not where they live.": "Язык мы угадываем по буквам, частым словам и эмодзи флагов. Язык показывает, кто пишет, а не где человек живёт.",
+  "Lithuanian": "Литовский", "Latvian": "Латышский", "Estonian": "Эстонский", "Polish": "Польский", "German": "Немецкий", "Finnish": "Финский", "Swedish": "Шведский",
+  "Norwegian": "Норвежский", "Danish": "Датский", "English": "Английский", "French": "Французский", "Dutch": "Нидерландский", "Spanish": "Испанский", "Portuguese": "Португальский",
+  "Italian": "Итальянский", "Ukrainian": "Украинский", "Russian": "Русский", "Turkish": "Турецкий", "Czech": "Чешский", "Hungarian": "Венгерский", "Romanian": "Румынский",
+  "Greek": "Греческий", "Arabic": "Арабский", "Japanese": "Японский", "Korean": "Корейский", "Chinese": "Китайский", "Hindi": "Хинди"
+});

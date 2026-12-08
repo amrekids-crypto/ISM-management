@@ -10,7 +10,7 @@ const defaults = {
   rogers: { advantage: 3, simplicity: 3, trialability: 3, observability: 3 },
   budget: 500, weeks: 4, targetWeek: 10,
   stopRule: "Stop if we reach less than 50% of target for 2 weeks in a row, or spend the full budget.",
-  log: [], done: []
+  log: [], done: [], hypeText: "", hypeUrl: ""
 };
 let S = Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || "{}"));
 // a shared link carries all answers in the URL (#s=...), no server needed
@@ -187,6 +187,14 @@ function initSetup() {
     FORCES.forEach((f) => { if ($("f_" + f.id)) $("f_" + f.id).value = S.forces[f.id]; });
     save(); renderAll();
   });
+  ["hypeText", "hypeUrl"].forEach((id) => {
+    $(id).value = S[id] || "";
+    $(id).addEventListener("input", () => { S[id] = $(id).value; save(); renderAll(); });
+  });
+  $("hypeDemo").onclick = () => { S.hypeText = HYPE_DEMO; $("hypeText").value = HYPE_DEMO; save(); renderAll(); };
+  $("hypeClear").onclick = () => { S.hypeText = ""; S.hypeUrl = ""; $("hypeText").value = ""; $("hypeUrl").value = ""; save(); renderAll(); };
+  $("hypeBox").open = !!S.hypeText || reason().hunch;
+  $("reason").addEventListener("input", () => { if (reason().hunch) $("hypeBox").open = true; });
   chipGroup("strengths", STRENGTHS, "strengths");
   chipGroup("weaknesses", WEAKNESSES, "weaknesses");
 }
@@ -489,7 +497,7 @@ function renderResult() {
     <h2>${trString("Launch checklist")}</h2>
     <p class="tag">${esc(sellLabel(BUYERS, S.buyer))} · ${esc(sellLabel(CHANNELS, S.channel))} · ${esc(sellLabel(PRICES, S.price))} · ${esc(trString(sector().name))}</p>${checklistHtml()}
     <h2>Strategy check (Rumelt)</h2><p class="tag">A good strategy has a diagnosis, a guiding policy and coherent actions.</p><div class="verdict ${$("rumelt").dataset.cls || ""}">${$("rumelt").innerHTML}</div>
-    <h2>${trString("Your gut vs the evidence")}</h2>${gutHtml(total)}
+    <h2>${trString("Your gut vs the evidence")}</h2>${gutHtml(total)}${hypeData() && hypeData().known ? `<h3>${trString("Hype check")}</h3><div class="verdict ${hypeData().cls}">${esc(hypeData().msg)}</div>` : ""}
     <h2>${trString("Market map: all countries for your sector")}</h2><p class="tag">${trString("Culture fit from your home country, with your sector's key rows counted double. Your target is marked.")}</p>${marketMapHtml()}
     ${tv ? `<h2>${trString("Your test (Mintzberg)")}</h2><div class="verdict ${tv.cls}">${tv.txt}</div>` : ""}`;
 }
@@ -513,6 +521,7 @@ function renderAll() {
   FORCES.forEach((f) => { const el = $("fv_" + f.id); if (el) el.textContent = S.forces[f.id] + " of 5"; if ($("f_" + f.id)) $("f_" + f.id).value = S.forces[f.id]; });
   ROGERS.forEach((r) => { const el = $("rv_" + r.id); if (el) el.textContent = S.rogers[r.id] + " of 5"; });
   $("gutVal").textContent = (S.gut || 7) + " / 10"; $("gut").value = S.gut || 7;
+  $("hypeOut").innerHTML = hypeHtml();
   renderCards(); renderMarket(); renderStrategy(); renderTest(); renderResult();
   if ($("aiPrompt")) $("aiPrompt").value = aiPrompt();
   translatePage();

@@ -24,6 +24,8 @@ function buildSummary() {
     sector: trString(sector().name), sectorGroup: trString(sector().group),
     product: S.product.trim(),
     gutMsg: gutMsg(d.total).msg,
+    hype: (() => { const h = hypeData(); return h && h.known ? h.msg + " " + T("{n} comments read, language found for {k}.", { n: h.total, k: h.known }) + " " + h.list.slice(0, 5).map((x) => `${trString(LANG_NAMES[x.l])} ${x.n}`).join(", ") : ""; })(),
+    hypeUrl: (S.hypeUrl || "").trim(),
     mapLine: (() => { const { list, rank } = marketList(); return T("{c} is number {r} of {n} for you.", { c: COUNTRIES[S.target].name, r: rank, n: list.length }) + " " + trString("Best culture fit:") + " " + list.slice(0, 5).map((x) => `${trString(COUNTRIES[x.k].name)} ${x.v}`).join(", "); })(),
     buyer: sellLabel(BUYERS, S.buyer), channel: sellLabel(CHANNELS, S.channel), price: sellLabel(PRICES, S.price), selling: sellingTips(),
     reason: trString(reason().label), reasonIsHunch: reason().hunch, gut: S.gut || 7,
@@ -94,6 +96,7 @@ function aiPrompt() {
   lines.push(`- Sector rules: ${s.sectorRules.join(" | ") || "none"}`);
   lines.push(`- Advice for how we sell: ${s.selling.join(" | ") || "none"}`);
   lines.push(`- Gut vs evidence: ${s.gutMsg}`);
+  if (s.hype) lines.push(`- Hype check on comments from the post that gave us the idea${s.hypeUrl ? " (" + s.hypeUrl + ")" : ""}: ${s.hype}`);
   lines.push(`- Market map: ${s.mapLine}`);
   lines.push(`- SWOT. Strengths: ${s.swot.S.join("; ") || "-"}. Weaknesses: ${s.swot.W.join("; ") || "-"}. Opportunities: ${s.swot.O.join("; ") || "-"}. Threats: ${s.swot.T.join("; ") || "-"}`);
   lines.push(`- TOWS moves. SO: ${s.tows.SO.join(" ") || "-"} ST: ${s.tows.ST.join(" ") || "-"} WO: ${s.tows.WO.join(" ") || "-"} WT: ${s.tows.WT.join(" ") || "-"}`);
@@ -180,6 +183,7 @@ async function exportPdf() {
   bar(trString("Adoption, Rogers (25%)"), s.adoption);
   text(`${trString("Your gut feeling")}: ${s.gut * 10}  ·  ${trString("The evidence")}: ${s.total}`, { size: 9.5, color: C.muted });
   text(s.gutMsg, { size: 9.5 });
+  if (s.hype) text(trString("Hype check") + ": " + s.hype, { size: 9.5 });
   text(s.mapLine, { size: 9.5 });
   if (!s.forcesTouched) text(trString("You didn't move the market sliders, so the market score uses typical values for your sector."), { size: 8.5, color: C.muted });
 

@@ -240,3 +240,8 @@ details.sec[open] { padding-bottom: 12px; }
 /* passport page security print: fine wavy lines on the page, guilloche on the cover band */
 .top { background-image: repeating-radial-gradient(circle at 20% 140%, rgba(255, 255, 255, .07) 0 1px, transparent 1px 9px), repeating-radial-gradient(circle at 85% -40%, rgba(255, 255, 255, .06) 0 1px, transparent 1px 11px); }
 .brand::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: 8px; vertical-align: -3px; border: 2px solid currentColor; border-radius: 50%; background: radial-gradient(circle, transparent 0 3px, currentColor 3px 4px, transparent 4px); }
+
+details.hype { border: 1px solid var(--rule); border-radius: var(--r); background: var(--sheet); padding: 0 14px; margin: 8px 0 16px; }
+details.hype > summary { cursor: pointer; font-weight: 600; padding: 12px 0; min-height: 44px; }
+details.hype[open] { padding-bottom: 14px; }
+details.hype textarea { min-height: 120px; }

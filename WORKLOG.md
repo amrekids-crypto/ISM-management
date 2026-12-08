@@ -87,6 +87,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | Passport security-print look on the cover band and a stamp mark in the logo (page lines removed: they hurt readability) | style.css | 09:45 UTC |
 
+| Claude (session A) | Hype Check: paste comments from the post that gave you the idea; the app guesses each comment's language (letters, common words, flag emoji) and shows how many are in the target country's language. In result, prompt and PDF; EN/LT/RU | hype.js, i18n-hype.js, app.js, summary.js, index.html, style.css | 10:00 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.
