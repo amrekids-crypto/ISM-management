@@ -30,6 +30,7 @@ function statusOf(dim) {
   const gap = Math.abs(h[0] - t[0]);
   return gap <= 1 ? "green" : gap === 2 ? "yellow" : "red";
 }
+function reason() { return REASONS.find((x) => x.id === S.reason) || REASONS[0]; }
 function sector() { return SECTORS.find((x) => x.id === S.sector) || SECTORS[0]; }
 function weight(d) { const w = sector().weights[d.id]; return w === undefined ? 1 : w; }
 function hasData(d) { return d.v[S.home] && d.v[S.target]; }
@@ -121,6 +122,7 @@ function adoptionScore() {
 function initSetup() {
   const opts = Object.keys(COUNTRIES).map((k) => `<option value="${k}">${C(k)}</option>`).join("");
   $("home").innerHTML = opts; $("target").innerHTML = opts;
+  $("reason").innerHTML = REASONS.map((x) => `<option value="${x.id}">${esc(x.label)}</option>`).join("");
   ["home", "target", "product", "reason"].forEach((id) => {
     $(id).value = S[id];
     $(id).addEventListener("input", () => {
@@ -245,9 +247,7 @@ function renderRumelt() {
   const all = (S.diag + " " + S.policy + " " + S.actions).toLowerCase();
   const reds = checkedDims().filter((d) => statusOf(d) === "red");
   const hunch = S.diag.trim().length < 40;
-  if (S.reason === "trend" && hunch) problems.push("You picked the country because of a social media trend. A trend is not a diagnosis.");
-  if (S.reason === "friend" && hunch) problems.push("You picked the country because a friend lives there. That is a contact, not a market.");
-  if (S.reason === "competitor" && hunch) problems.push("You follow a competitor. Ask why they went and whether it worked.");
+  if (reason().hunch && hunch) problems.push(reason().rumelt);
   if (S.diag.trim().length < 20) problems.push("No real diagnosis. Name the main problem in this market.");
   if (S.policy.trim().length < 15) problems.push("No guiding policy. Say how you will deal with the problem.");
   const acts = S.actions.split("\n").filter((x) => x.trim());
@@ -336,12 +336,7 @@ function renderTest() {
 
 // ---------- result ----------
 function nextStep(cls, reds) {
-  const why = {
-    trend: `You picked ${COUNTRIES[S.target].name} because of a social media trend. Check that the trend is local: search the hashtag in the local language and count local sellers before you spend.`,
-    friend: `You picked ${COUNTRIES[S.target].name} because a friend lives there. Use the friend for 5 customer interviews, not as proof of a market.`,
-    competitor: `You picked ${COUNTRIES[S.target].name} because a competitor went there. Find out if it worked for them before you follow.`,
-    data: ""
-  }[S.reason];
+  const why = reason().advice ? `You picked ${COUNTRIES[S.target].name} because ${reason().short}. ` + reason().advice.replace("{T}", COUNTRIES[S.target].name) : "";
   const alt = closestMarket();
   const altTxt = alt.code !== S.target ? ` For comparison: ${COUNTRIES[alt.code].name} has the best culture fit for you (${alt.score}).` : "";
   const first = reds[0] ? FIX[reds[0].id] : "Prepare the shop and ads in the local language.";
@@ -359,7 +354,7 @@ function renderResult() {
   if (total >= 70 && reds.length <= 1) { verdict = "Go: start with a small test"; cls = "green"; }
   else if (total >= 45) { verdict = "Test small before spending more"; cls = "yellow"; }
   else { verdict = "No-go for now"; cls = "red"; }
-  if ((S.reason === "trend" || S.reason === "friend") && cls === "green") { verdict = "Test small before spending more"; cls = "yellow"; }
+  if (reason().hunch && cls === "green") { verdict = "Test small before spending more"; cls = "yellow"; }
   const byKey = (a, b) => (weight(b) - weight(a)) || ((a.id === "sunday") - (b.id === "sunday"));
   const ordered = [...reds.sort(byKey), ...yell.sort(byKey)];
   const fixes = [...ordered.filter((d) => d.id !== "sunday"), ...ordered.filter((d) => d.id === "sunday")].slice(0, 3).map((d) => `${d.title}: ${d.v[S.target][1]}`);
@@ -386,9 +381,8 @@ function aiPrompt() {
   const ds = checkedDims();
   const lines = ds.map((d) => `- ${d.title}: ${STATUS_TXT[statusOf(d)]}. Home: ${d.v[S.home][1]} Target: ${d.v[S.target][1]}`);
   const sw = swotData();
-  const reasons = { data: "market research", trend: "a social media trend", friend: "a friend lives there", competitor: "a competitor went there" };
   return `I run a young start-up from ${COUNTRIES[S.home].name}. Sector: ${sector().name} (${sector().group.toLowerCase()}). Product: ${S.product || "(not given)"}.
-I want to expand to ${COUNTRIES[S.target].name}. I picked it because of ${reasons[S.reason]}.
+I want to expand to ${COUNTRIES[S.target].name}. I picked it because ${reason().short}.
 I used the CultureFit tool (PESTEL, Porter's Five Forces, SWOT/TOWS, Rumelt, Mintzberg, Rogers). Results:
 Culture Fit ${cultureScore()}/100, Market Attractiveness ${marketScore()}/100, Adoption Potential ${adoptionScore()}/100.
 Five Forces (1 weak to 5 strong): ${FORCES.map((f) => f.name + " " + S.forces[f.id]).join(", ")}.

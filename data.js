@@ -252,3 +252,38 @@ const SOURCES = [
   ["Japan Consumer Affairs Agency (stealth marketing rules)", "https://www.caa.go.jp/en/"],
   ["GDPR overview (European Commission)", "https://commission.europa.eu/law/law-topic/data-protection_en"]
 ];
+
+// "Why this country?" answers. hunch = a reason that is not evidence about the market (Rumelt: not a diagnosis).
+const REASONS = [
+  { id: "data", label: "Market research and numbers", short: "market research", hunch: false,
+    advice: "" },
+  { id: "demand", label: "Customers from there already buy from us", short: "customers from there already buy from us", hunch: false,
+    advice: "Good evidence. Check how many orders came from {T} last 3 months and what those buyers have in common." },
+  { id: "partner", label: "A local partner or distributor offered to sell for us", short: "a local partner offered to sell for us", hunch: false,
+    advice: "A partner lowers the risk. Check their track record and agree a small first order before exclusivity." },
+  { id: "close", label: "It's close to home and easy to ship to", short: "it is close and easy to ship to", hunch: false,
+    advice: "Distance helps with delivery, but check that buyers in {T} actually want the product." },
+  { id: "language", label: "Someone on our team speaks the language", short: "someone on our team speaks the language", hunch: false,
+    advice: "Language helps with support and ads. It does not prove demand: test it." },
+  { id: "big", label: "It's a big market", short: "it is a big market", hunch: true,
+    rumelt: "\"It's a big market\" is not a diagnosis. Big markets also have more competitors.",
+    advice: "A big market also means more rivals. Pick one city or one customer group in {T} to test first." },
+  { id: "cheap", label: "Ads or costs look cheap there", short: "ads or costs look cheap", hunch: true,
+    rumelt: "Cheap ads are a cost, not a reason people will buy.",
+    advice: "Cheap clicks don't mean sales. Count cost per sale in the test, not cost per click." },
+  { id: "trend", label: "It looks big on TikTok or Instagram", short: "a social media trend", hunch: true,
+    rumelt: "You picked the country because of a social media trend. A trend is not a diagnosis.",
+    advice: "Check that the trend is local: search the hashtag in the local language and count local sellers in {T} before you spend." },
+  { id: "friend", label: "A friend or relative lives there", short: "a friend lives there", hunch: true,
+    rumelt: "You picked the country because a friend lives there. That is a contact, not a market.",
+    advice: "Use your friend in {T} for 5 customer interviews, not as proof of a market." },
+  { id: "competitor", label: "A competitor went there", short: "a competitor went there", hunch: true,
+    rumelt: "You follow a competitor. Ask why they went and whether it worked.",
+    advice: "Find out if it worked for the competitor in {T} before you follow: check their reviews, prices and if they are still there." },
+  { id: "programme", label: "A grant, accelerator or event took us there", short: "a grant, accelerator or event took us there", hunch: true,
+    rumelt: "A grant or event pays for the trip, not for customers.",
+    advice: "Use the programme in {T} to meet 10 potential buyers, and decide on their answers, not on the free trip." },
+  { id: "gut", label: "We like the country / gut feeling", short: "a gut feeling", hunch: true,
+    rumelt: "A gut feeling is not a diagnosis.",
+    advice: "Turn the feeling into a test: write down what would prove you wrong in {T}, then run the small test." }
+];
