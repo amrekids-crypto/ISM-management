@@ -215,8 +215,8 @@ const DIMS = [
     }}
 ];
 
-const STRENGTHS = ["Low price", "Unique product", "Strong social media", "Fast delivery", "Team speaks English", "Experience in the Baltics"];
-const WEAKNESSES = ["Small budget", "No local language speaker", "No local partner", "Team of 1 to 3 people", "No brand abroad"];
+const STRENGTHS = ["Low price", "High quality", "Unique product", "Eco or sustainable product", "Already selling well at home", "Good reviews and loyal customers", "Strong social media", "Fast delivery", "Digital product, no shipping", "Team speaks English", "Founders know the industry"];
+const WEAKNESSES = ["Small budget", "No sales yet at home", "No local language speaker", "No local partner", "No brand abroad", "Team of 1 to 3 people", "Founders also study or work", "Slow or costly shipping", "No legal or tax know-how", "Product is hard to adapt", "Support only in our time zone"];
 
 const FORCES = [
   { id: "rivalry", q: "How many competitors already sell something like this there?", name: "Rivalry among competitors", low: "Few rivals", high: "Crowded market" },

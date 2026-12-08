@@ -51,6 +51,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | "Why this country?": 12 answers (5 evidence, 7 hunch), each with its own Rumelt warning and next-step advice | data.js, app.js, index.html | 07:55 UTC |
 
+| Claude (session A) | 11 strengths and 11 weaknesses (removed "Experience in the Baltics"), each with its own TOWS move | data.js, app.js | 07:56 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.

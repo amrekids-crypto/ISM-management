@@ -16,6 +16,8 @@ let S = Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || "{}"
 if (!SECTORS.some((x) => x.id === S.sector)) S.sector = SECTORS[0].id;
 if (!COUNTRIES[S.home]) S.home = "LT";
 if (!COUNTRIES[S.target] || S.target === S.home) S.target = Object.keys(COUNTRIES).find((k) => k !== S.home);
+S.strengths = (S.strengths || []).filter((x) => STRENGTHS.includes(x));
+S.weaknesses = (S.weaknesses || []).filter((x) => WEAKNESSES.includes(x));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const C = (code) => COUNTRIES[code].name;
@@ -78,18 +80,29 @@ const FIX = {
 };
 const STR_MOVE = {
   "Low price": "Lead with price: compare yourself openly with local rivals.",
+  "High quality": "Sell on quality: show materials, tests and a guarantee in the local language.",
   "Unique product": "Show what locals can't buy elsewhere; aim at innovators first.",
+  "Eco or sustainable product": "Use the eco angle where buyers pay for it; back it with a real certificate.",
+  "Already selling well at home": "Copy what works at home: same best-seller, same ad, translated.",
+  "Good reviews and loyal customers": "Translate your best reviews and ask happy customers abroad for new ones.",
   "Strong social media": "Reach early adopters on social media, in the local language.",
-  "Fast delivery": "Promise and prove fast delivery from the Baltics.",
+  "Fast delivery": "Promise and prove fast delivery; put the delivery time on every ad.",
+  "Digital product, no shipping": "Launch online in days: no customs or delivery, test with paid ads first.",
   "Team speaks English": "Handle support and partners in English while you translate the shop.",
-  "Experience in the Baltics": "Reuse what worked at home where the market is similar."
+  "Founders know the industry": "Use your industry contacts to find the first local buyer or partner."
 };
 const WEAK_MOVE = {
   "Small budget": "Cap the first test at the budget you set and start online only.",
+  "No sales yet at home": "Prove the product at home first, or run the foreign test as your very first market test.",
   "No local language speaker": "Hire a freelance translator or native student for shop and ads.",
   "No local partner": "Find one local partner (reseller, influencer, marketplace) before scaling.",
+  "No brand abroad": "Borrow trust: marketplaces, local reviews, small influencers.",
   "Team of 1 to 3 people": "Use a marketplace or agency so the team stays small.",
-  "No brand abroad": "Borrow trust: marketplaces, local reviews, small influencers."
+  "Founders also study or work": "Pick one market and a test that needs under 5 hours a week.",
+  "Slow or costly shipping": "Use a local fulfilment centre or marketplace warehouse, or start with pre-orders.",
+  "No legal or tax know-how": "Pay for one hour with a local accountant before the first sale.",
+  "Product is hard to adapt": "Choose a market where few culture rows are red, so less needs changing.",
+  "Support only in our time zone": "Set clear reply times and use a chatbot or FAQ in the local language."
 };
 // the market most similar to home for this sector (for WT and next-step advice)
 function closestMarket() {
