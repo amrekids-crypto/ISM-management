@@ -36,6 +36,7 @@ We pasted the hackathon brief into Claude Code and asked: "Need to create a proj
 - The Ask Gemini button could be blocked on iPhone (the tab opened after an async copy). Fixed: copy first without waiting, then open the tab.
 - The market score silently used default slider values. Now the result says so.
 - The AI wrote estimated times in WORKLOG that were ahead of the real clock; we corrected them from git.
+- A QA review by a second AI (Gemini) found the Rumelt box shown twice, the default sector using average Five Forces values, "Infinity%" when the weekly target was 0 and 20+ untranslated strings. We fixed these before the deadline.
 - The AI could not turn on GitHub Pages (no permission); we did it by hand in Settings.
 
 ## Course models inside the app and where the user sees them

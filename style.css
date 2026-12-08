@@ -80,7 +80,7 @@ input[type=range] { padding: 0; border: 0; background: transparent; accent-color
 .swot div:nth-child(even), .tows div:nth-child(even) { padding-left: 12px; }
 .swot h4, .tows h4 { margin: 0 0 4px; font-size: 14px; }
 .swot ul, .tows ul { margin: 0; padding-left: 16px; }
-@media (max-width: 560px) { .tows { grid-template-columns: 1fr; } .tows div { border-right: 0 !important; padding-left: 0 !important; } }
+@media (max-width: 560px) { .swot, .tows { grid-template-columns: 1fr; } .swot div, .tows div { border-right: 0 !important; padding-left: 0 !important; } }
 
 .verdict { padding: 12px 16px; margin: 12px 0; font-size: 15px; border-left: 4px solid var(--rule); background: var(--sheet); }
 .verdict.green { border-left-color: var(--ok); } .verdict.yellow { border-left-color: var(--risk); } .verdict.red { border-left-color: var(--no); }

@@ -1,0 +1,43 @@
+// LT and RU for strings found missing in the QA review
+Object.assign(I18N.lt, {
+  "Go: start with a small test": "Pirmyn: pradėkite nuo mažo testo",
+  "Good strategy: diagnosis, policy and actions fit together.": "Gera strategija: diagnozė, kryptis ir veiksmai dera tarpusavyje.",
+  "Weak strategy: fix these first.": "Silpna strategija: pirmiausia pataisykite tai.",
+  "The forces are weak enough to make money here.": "Jėgos pakankamai silpnos, kad čia būtų galima uždirbti.",
+  "Likely to spread fast among early adopters.": "Tikėtina, kad greitai paplis tarp ankstyvųjų pirkėjų.",
+  "Hard to adopt; rethink the product for this market.": "Sunku priimti; permąstykite produktą šiai rinkai.",
+  "Two weeks in a row below 50% of target. Stop rule says: stop or change the plan.": "Dvi savaites iš eilės mažiau nei 50% tikslo. Sustojimo taisyklė sako: sustokite arba keiskite planą.",
+  "Deliberate strategy on track: the plan works as written.": "Apgalvota strategija veikia: planas veikia taip, kaip parašyta.",
+  "Week": "Savaitė", "Spent": "Išleista", "Total": "Iš viso", "vs target": "palyginti su tikslu", "Note": "Pastaba",
+  "Nothing major. Still run a small test.": "Nieko didelio. Vis tiek atlikite mažą testą.",
+  "No extra sector rules on file.": "Papildomų sektoriaus taisyklių neturime.",
+  "No extra sector rules on file. Check with the official regulator.": "Papildomų sektoriaus taisyklių neturime. Pasitikrinkite pas oficialų reguliuotoją.",
+  "None found": "Nerasta", "No red flags": "Raudonų vėliavėlių nėra",
+  "Prompt copied. Paste it into Gemini and press Enter.": "Užklausa nukopijuota. Įklijuokite ją į Gemini ir spauskite Enter.",
+  "Open \"See the prompt\", copy it, then paste it into Gemini.": "Atidarykite \"Rodyti užklausą\", nukopijuokite ir įklijuokite į Gemini.",
+  "Enter spend and sign-ups.": "Įveskite išlaidas ir registracijas.",
+  "Clear all answers?": "Ištrinti visus atsakymus?",
+  "Pick at least one area in step 2.": "2 žingsnyje pasirinkite bent vieną sritį.",
+  "Compatibility, the fifth one, is worked out from your culture check.": "Penktas, suderinamumas, apskaičiuojamas iš jūsų kultūros patikros."
+});
+Object.assign(I18N.ru, {
+  "Go: start with a small test": "Вперёд: начните с маленького теста",
+  "Good strategy: diagnosis, policy and actions fit together.": "Хорошая стратегия: диагноз, курс и действия сходятся.",
+  "Weak strategy: fix these first.": "Слабая стратегия: сначала исправьте это.",
+  "The forces are weak enough to make money here.": "Силы достаточно слабые, чтобы здесь можно было заработать.",
+  "Likely to spread fast among early adopters.": "Скорее всего, быстро разойдётся среди ранних последователей.",
+  "Hard to adopt; rethink the product for this market.": "Принять будет трудно; переосмыслите продукт для этого рынка.",
+  "Two weeks in a row below 50% of target. Stop rule says: stop or change the plan.": "Две недели подряд меньше 50% цели. Правило остановки: остановитесь или поменяйте план.",
+  "Deliberate strategy on track: the plan works as written.": "Запланированная стратегия работает: план идёт как написано.",
+  "Week": "Неделя", "Spent": "Потрачено", "Total": "Всего", "vs target": "от цели", "Note": "Заметка",
+  "Nothing major. Still run a small test.": "Ничего серьёзного. Но маленький тест всё равно проведите.",
+  "No extra sector rules on file.": "Дополнительных правил для сектора нет.",
+  "No extra sector rules on file. Check with the official regulator.": "Дополнительных правил для сектора нет. Уточните у официального регулятора.",
+  "None found": "Не найдено", "No red flags": "Красных флагов нет",
+  "Prompt copied. Paste it into Gemini and press Enter.": "Промт скопирован. Вставьте его в Gemini и нажмите Enter.",
+  "Open \"See the prompt\", copy it, then paste it into Gemini.": "Откройте \"Показать промпт\", скопируйте его и вставьте в Gemini.",
+  "Enter spend and sign-ups.": "Введите расходы и регистрации.",
+  "Clear all answers?": "Удалить все ответы?",
+  "Pick at least one area in step 2.": "Выберите хотя бы одну область на шаге 2.",
+  "Compatibility, the fifth one, is worked out from your culture check.": "Пятый атрибут, совместимость, считается по вашей проверке культуры."
+});

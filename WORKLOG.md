@@ -73,6 +73,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | Empty test block on the result now shows a worked example (3 demo weeks and the Mintzberg verdict) | app.js, i18n-selling.js | 09:15 UTC |
 
+| Claude (session A) | QA fixes from Gemini review (FEEDBACK.md on feedback/qa-review): Rumelt box shown twice, sector Five Forces on first load, zero target/budget guards, SWOT translated in PDF, 20+ missing LT/RU strings, SWOT one column on phones, Rogers 5th attribute hint, duplicate sources. Not done: Hype Check (needs server/API), RU/LT keyword detection, Rogers label overlap in LT/RU | app.js, style.css, index.html, data.js, i18n-fixes.js | 09:20 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.

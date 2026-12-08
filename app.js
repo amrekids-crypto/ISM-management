@@ -5,7 +5,7 @@ const KEY = "culturefit-v1";
 const defaults = {
   step: 1, gut: 7, home: "LT", target: "LV", sector: "fashion", product: "", reason: "data", buyer: "b2c", channel: "shop", price: "mid",
   strengths: [], weaknesses: [], cats: CATEGORIES.map((c) => c.id),
-  forces: { rivalry: 3, buyers: 3, suppliers: 3, substitutes: 3, entrants: 3 },
+  forces: Object.assign({}, SECTORS[0].forces),
   diag: "", policy: "", actions: "",
   rogers: { advantage: 3, simplicity: 3, trialability: 3, observability: 3 },
   budget: 500, weeks: 4, targetWeek: 10,
@@ -24,6 +24,7 @@ function shareUrl() {
   return location.href.split("#")[0] + "#s=" + btoa(unescape(encodeURIComponent(JSON.stringify(keep))));
 }
 if (!SECTORS.some((x) => x.id === S.sector)) S.sector = SECTORS[0].id;
+if (!S.forcesTouched) S.forces = Object.assign({}, (SECTORS.find((x) => x.id === S.sector) || SECTORS[0]).forces);
 if (!BUYERS.some((x) => x.id === S.buyer)) S.buyer = "b2c";
 if (!CHANNELS.some((x) => x.id === S.channel)) S.channel = "shop";
 if (!PRICES.some((x) => x.id === S.price)) S.price = "mid";
@@ -168,7 +169,7 @@ function initSetup() {
   $("sector").value = S.sector;
   $("sector").addEventListener("input", () => {
     S.sector = $("sector").value;
-    S.forces = Object.assign({}, sector().forces);
+    S.forces = Object.assign({}, sector().forces); S.forcesTouched = false;
     FORCES.forEach((f) => { if ($("f_" + f.id)) $("f_" + f.id).value = S.forces[f.id]; });
     save(); renderAll();
   });
@@ -207,7 +208,7 @@ function renderCards() {
     });
   });
   const hidden = DIMS.filter((d) => S.cats.includes(d.cat) && weight(d) === 0).length;
-  $("cards").innerHTML = html || "<p>Pick at least one area above.</p>";
+  $("cards").innerHTML = html || "<p>Pick at least one area in step 2.</p>";
   const ds = checkedDims();
   const n = (s) => ds.filter((d) => statusOf(d) === s).length;
   $("cultureScore").innerHTML = `<div>Culture Fit Score</div><div class="big">${cultureScore()}/100</div>
@@ -246,8 +247,8 @@ function swotData() {
   const yl = ds.filter((d) => statusOf(d) === "yellow");
   const Ty = yl.length ? [trString("Needs adapting:") + " " + yl.map((d) => trString(d.title).toLowerCase()).join(", ")] : [];
   FORCES.filter((f) => S.forces[f.id] >= 4).forEach((f) => Th.push(trString(f.high) + " (" + trString(f.name).toLowerCase() + ")"));
-  const W = [...S.weaknesses, ...Ty];
-  return { S: S.strengths, W, O, T: Th };
+  const W = [...S.weaknesses.map(trString), ...Ty];
+  return { S: S.strengths.map(trString), W, O, T: Th };
 }
 function li(arr, empty) { return arr.length ? "<ul>" + arr.map((x) => `<li>${esc(x)}</li>`).join("") + "</ul>" : `<p class="tag">${empty}</p>`; }
 function towsData() {
@@ -294,7 +295,7 @@ function rumeltData() {
 }
 function renderRumelt() {
   const { cls, head, problems } = rumeltData();
-  $("rumelt").className = "verdict " + cls;
+  $("rumelt").className = "hidden"; $("rumelt").dataset.cls = cls;
   $("rumelt").innerHTML = `<b>${head}</b>${li(problems, "")}`;
 }
 
@@ -326,7 +327,7 @@ function initRogers() {
     $(id).addEventListener("input", () => { S[id] = $(id).value; save(); renderRumelt(); renderResult(); });
   });
   $("addLog").onclick = () => {
-    if ($("logSpent").value === "" || $("logResult").value === "") return alert("Enter spend and sign-ups.");
+    if ($("logSpent").value === "" || $("logResult").value === "") return alert(trString("Enter spend and sign-ups."));
     S.log.push({ spent: +$("logSpent").value, result: +$("logResult").value, note: $("logNote").value });
     $("logSpent").value = $("logResult").value = $("logNote").value = "";
     save(); renderAll();
@@ -354,14 +355,15 @@ function testExampleHtml() {
 function testVerdict() {
   if (!S.log.length) return null;
   const spent = S.log.reduce((a, w) => a + w.spent, 0);
+  const tgt = Math.max(1, +S.targetWeek || 0), bud = +S.budget || 0;
   const last2 = S.log.slice(-2);
-  const weak = last2.length === 2 && last2.every((w) => w.result < S.targetWeek * 0.5);
+  const weak = last2.length === 2 && last2.every((w) => w.result < tgt * 0.5);
   const changes = S.log.filter((w) => /chang|switch|add|drop|mov|new|pivot|stop|start|replac|tri|test/i.test(w.note)).length;
-  const lastHit = S.log[S.log.length - 1].result >= S.targetWeek;
-  if (spent >= S.budget && lastHit) return { cls: "yellow", txt: T("Budget used up (€{s} of €{b}), but the last week hit the target. Decide on purpose whether to raise the budget: don't let sunk costs decide (escalation of commitment).", { s: spent, b: S.budget }) };
-  if (spent >= S.budget) return { cls: "red", txt: T("Budget cap hit (€{s} of €{b}). Stop rule says: stop and review. Don't escalate commitment.", { s: spent, b: S.budget }) };
+  const lastHit = S.log[S.log.length - 1].result >= tgt;
+  if (bud > 0 && spent >= bud && lastHit) return { cls: "yellow", txt: T("Budget used up (€{s} of €{b}), but the last week hit the target. Decide on purpose whether to raise the budget: don't let sunk costs decide (escalation of commitment).", { s: spent, b: S.budget }) };
+  if (bud > 0 && spent >= bud) return { cls: "red", txt: T("Budget cap hit (€{s} of €{b}). Stop rule says: stop and review. Don't escalate commitment.", { s: spent, b: S.budget }) };
   if (weak) return { cls: "red", txt: "Two weeks in a row below 50% of target. Stop rule says: stop or change the plan." };
-  if (S.log.length >= S.weeks && !lastHit) return { cls: "red", txt: T("The planned {w}-week test is over and the target was not reached. Decide now: stop, or write a new plan. Don't just keep going.", { w: S.weeks }) };
+  if (S.log.length >= Math.max(1, +S.weeks || 0) && !lastHit) return { cls: "red", txt: T("The planned {w}-week test is over and the target was not reached. Decide now: stop, or write a new plan. Don't just keep going.", { w: S.weeks }) };
   if (lastHit && changes) return { cls: "green", txt: T("Emergent strategy is working: you changed course {n} time(s) and the last week hit the target. Write the new plan down: it becomes your deliberate strategy.", { n: changes }) };
   if (lastHit) return { cls: "green", txt: "Deliberate strategy on track: the plan works as written." };
   return { cls: "yellow", txt: T("Below target, still within budget (€{s} of €{b}). Keep testing, log what you change.", { s: spent, b: S.budget }) };
@@ -372,8 +374,8 @@ function renderTest() {
   $("adoption").innerHTML = `<div>Adoption Potential (Rogers)</div><div class="big">${a}/100</div><div>${a >= 65 ? "Likely to spread fast among early adopters." : a >= 40 ? "Will spread slowly; make it easier to try." : "Hard to adopt; rethink the product for this market."}</div>`;
   let spent = 0;
   $("log").innerHTML = S.log.length ? `<table><tr><th>Week</th><th>Spent</th><th>Total</th><th>Sign-ups</th><th>vs target</th><th>Note</th></tr>${S.log.map((w, i) => {
-    spent += w.spent; const pct = Math.round((w.result / S.targetWeek) * 100);
-    return `<tr><td>${i + 1}</td><td>€${w.spent}</td><td>€${spent}</td><td>${w.result}</td><td>${pct}%</td><td>${esc(w.note)}</td></tr>`;
+    spent += w.spent; const pct = S.targetWeek > 0 ? Math.round((w.result / S.targetWeek) * 100) : "-";
+    return `<tr><td>${i + 1}</td><td>€${w.spent}</td><td>€${spent}</td><td>${w.result}</td><td>${pct === "-" ? "-" : pct + "%"}</td><td>${esc(w.note)}</td></tr>`;
   }).join("")}</table>` : "";
   const v = testVerdict();
   $("mintz").className = "verdict " + (v ? v.cls : "");
@@ -454,7 +456,7 @@ function renderResult() {
     <h2>3 things to change before launch</h2>${li(fixes, "Nothing major. Still run a small test.")}
     <h2>${esc(T("Sector rules: {s}", { s: sector().name }))}</h2>${li(sectorTips(), "No extra sector rules on file.")}
     <h2>${trString("How you sell")}</h2><p class="tag">${esc(sellLabel(BUYERS, S.buyer))} · ${esc(sellLabel(CHANNELS, S.channel))} · ${esc(sellLabel(PRICES, S.price))}</p>${li(sellingTips(), "Nothing extra for this way of selling.")}
-    <h2>Strategy check (Rumelt)</h2><p class="tag">A good strategy has a diagnosis, a guiding policy and coherent actions.</p><div class="verdict ${$("rumelt").className.split(" ")[1] || ""}">${$("rumelt").innerHTML}</div>
+    <h2>Strategy check (Rumelt)</h2><p class="tag">A good strategy has a diagnosis, a guiding policy and coherent actions.</p><div class="verdict ${$("rumelt").dataset.cls || ""}">${$("rumelt").innerHTML}</div>
     <h2>${trString("Your test (Mintzberg)")}</h2>${tv ? `<div class="verdict ${tv.cls}">${tv.txt}</div>` : `<div>${testExampleHtml()}</div>`}`;
 }
 
@@ -497,7 +499,7 @@ $("askAI").onclick = () => {
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => {}, () => {});
   const w = window.open("https://gemini.google.com/app", "_blank");
   if (w) w.opener = null;
-  $("askNote").textContent = ok ? "Prompt copied. Paste it into Gemini and press Enter." : "Open \"See the prompt\", copy it, then paste it into Gemini.";
+  $("askNote").textContent = ok ? trString("Prompt copied. Paste it into Gemini and press Enter.") : trString("Open \"See the prompt\", copy it, then paste it into Gemini.");
 };
 document.querySelectorAll(".lang button").forEach((b) => (b.onclick = () => setLang(b.dataset.lang)));
 $("exportPdf").onclick = async () => {
@@ -515,7 +517,7 @@ $("shareLink").onclick = () => {
   $("askNote").textContent = ok ? trString("Link copied. Anyone who opens it sees this result with your answers.") : url;
 };
 $("logo").onclick = (e) => { e.preventDefault(); go(1); };
-$("reset").onclick = () => { if (confirm("Clear all answers?")) { localStorage.removeItem(KEY); location.reload(); } };
+$("reset").onclick = () => { if (confirm(trString("Clear all answers?"))) { localStorage.removeItem(KEY); location.reload(); } };
 $("sources").innerHTML = SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("");
 
 initSetup();
