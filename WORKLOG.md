@@ -67,6 +67,10 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | Team names in README and BUILD_LOG; Final version commit | README.md, BUILD_LOG.md, WORKLOG.md | 08:40 UTC |
 
+| Claude agents | 12 more countries with flags and LT/RU names; 10 more sectors with tips and LT/RU | data-more-2.js, sectors-tips-2.js, i18n-countries-2.js, sectors-more.js, i18n-sectors-2.js, flags/ | 09:00 UTC |
+
+| Claude (session A) | New questions: who buys, sales channel, price level (weights, marketplace names, price vs wages), in result, prompt and PDF | selling.js, i18n-selling.js, app.js, summary.js, index.html | 09:02 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.

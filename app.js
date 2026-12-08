@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id);
 const KEY = "culturefit-v1";
 
 const defaults = {
-  step: 1, gut: 7, home: "LT", target: "LV", sector: "fashion", product: "", reason: "data",
+  step: 1, gut: 7, home: "LT", target: "LV", sector: "fashion", product: "", reason: "data", buyer: "b2c", channel: "shop", price: "mid",
   strengths: [], weaknesses: [], cats: CATEGORIES.map((c) => c.id),
   forces: { rivalry: 3, buyers: 3, suppliers: 3, substitutes: 3, entrants: 3 },
   diag: "", policy: "", actions: "",
@@ -24,6 +24,9 @@ function shareUrl() {
   return location.href.split("#")[0] + "#s=" + btoa(unescape(encodeURIComponent(JSON.stringify(keep))));
 }
 if (!SECTORS.some((x) => x.id === S.sector)) S.sector = SECTORS[0].id;
+if (!BUYERS.some((x) => x.id === S.buyer)) S.buyer = "b2c";
+if (!CHANNELS.some((x) => x.id === S.channel)) S.channel = "shop";
+if (!PRICES.some((x) => x.id === S.price)) S.price = "mid";
 if (!COUNTRIES[S.home]) S.home = "LT";
 if (!COUNTRIES[S.target] || S.target === S.home) S.target = Object.keys(COUNTRIES).find((k) => k !== S.home);
 S.strengths = (S.strengths || []).filter((x) => STRENGTHS.includes(x));
@@ -44,7 +47,7 @@ function statusOf(dim) {
 }
 function reason() { return REASONS.find((x) => x.id === S.reason) || REASONS[0]; }
 function sector() { return SECTORS.find((x) => x.id === S.sector) || SECTORS[0]; }
-function weight(d) { const w = sector().weights[d.id]; return w === undefined ? 1 : w; }
+function weight(d) { const w = sector().weights[d.id]; return sellWeight(d.id, w === undefined ? 1 : w); }
 function hasData(d) { return d.v[S.home] && d.v[S.target]; }
 function checkedDims() { return DIMS.filter((d) => S.cats.includes(d.cat) && weight(d) > 0 && hasData(d)); }
 function weightedFit(ds) {
@@ -146,7 +149,9 @@ function initSetup() {
   const opts = Object.keys(COUNTRIES).map((k) => `<option value="${k}">${C(k)}</option>`).join("");
   $("home").innerHTML = opts; $("target").innerHTML = opts;
   $("reason").innerHTML = REASONS.map((x) => `<option value="${x.id}">${esc(x.label)}</option>`).join("");
-  ["home", "target", "product", "reason"].forEach((id) => {
+  const opt = (list) => list.map((x) => `<option value="${x.id}">${esc(x.label)}</option>`).join("");
+  $("buyer").innerHTML = opt(BUYERS); $("channel").innerHTML = opt(CHANNELS); $("price").innerHTML = opt(PRICES);
+  ["home", "target", "product", "reason", "buyer", "channel", "price"].forEach((id) => {
     $(id).value = S[id];
     $(id).addEventListener("input", () => {
       S[id] = $(id).value;
@@ -159,7 +164,7 @@ function initSetup() {
     });
   });
   const groups = [...new Set(SECTORS.map((x) => x.group))];
-  $("sector").innerHTML = groups.map((g) => `<optgroup label="${g}">${SECTORS.filter((x) => x.group === g).map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join("")}</optgroup>`).join("");
+  $("sector").innerHTML = groups.map((g) => `<optgroup data-g="${g}" label="${g}">${SECTORS.filter((x) => x.group === g).map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join("")}</optgroup>`).join("");
   $("sector").value = S.sector;
   $("sector").addEventListener("input", () => {
     S.sector = $("sector").value;
@@ -436,6 +441,7 @@ function renderResult() {
     <h2>${trString("Market map: all countries for your sector")}</h2><p class="tag">${trString("Culture fit from your home country, with your sector's key rows counted double. Your target is marked.")}</p>${marketMapHtml()}
     <h2>3 things to change before launch</h2>${li(fixes, "Nothing major. Still run a small test.")}
     <h2>${esc(T("Sector rules: {s}", { s: sector().name }))}</h2>${li(sectorTips(), "No extra sector rules on file.")}
+    <h2>${trString("How you sell")}</h2><p class="tag">${esc(sellLabel(BUYERS, S.buyer))} · ${esc(sellLabel(CHANNELS, S.channel))} · ${esc(sellLabel(PRICES, S.price))}</p>${li(sellingTips(), "Nothing extra for this way of selling.")}
     <h2>Strategy check (Rumelt)</h2><p class="tag">A good strategy has a diagnosis, a guiding policy and coherent actions.</p><div class="verdict ${$("rumelt").className.split(" ")[1] || ""}">${$("rumelt").innerHTML}</div>
     <h2>Test so far</h2><div class="verdict ${tv ? tv.cls : ""}">${tv ? tv.txt : "No test weeks logged yet."}</div>`;
 }
@@ -462,6 +468,7 @@ function renderAll() {
   renderCards(); renderMarket(); renderStrategy(); renderTest(); renderResult();
   if ($("aiPrompt")) $("aiPrompt").value = aiPrompt();
   translatePage();
+  document.querySelectorAll("#sector optgroup").forEach((g) => (g.label = trString(g.dataset.g)));
 }
 document.querySelectorAll("#steps button").forEach((b) => (b.onclick = () => go(+b.dataset.step)));
 document.querySelectorAll("button.next").forEach((b) => (b.onclick = () => go(+b.dataset.go)));

@@ -17,11 +17,12 @@ We pasted the hackathon brief into Claude Code and asked: "Need to create a proj
 - 09:55 Fixes after an independent fact check and review.
 
 - 10:30 Unique features: gut-vs-evidence check, market map of all 24 countries, share link that carries answers in the URL; PDF summary and a fuller Gemini prompt; EN/LT/RU switch.
+- 11:00 Two more agents in parallel: 12 more countries (37 in total) and 10 more sectors (20 in total), with LT and RU text. We added three new questions: who buys, sales channel and price level, which change the weights and advice.
 
 ## Three biggest changes
 
 1. From a tool that showed results on every step to a 3-screen questionnaire that ends with one personal result. Users answer first and are not influenced by scores while answering.
-2. From 7 countries and one generic product to 25 countries and 10 sectors. The sector decides which rules matter: for SaaS, returns and Sunday trading are hidden; for food, religion and import rules count double; sector rules are added (e.g. EU allergen labels, halal in the UAE).
+2. From 7 countries and one generic product to 37 countries, 20 sectors and three questions on how the start-up sells (buyer, channel, price). The sector decides which rules matter: for SaaS, returns and Sunday trading are hidden; for food, religion and import rules count double; sector rules are added (e.g. EU allergen labels, halal in the UAE).
 3. The result became advice, not only a score: a "Your next step" box that reacts to why the founder chose the country (TikTok trend, a friend, a competitor), names the first fix and compares with the market closest to home.
 
 ## What the AI got wrong and how we fixed it
@@ -52,7 +53,7 @@ We pasted the hackathon brief into Claude Code and asked: "Need to create a proj
 
 | Tool | What for | What we checked | What we changed |
 |---|---|---|---|
-| Claude Code (cloud session) with 4 sub-agents | Ideas, all code, country and sector data, design, README, this log | Ran the app on phone and desktop; automated test of 2 home countries x 24 targets x 10 sectors (no errors); read every result screen | Picked the challenge and the core idea ourselves; asked for questionnaire-first flow, more countries and sectors, Ask Gemini button; rejected and fixed the issues listed above |
+| Claude Code (cloud session) with 4 sub-agents | Ideas, all code, country and sector data, design, README, this log | Ran the app on phone and desktop; automated test of 2 home countries x 36 targets x 20 sectors x 3 buyer types x 6 channels, 25,920 cases (no errors), PDF in EN/LT/RU; read every result screen | Picked the challenge and the core idea ourselves; asked for questionnaire-first flow, more countries and sectors, Ask Gemini button; rejected and fixed the issues listed above |
 | Claude (web) | Independent check of the live app, repo and facts | Compared wages, leave and Sunday trading rules with official government sites | Updated 9 wage figures, Sunday trading text, added Polish and Lithuanian sources |
 | Gemini | Not used to build. The app's "Ask Gemini" button sends the user's own result to Gemini for a second opinion | | |
 

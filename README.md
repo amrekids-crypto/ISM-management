@@ -13,9 +13,11 @@ Gen Z founders can sell online to any country from day one. Many pick the first 
 
 A young Lithuanian (or Latvian) start-up picks its home country and a target country. The app compares the two side by side across 18 rules in 6 areas (colours and symbols, meetings, workers, payments, marketing law, calendar) and marks each one acceptable, risky or not acceptable. It then rates the market, builds a strategy, checks whether that strategy is real, and helps run a small, capped test before the company spends serious money.
 
-Countries (25): Lithuania, Latvia, Estonia, Poland, Germany, Finland, Sweden, Norway, UK, Ireland, France, Netherlands, Spain, Italy, Ukraine, Turkey, USA, Canada, Japan, China, South Korea, India, Singapore, Australia, UAE.
+Countries (37): Lithuania, Latvia, Estonia, Poland, Germany, Austria, Switzerland, Czechia, Hungary, Romania, Finland, Sweden, Norway, Denmark, UK, Ireland, France, Belgium, Netherlands, Spain, Portugal, Italy, Greece, Ukraine, Turkey, USA, Canada, Mexico, Brazil, Japan, China, South Korea, India, Singapore, Australia, UAE, Saudi Arabia.
 
-Sectors (10 products and services): the chosen sector decides which rules matter (hidden or counted double), sets typical Five Forces values and adds sector rules for the target country (e.g. CPNP for cosmetics in the EU, halal for food in the UAE).
+Sectors (20 products and services): the chosen sector decides which rules matter (hidden or counted double), sets typical Five Forces values and adds sector rules for the target country (e.g. CPNP for cosmetics in the EU, halal for food in the UAE).
+
+How you sell: who buys (people, companies or both), the channel (own shop, marketplace, social media, distributor, own physical shop, local team) and the price level. B2B makes meetings and decision rows count double and hides consumer returns; a marketplace names the biggest local marketplaces; your own shop or team brings in wage, holiday and contract rules; the price is compared with local wages.
 
 ## Course models inside the app (and where the user sees them)
 
@@ -35,7 +37,7 @@ The Result screen combines Culture Fit (40%), Market (35%) and Adoption (25%) in
 ## What makes it different
 
 - **Gut vs evidence.** The founder says how sure they feel (1 to 10) before seeing anything. The result puts that next to the evidence score and calls out the gap (escalation of commitment).
-- **Market map.** Instead of checking one country, the app scores all 24 targets for the founder's sector and shows where their pick ranks.
+- **Market map.** Instead of checking one country, the app scores all 36 targets for the founder's sector and shows where their pick ranks.
 - **Share link without a server.** All answers are packed into the URL (`#s=...`), so a teammate or boss opens the same result. Nothing is stored online.
 - **Passport stamp result**, a Rumelt "fluff word" and "ignored red flag" detector, a PDF summary and a full prompt for Gemini.
 
@@ -49,7 +51,9 @@ Static site, no build, no server, no keys. Open `index.html`, or use GitHub Page
 - `style.css`: passport visa-page look, mobile first
 - `data.js`: 7 core countries, 18 culture rows, Five Forces, Rogers, sources
 - `data-more.js`: 18 more countries for the same rows
-- `sectors.js`: 10 products and services with row weights, Five Forces defaults and sector rules
+- `data-more-2.js`: 12 more countries (DK, CZ, AT, CH, BE, PT, GR, RO, HU, BR, MX, SA)
+- `sectors.js`, `sectors-more.js`, `sectors-tips-2.js`: 20 products and services with row weights, Five Forces defaults and sector rules
+- `selling.js`: who buys, sales channel and price level, with their weights and advice
 - `app.js`: logic, scoring, SWOT/TOWS, Rumelt check, Mintzberg tracker
 - `summary.js`: collects every answer and result; builds the Ask Gemini prompt and the downloadable PDF summary
 - `i18n*.js`: English, Lithuanian and Russian interface

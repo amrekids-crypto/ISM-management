@@ -336,7 +336,7 @@ const MORE = {
     IE: ["eu", "EU single market: no customs; VAT on online sales via OSS."],
     UA: ["ua", "Customs; free trade deal with the EU; war risk for logistics."],
     CN: ["cn", "Customs and licences; many sell via cross-border platforms."],
-    KR: ["kr", "Customs; the EU–Korea free trade agreement lowers duties."],
+    KR: ["kr", "Customs; the EU-Korea free trade agreement lowers duties."],
     IN: ["in", "High import duties; complex GST and e-commerce rules."],
     CA: ["ca", "Customs; CETA lowers duties on EU goods; GST/HST."],
     AU: ["au", "Customs; 10% GST on imports."],

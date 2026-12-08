@@ -23,6 +23,7 @@ function buildSummary() {
     home: COUNTRIES[S.home].name, target: COUNTRIES[S.target].name, homeCode: S.home, targetCode: S.target,
     sector: trString(sector().name), sectorGroup: trString(sector().group),
     product: S.product.trim(),
+    buyer: sellLabel(BUYERS, S.buyer), channel: sellLabel(CHANNELS, S.channel), price: sellLabel(PRICES, S.price), selling: sellingTips(),
     reason: trString(reason().label), reasonIsHunch: reason().hunch, gut: S.gut || 7,
     strengths: S.strengths.map(trString), weaknesses: S.weaknesses.map(trString),
     areas: CATEGORIES.filter((c) => S.cats.includes(c.id)).map((c) => trString(c.name)),
@@ -59,6 +60,7 @@ function aiPrompt() {
   lines.push("## About us (my answers)");
   lines.push(`- Sector: ${s.sector} (${s.sectorGroup.toLowerCase()})`);
   lines.push(`- Product: ${s.product || "(not given)"}`);
+  lines.push(`- Who buys: ${s.buyer}. How we sell there: ${s.channel}. Price: ${s.price}`);
   lines.push(`- Why we picked ${s.target}: ${s.reason}${s.reasonIsHunch ? " (the tool flags this as a hunch, not evidence)" : ""}`);
   lines.push(`- How sure we feel that ${s.target} will work: ${s.gut}/10 (the tool's evidence score is ${s.total}/100)`);
   lines.push(`- What we are good at: ${s.strengths.join(", ") || "(nothing picked)"}`);
@@ -88,6 +90,7 @@ function aiPrompt() {
   lines.push(`- Next step suggested: ${[s.next.why, s.next.step].filter(Boolean).join(" ")}`);
   lines.push(`- Things to change before launch: ${s.fixes.join(" | ") || "none"}`);
   lines.push(`- Sector rules: ${s.sectorRules.join(" | ") || "none"}`);
+  lines.push(`- Advice for how we sell: ${s.selling.join(" | ") || "none"}`);
   lines.push(`- SWOT. Strengths: ${s.swot.S.join("; ") || "-"}. Weaknesses: ${s.swot.W.join("; ") || "-"}. Opportunities: ${s.swot.O.join("; ") || "-"}. Threats: ${s.swot.T.join("; ") || "-"}`);
   lines.push(`- TOWS moves. SO: ${s.tows.SO.join(" ") || "-"} ST: ${s.tows.ST.join(" ") || "-"} WO: ${s.tows.WO.join(" ") || "-"} WT: ${s.tows.WT.join(" ") || "-"}`);
   if (s.testVerdict) lines.push(`- Test verdict (Mintzberg): ${s.testVerdict}`);
@@ -180,6 +183,9 @@ async function exportPdf() {
   h2(trString("3 things to change before launch"));
   bullets(s.fixes.length ? s.fixes : [trString("Nothing major. Still run a small test.")]);
   if (s.sectorRules.length) { h2(T("Sector rules: {s}", { s: sector().name })); bullets(s.sectorRules); }
+  h2(trString("How you sell"));
+  text(`${s.buyer} · ${s.channel} · ${s.price}`, { size: 9.5, color: C.muted });
+  if (s.selling.length) bullets(s.selling);
 
   h2(trString("What is your plan?"));
   const kv = (k, v) => { text(k, { bold: true, size: 9.5, color: C.muted, after: 0.3 }); text(v || "-", { after: 2.5 }); };
