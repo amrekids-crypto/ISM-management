@@ -143,7 +143,7 @@ Object.assign(I18N.ru, {
  "Target sign-ups per week": "Цель регистраций в неделю",
  "When will you stop?": "Когда вы остановитесь?",
  "Get my result": "Получить результат",
- "Your entry decision": "Ваше решение о входе",
+ "Your entry decision": "Решение о въезде",
  "Test small before spending more": "Сначала маленький тест, потом траты",
  "Culture fit (40%)": "Культура (40%)",
  "Market, Five Forces (35%)": "Рынок, пять сил (35%)",

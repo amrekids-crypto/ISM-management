@@ -89,6 +89,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | Hype Check: paste comments from the post that gave you the idea; the app guesses each comment's language (letters, common words, flag emoji) and shows how many are in the target country's language. In result, prompt and PDF; EN/LT/RU | hype.js, i18n-hype.js, app.js, summary.js, index.html, style.css | 10:00 UTC |
 
+| Claude (session A) | Design: the result is now a visa sticker (holder, destination, goods, valid for, score, decision), the entry stamp beside it and a machine-readable zone at the bottom; verdict boxes use soft fills instead of side stripes; stamp animates only when the result opens | app.js, style.css, i18n-fixes.js, i18n-ru.js | 10:10 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.

@@ -479,14 +479,33 @@ function checklistHtml() {
   return `<p class="tag">${esc(T("{n} of {m} done. Your ticks are saved in this browser.", { n, m: items.length }))}</p>
     <ul class="checklist">${items.map((x) => `<li><label><input type="checkbox" data-k="${esc(x)}" ${done.includes(x) ? "checked" : ""}> <span>${esc(trString(x))}</span></label></li>`).join("")}</ul>`;
 }
+// machine-readable zone at the bottom of the visa, like on a real Schengen sticker
+let stampShown = false;
+function mrzLines(total, cls) {
+  const pad = (x) => (x + "<".repeat(36)).slice(0, 36);
+  const clean = (x) => x.toUpperCase().replace(/[^A-Z0-9]+/g, "<");
+  const d = new Date().toISOString().slice(2, 10).replace(/-/g, "");
+  const word = { green: "GO", yellow: "TEST", red: "NOGO" }[cls];
+  return [pad(`V<${S.target}${S.home}<<CULTUREFIT<<${clean(sector().id)}`), pad(`${String(total).padStart(3, "0")}<${word}<<${d}<<${S.weeks}W<EUR${S.budget}`)];
+}
 function renderResult() {
   const { c, m, a, total, reds, yell, verdict, cls, fixes } = decision();
   const tv = testVerdict();
   const stampWord = { green: "Admitted", yellow: "Admitted for testing", red: "Entry refused" }[cls];
   const today = new Date().toISOString().slice(0, 10);
-  $("result").innerHTML = `<div class="stampwrap">
-      <div class="stamp ${cls}"><div class="s1">${S.home} → ${S.target}</div><div class="s2">${trString(stampWord)}</div><div class="s3">${today} · ${T("score {n}", { n: total })}</div></div>
-      <div class="scoreline"><div class="big">${total}<span class="tag"> / 100</span></div><div>${verdict}</div></div>
+  const fresh = !stampShown; stampShown = true;
+  const field = (k, v) => `<div><dt>${esc(trString(k))}</dt><dd>${v}</dd></div>`;
+  $("result").innerHTML = `<div class="visa">
+      <dl class="visa-f">
+        ${field("Holder", `<img class="mflag" src="${flagUrl(S.home)}" alt="">${esc(trString(COUNTRIES[S.home].name))}`)}
+        ${field("Destination", `<img class="mflag" src="${flagUrl(S.target)}" alt="">${esc(trString(COUNTRIES[S.target].name))}`)}
+        ${field("Goods", esc(trString(sector().name)))}
+        ${field("Valid for", esc(T("{w}-week test, €{b}", { w: S.weeks, b: S.budget })))}
+        <div class="visa-score"><dt>${trString("Score")}</dt><dd><span class="big">${total}</span><span class="tag"> / 100</span></dd></div>
+        <div class="visa-dec"><dt>${trString("Decision")}</dt><dd>${verdict}</dd></div>
+      </dl>
+      <div class="stamp ${cls} ${fresh ? "fresh" : ""}"><div class="s1">${S.home} → ${S.target}</div><div class="s2">${trString(stampWord)}</div><div class="s3">${today}</div></div>
+      <div class="mrz" aria-hidden="true">${mrzLines(total, cls).map((l) => `<div>${esc(l)}</div>`).join("")}</div>
     </div>
     <div class="bar"><span class="lbl">Culture fit (40%)</span><span class="track"><span class="fill" style="display:block;width:${c}%;background:var(--ink)"></span></span><span>${c}</span></div>
     <div class="bar"><span class="lbl">Market, Five Forces (35%)</span><span class="track"><span class="fill" style="display:block;width:${m}%;background:var(--ink)"></span></span><span>${m}</span></div>
@@ -507,6 +526,7 @@ function renderResult() {
 // ---------- nav ----------
 function go(n) {
   if (!$("step" + n)) n = 1;
+  if (n !== 4) stampShown = false;
   S.step = n; save();
   document.querySelectorAll(".step").forEach((s) => s.classList.add("hidden"));
   $("step" + n).classList.remove("hidden");
