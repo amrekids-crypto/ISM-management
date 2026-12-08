@@ -85,7 +85,7 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | Removed the "Change my answers" button from the result | index.html | 09:39 UTC |
 
-| Claude (session A) | Passport security-print look: fine guilloche lines on the page and cover band, stamp mark in the logo | style.css | 09:44 UTC |
+| Claude (session A) | Passport security-print look on the cover band and a stamp mark in the logo (page lines removed: they hurt readability) | style.css | 09:45 UTC |
 
 ## Free tasks (claim one by moving it to "In progress")
 
