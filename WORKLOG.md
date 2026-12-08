@@ -85,24 +85,25 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | Removed the "Change my answers" button from the result | index.html | 09:39 UTC |
 
-| Claude (session A) | Passport security-print look on the cover band and a stamp mark in the logo (page lines removed: they hurt readability) | style.css | 09:45 UTC |
+| Claude (session A) | Passport security-print look on the cover band and a stamp mark in the logo (page lines removed: they hurt readability) | style.css | 09:44 UTC |
 
-| Claude (session A) | Hype Check: paste comments from the post that gave you the idea; the app guesses each comment's language (letters, common words, flag emoji) and shows how many are in the target country's language. In result, prompt and PDF; EN/LT/RU | hype.js, i18n-hype.js, app.js, summary.js, index.html, style.css | 10:00 UTC |
+| Claude (session A) | Hype Check: paste comments from the post that gave you the idea; the app guesses each comment's language (letters, common words, flag emoji) and shows how many are in the target country's language. In result, prompt and PDF; EN/LT/RU | hype.js, i18n-hype.js, app.js, summary.js, index.html, style.css | 09:47 UTC |
 
-| Claude (session A) | Design: the result is now a visa sticker (holder, destination, goods, valid for, score, decision), the entry stamp beside it and a machine-readable zone at the bottom; verdict boxes use soft fills instead of side stripes; stamp animates only when the result opens | app.js, style.css, i18n-fixes.js, i18n-ru.js | 10:10 UTC |
+| Claude (session A) | Design: the result is now a visa sticker (holder, destination, goods, valid for, score, decision), the entry stamp beside it and a machine-readable zone at the bottom; verdict boxes use soft fills instead of side stripes; stamp animates only when the result opens | app.js, style.css, i18n-fixes.js, i18n-ru.js | 09:49 UTC |
 
-| Claude (session A) | Visa sticker result reverted to the stamp and big score (team didn't like it); soft verdict fills and one-time stamp animation kept | app.js, style.css | 10:15 UTC |
+| Claude (session A) | Visa sticker result reverted to the stamp and big score (team didn't like it); soft verdict fills and one-time stamp animation kept | app.js, style.css | 09:52 UTC |
 
-| Claude (session A) | Soft verdict fills reverted to side stripes; stamp animates as before; slow drifting background wash in burgundy, green and ochre (40s loop, off with reduced motion) | style.css | 10:20 UTC |
+| Claude (session A) | Soft verdict fills reverted to side stripes; stamp animates as before; slow drifting background wash in burgundy, green and ochre (40s loop, off with reduced motion) | style.css | 09:55 UTC |
 
-| Claude (session A) | Header: pattern lines removed, static soft burgundy gradient instead | style.css | 10:23 UTC |
+| Claude (session A) | Header: pattern lines removed, static soft burgundy gradient instead | style.css | 09:57 UTC |
 
-| Claude (session A) | Hype Check loads YouTube comments by itself (YouTube Data API v3, up to 300 comments, user's own free key kept only in their browser, never in the repo or share link). TikTok/Instagram links get a note to paste comments, since those sites need a login | hype.js, i18n-hype.js, app.js, index.html | 10:30 UTC |
+| Claude (session A) | Hype Check loads YouTube comments by itself (YouTube Data API v3, up to 300 comments, user's own free key kept only in their browser, never in the repo or share link). TikTok/Instagram links get a note to paste comments, since those sites need a login | hype.js, i18n-hype.js, app.js, index.html | 09:59 UTC |
 
-| Claude (session A) | RU: stamp 'Пробный въезд' instead of 'Въезд на тест'; country names after prepositions reworded ('в стране {T}', 'Ваш выбор: {c}') | i18n.js, i18n-ru-2.js | 10:35 UTC |
+| Claude (session A) | RU: stamp 'Пробный въезд' instead of 'Въезд на тест'; country names after prepositions reworded ('в стране {T}', 'Ваш выбор: {c}') | i18n.js, i18n-ru-2.js | 10:02 UTC |
 | Claude (session A) | Dropped the passport/entry theme: result is now a score ring with a plain verdict (Go, Test first, Not now), heading 'Your result', no stamp. Same labels in the PDF | app.js, summary.js, style.css, index.html, i18n-fixes.js, README.md | 10:06 UTC |
 | Claude (session A) | README and BUILD_LOG: why Hype Check has no built-in YouTube key (AGENTS.md bans keys in a public repo), so users paste comments or use their own key | README.md, BUILD_LOG.md | 10:09 UTC |
 | Claude (session A) | LT/RU: 534 country notes and sector tips translated (new i18n-notes.js), notes in '3 things', SWOT threats and PDF now translated; RU wording fixes (TOWS, SO/ST/WO/WT, test verdicts, Five Forces line, product field); LT verdict 'Pirmiausia testas' | i18n-notes.js, i18n-ru.js, i18n-ru-2.js, i18n-fixes.js, i18n.js, app.js, summary.js, index.html | 10:23 UTC |
+| Claude (session A) | BUILD_LOG.md brought up to date (timeline to 12:23, Hype Check, translations, design round, Gemini and YouTube in the AI-use table); WORKLOG times corrected from git | BUILD_LOG.md, WORKLOG.md | 10:26 UTC |
 
 ## Free tasks (claim one by moving it to "In progress")
 
