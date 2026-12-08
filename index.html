@@ -5,14 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CultureFit: Go or No-Go</title>
 <meta name="description" content="Help a young Lithuanian start-up choose and test its first foreign market.">
-<link rel="stylesheet" href="style.css?v=0805">
+<link rel="stylesheet" href="style.css?v=0813">
 </head>
 <body>
 <header class="top">
   <a class="brand" id="logo" href="./" aria-label="CultureFit, back to the start">CultureFit</a>
   <div class="topright">
     <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="lt">LT</button><button data-lang="ru">RU</button></div>
-    <div class="pair" id="pairLabel"></div>
   </div>
 </header>
 
@@ -20,15 +19,14 @@
   <button data-step="1" class="active">1 About you</button>
   <button data-step="2">2 The market</button>
   <button data-step="3">3 Your plan</button>
-  <button data-step="4">Your result</button>
+  <button data-step="4">Your result <span class="tabflags" id="tabFlags"></span></button>
 </nav>
 
 <main>
   <!-- Q1 -->
   <section class="step" id="step1">
-    <p class="stepno">Question 1 of 3</p>
     <h1>Where do you want to sell next?</h1>
-    <p class="lead">For young Baltic start-ups choosing their first foreign market. Answer three short screens, and at the end you get a result built for your company.</p>
+    <p class="lead">For young Baltic start-ups picking their first foreign market. Three short screens, then your result.</p>
     <div class="grid2">
       <label>Your home country<span class="flagsel"><img id="homeFlag" class="flag" alt="" width="24" height="18"><select id="home"></select></span></label>
       <label>Target country<span class="flagsel"><img id="targetFlag" class="flag" alt="" width="24" height="18"><select id="target"></select></span></label>
@@ -39,7 +37,6 @@
       <select id="reason"></select>
     </label>
     <h3>What are you good at?</h3>
-    <p class="hint">Tap all that are true.</p>
     <div class="chips" id="strengths"></div>
     <h3>What holds you back?</h3>
     <div class="chips" id="weaknesses"></div>
@@ -48,24 +45,22 @@
 
   <!-- Q2 -->
   <section class="step hidden" id="step2">
-    <p class="stepno">Question 2 of 3</p>
     <h1>What is the market like?</h1>
-    <p class="lead">Your best guess is fine. Move each slider; 3 means "average" or "I don't know".</p>
+    <p class="lead">Guess if you're not sure. 3 means average, or "I don't know".</p>
     <h2>Competition (Porter's Five Forces)</h2>
     <div id="forces"></div>
     <h2>Your product (Rogers' five attributes)</h2>
     <div id="rogers"></div>
     <h2>What should we check?</h2>
-    <p class="hint">Untick areas you don't care about. They are left out of the culture score.</p>
+    <p class="hint">Untick what doesn't matter for you.</p>
     <div class="chips" id="cats"></div>
     <div class="navrow"><button class="next back" data-go="1">Back</button><button class="next" data-go="3">Next: your plan</button></div>
   </section>
 
   <!-- Q3 -->
   <section class="step hidden" id="step3">
-    <p class="stepno">Question 3 of 3</p>
     <h1>What is your plan?</h1>
-    <p class="lead">Write it in plain words. The result checks it with Rumelt's test of good and bad strategy.</p>
+    <p class="lead">Plain words are fine. We'll check it against Rumelt's idea of good and bad strategy.</p>
     <label>What is the main problem in this market?<textarea id="diag" rows="2" placeholder="Polish buyers pay with BLIK and shops close on Sundays, so our checkout and delivery don't fit."></textarea></label>
     <label>How will you deal with it?<textarea id="policy" rows="2" placeholder="Start online only, adapt checkout before spending on ads."></textarea></label>
     <label>What will you actually do? (one action per line)<textarea id="actions" rows="3" placeholder="Add BLIK via payment provider&#10;Translate shop into Polish&#10;Run €300 Instagram test in Warsaw"></textarea></label>
@@ -90,19 +85,19 @@
     </div>
 
     <h2>Culture check</h2>
-    <p class="hint">PESTEL looks at the political, economic, social, technological, environmental and legal sides of a market. Each row below has its letter and puts home next to the target country.</p>
+    <p class="hint">Home on the left, your target on the right. The letter shows which part of PESTEL the row belongs to.</p>
     <div class="legend"><span class="g">Works like at home</span><span class="y">Adapt it</span><span class="r">Must change</span></div>
     <div id="cards"></div>
     <div class="scorebox" id="cultureScore"></div>
 
     <h2>Market</h2>
-    <p class="hint">Porter's Five Forces: the stronger the forces, the less profit is left for a newcomer.</p>
+    <p class="hint">The stronger these five forces are, the less money is left for a newcomer (Porter).</p>
     <div class="scorebox" id="marketScore"></div>
     <h3>PESTEL fit</h3>
     <div id="pestel"></div>
 
     <h2>Strategy</h2>
-    <p class="hint">SWOT lists the facts about you and the market. TOWS turns them into moves.</p>
+    <p class="hint">SWOT is what's true now. TOWS turns it into moves.</p>
     <h3>SWOT</h3>
     <div class="swot" id="swot"></div>
     <h3>TOWS moves</h3>
@@ -110,12 +105,12 @@
     <div class="hidden" id="rumelt"></div>
 
     <h2>Who buys first (Rogers)</h2>
-    <p class="hint">New products spread from a few innovators and early adopters to everyone else. Test with the first 16%.</p>
+    <p class="hint">New things spread from a few early fans to everyone else. Test on the first 16%.</p>
     <svg id="curve" viewBox="0 0 320 140" class="curve" role="img" aria-label="Rogers adoption curve: innovators 2.5%, early adopters 13.5%, early majority 34%, late majority 34%, laggards 16%"></svg>
     <div class="scorebox" id="adoption"></div>
 
     <h2>Track your test (Mintzberg)</h2>
-    <p class="hint">The plan you wrote is your deliberate strategy. What you learn and change on the way is emergent strategy. Add one row per week and write what changed.</p>
+    <p class="hint">Your plan is the deliberate strategy. What you change along the way is the emergent one (Mintzberg). Add a row each week.</p>
     <div class="grid3 logform">
       <label>Spent, €<input type="number" id="logSpent" min="0"></label>
       <label>Sign-ups<input type="number" id="logResult" min="0"></label>
@@ -137,14 +132,14 @@
 </main>
 
 <footer>Built on PESTEL, Porter's Five Forces, SWOT and TOWS, Rumelt's good and bad strategy, Mintzberg's deliberate and emergent strategy, and Rogers' diffusion of innovations.</footer>
-<script src="i18n.js?v=0805"></script>
-<script src="i18n-lt.js?v=0805"></script>
-<script src="i18n-ru.js?v=0805"></script>
-<script src="i18n-lt-2.js?v=0805"></script>
-<script src="i18n-ru-2.js?v=0805"></script>
-<script src="data.js?v=0805"></script>
-<script src="data-more.js?v=0805"></script>
-<script src="sectors.js?v=0805"></script>
-<script src="app.js?v=0805"></script>
+<script src="i18n.js?v=0813"></script>
+<script src="i18n-lt.js?v=0813"></script>
+<script src="i18n-ru.js?v=0813"></script>
+<script src="i18n-lt-2.js?v=0813"></script>
+<script src="i18n-ru-2.js?v=0813"></script>
+<script src="data.js?v=0813"></script>
+<script src="data-more.js?v=0813"></script>
+<script src="sectors.js?v=0813"></script>
+<script src="app.js?v=0813"></script>
 </body>
 </html>

@@ -116,7 +116,7 @@ Object.assign(I18N.ru, {
   "You picked {c} because {r}.": "Вы выбрали {c}, причина: {r}.",
   "For comparison: {c} has the best culture fit for you ({f}).": "Для сравнения: лучше всего по культуре вам подходит {c} ({f}).",
   "Don't spend money here yet.": "Пока не тратьте здесь деньги.",
-  "First: {f} Then run your €{b}, {w}-week test aimed at early adopters and follow the stop rule.": "Сначала: {f} Потом проведите тест на €{b} и {w} нед. для ранних последователей и соблюдайте правило остановки.",
+  "Step 1: {f} Step 2: run your €{b}, {w}-week test aimed at early adopters and follow the stop rule.": "Шаг 1: {f} Шаг 2: проведите тест на €{b} и {w} нед. для ранних последователей и соблюдайте правило остановки.",
   "Run your €{b}, {w}-week test now and log every week below.": "Запускайте тест на €{b} и {w} нед. прямо сейчас и записывайте каждую неделю ниже.",
   "Sector rules: {s}": "Правила сектора: {s}",
   "Prepare the shop and ads in the local language.": "Подготовьте магазин и рекламу на местном языке."

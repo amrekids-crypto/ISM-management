@@ -180,12 +180,11 @@ function chipGroup(el, items, key, labelFn) {
 function renderCards() {
   let html = "";
   CATEGORIES.filter((c) => S.cats.includes(c.id)).forEach((c) => {
-    html += `<div class="cathead">${c.name}</div>`;
     const rows = DIMS.filter((d) => d.cat === c.id && weight(d) > 0 && hasData(d));
-    if (!rows.length) html += `<p class="tag">${esc(T("Not relevant for {s}.", { s: sector().name }))}</p>`;
+    if (rows.length) html += `<div class="cathead">${c.name}</div>`;
     rows.forEach((d) => {
       const st = statusOf(d);
-      const key = weight(d) >= 2 ? ` <span class="tag">Key for ${esc(sector().name)}</span>` : "";
+      const key = "";
       html += `<div class="card ${st}">
         <div class="t"><span>${esc(d.title)} <span class="tag">PESTEL: ${d.pestel}</span>${key}</span><span class="sr-only">${STATUS_TXT[st]}</span></div>
         <div class="cmp"><div><b>${COUNTRIES[S.home].name} (home)</b>${esc(d.v[S.home][1])}</div><div><b>${COUNTRIES[S.target].name}</b>${esc(d.v[S.target][1])}</div></div>
@@ -193,7 +192,6 @@ function renderCards() {
     });
   });
   const hidden = DIMS.filter((d) => S.cats.includes(d.cat) && weight(d) === 0).length;
-  if (hidden) html = `<p class="tag">${hidden} rows hidden as not relevant for ${esc(sector().name)}.</p>` + html;
   $("cards").innerHTML = html || "<p>Pick at least one area above.</p>";
   const ds = checkedDims();
   const n = (s) => ds.filter((d) => statusOf(d) === s).length;
@@ -219,7 +217,7 @@ function renderMarket() {
     if (!ds.length) return `<div class="bar"><span class="lbl">${name}</span><span class="tag">not covered, check it yourself</span></div>`;
     const v = weightedFit(ds);
     const col = ds.length < 2 ? "var(--muted)" : v >= 70 ? "var(--ok)" : v >= 40 ? "var(--risk)" : "var(--no)";
-    return `<div class="bar"><span class="lbl">${name} <span class="tag">${ds.length} row${ds.length > 1 ? "s" : ""}</span></span><span class="track"><span class="fill" style="display:block;width:${Math.max(v, 3)}%;background:${col}"></span></span><span>${v}</span></div>`;
+    return `<div class="bar"><span class="lbl">${name}</span><span class="track"><span class="fill" style="display:block;width:${Math.max(v, 3)}%;background:${col}"></span></span><span>${v}</span></div>`;
   }).join("");
 }
 
@@ -354,7 +352,7 @@ function nextStep(cls, reds) {
   const altTxt = alt.code !== S.target ? " " + T("For comparison: {c} has the best culture fit for you ({f}).", { c: COUNTRIES[alt.code].name, f: alt.score }) : "";
   const first = reds[0] ? FIX[reds[0].id] : "Prepare the shop and ads in the local language.";
   const step = cls === "red" ? trString("Don't spend money here yet.") + altTxt
-    : cls === "yellow" ? T("First: {f} Then run your €{b}, {w}-week test aimed at early adopters and follow the stop rule.", { f: first, b: S.budget, w: S.weeks }) + altTxt
+    : cls === "yellow" ? T("Step 1: {f} Step 2: run your €{b}, {w}-week test aimed at early adopters and follow the stop rule.", { f: first, b: S.budget, w: S.weeks }) + altTxt
     : T("Run your €{b}, {w}-week test now and log every week below.", { b: S.budget, w: S.weeks });
   return (why ? `<p><b>${trString("About your reason.")}</b> ${esc(why)}</p>` : "") + `<p>${esc(step)}</p>`;
 }
@@ -381,7 +379,7 @@ function renderResult() {
     <div class="bar"><span class="lbl">Culture fit (40%)</span><span class="track"><span class="fill" style="display:block;width:${c}%;background:var(--ink)"></span></span><span>${c}</span></div>
     <div class="bar"><span class="lbl">Market, Five Forces (35%)</span><span class="track"><span class="fill" style="display:block;width:${m}%;background:var(--ink)"></span></span><span>${m}</span></div>
     <div class="bar"><span class="lbl">Adoption, Rogers (25%)</span><span class="track"><span class="fill" style="display:block;width:${a}%;background:var(--ink)"></span></span><span>${a}</span></div>
-    ${S.forcesTouched ? "" : `<p class="tag">The market score uses default answers. Move the sliders in question 2 for a real score.</p>`}
+    ${S.forcesTouched ? "" : `<p class="tag">${trString("You didn't move the market sliders, so the market score uses average values.")}</p>`}
     <h2>Your next step</h2><div class="verdict ${cls}">${nextStep(cls, reds)}</div>
     <h2>3 things to change before launch</h2>${li(fixes, "Nothing major. Still run a small test.")}
     <h2>${esc(T("Sector rules: {s}", { s: sector().name }))}</h2>${li(sectorTips(), "No extra sector rules on file.")}
@@ -422,7 +420,7 @@ function go(n) {
   if (act && act.scrollIntoView) act.scrollIntoView({ inline: "center", block: "nearest" });
 }
 function renderAll() {
-  $("pairLabel").textContent = S.home + " → " + S.target;
+  $("tabFlags").innerHTML = `<img src="${flagUrl(S.home)}" alt="${esc(COUNTRIES[S.home].name)}"> → <img src="${flagUrl(S.target)}" alt="${esc(COUNTRIES[S.target].name)}">`;
   $("homeFlag").src = flagUrl(S.home); $("targetFlag").src = flagUrl(S.target);
   FORCES.forEach((f) => { const el = $("fv_" + f.id); if (el) el.textContent = S.forces[f.id] + " of 5"; if ($("f_" + f.id)) $("f_" + f.id).value = S.forces[f.id]; });
   ROGERS.forEach((r) => { const el = $("rv_" + r.id); if (el) el.textContent = S.rogers[r.id] + " of 5"; });

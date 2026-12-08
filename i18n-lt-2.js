@@ -116,7 +116,7 @@ Object.assign(I18N.lt, {
   "You picked {c} because {r}.": "Pasirinkote {c}. Priežastis: {r}.",
   "For comparison: {c} has the best culture fit for you ({f}).": "Palyginimui: geriausias kultūrinis tinkamumas jums yra šalis {c} ({f}).",
   "Don't spend money here yet.": "Kol kas čia pinigų neleiskite.",
-  "First: {f} Then run your €{b}, {w}-week test aimed at early adopters and follow the stop rule.": "1. {f} 2. Tada atlikite €{b} testą ({w} sav.), skirtą ankstyviesiems naudotojams, ir laikykitės sustojimo taisyklės.",
+  "Step 1: {f} Step 2: run your €{b}, {w}-week test aimed at early adopters and follow the stop rule.": "1 žingsnis: {f} 2 žingsnis: atlikite €{b} testą ({w} sav.), skirtą ankstyviesiems naudotojams, ir laikykitės sustojimo taisyklės.",
   "Run your €{b}, {w}-week test now and log every week below.": "Atlikite €{b} testą ({w} sav.) dabar ir žemiau registruokite kiekvieną savaitę.",
   "Sector rules: {s}": "Sektoriaus taisyklės: {s}",
   "Prepare the shop and ads in the local language.": "Paruoškite parduotuvę ir reklamą vietine kalba."

@@ -59,6 +59,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude agents LT, RU | Batch 2 translations: advice, sector rules, TOWS moves, sentence templates | i18n-lt-2.js, i18n-ru-2.js | 08:06 UTC |
 
+| Claude (session A) | Removed filler labels (hidden rows, key-for, row counts, question numbers), plainer hints, flags next to Your result tab instead of LT → FR in header | app.js, index.html, i18n*.js, style.css | 08:14 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.
