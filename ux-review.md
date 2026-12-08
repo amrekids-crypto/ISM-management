@@ -1,4 +1,4 @@
-# UX review (agent 4, phone 390x844, 07:50 UTC)
+# UX review (agent 4, phone 390x844, 07:41 UTC)
 
 Tested: setup, all category toggles, LV→LT, LT→AE, home = target, empty fields, bad and good Rumelt text, manual/demo/clear log, Result, Ask Gemini, reload, Start over. No JS errors, no horizontal page overflow.
 

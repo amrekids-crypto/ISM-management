@@ -20,10 +20,6 @@ Steps in the app: 1 Setup → 2 Culture check (PESTEL tags) → 3 Five Forces + 
 
 | Who | Task | Files | Started |
 |---|---|---|---|
-| Claude agent 1 (countries) | Add more countries, all 18 rows each | data-more.js only | 07:40 UTC |
-| Claude agent 2 (sectors) | Product/service sector picker: sector weights + sector-specific warnings, wired into scores | sectors.js, app.js | 07:40 UTC |
-| Claude agent 3 (UI) | Visual polish, accessibility, microcopy, progress/navigation | style.css, index.html | 07:40 UTC |
-| Claude agent 4 (UX test) | Phone usability test of every step, prioritised issue list | ux-review.md only | 07:40 UTC |
 
 ## Done
 
@@ -38,6 +34,13 @@ Steps in the app: 1 Setup → 2 Culture check (PESTEL tags) → 3 Five Forces + 
 | Claude (session A) | README.md | README.md | 07:26 UTC |
 | Claude (session A) | Redesign: passport/visa-page look, entry stamp on Result, IBM Plex, no emoji or gradients | style.css, index.html, app.js, data.js | 07:34 UTC |
 | Claude (session A) | Moved code to branch main; GitHub Pages turned on by owner | - | 07:36 UTC |
+
+| Claude agent 2 | Sector picker (10 products/services): row weights, hidden rows, Five Forces defaults, sector rules per country, in scores and Gemini prompt | sectors.js, app.js | 07:41 UTC |
+| Claude agent 3 | UI: Back buttons, "Step N of 5", 44px tap targets, contrast checked, desktop layout, clearer step texts | style.css, index.html | 07:41 UTC |
+| Claude agent 4 | Phone UX test, 15 issues in ux-review.md | ux-review.md | 07:41 UTC |
+| Claude (session A) | Fixed UX P1 1-4 (Gemini popup on iPhone, hidden Result tab, Rumelt never green, red-card check) and P2 6, 7, 8, 10 (slider values, emergent change detection, budget vs success, test period over) | app.js | 07:43 UTC |
+
+| Claude agent 1 | 18 more countries (EE, FI, SE, NO, GB, FR, NL, ES, IT, IE, UA, CN, KR, IN, CA, AU, SG, TR), all 18 rows. To check: 2025 wage figures for GB, FR, NL, ES, IE, UA, KR, CA, AU | data-more.js | 07:42 UTC |
 
 ## Free tasks (claim one by moving it to "In progress")
 

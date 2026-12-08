@@ -4,7 +4,9 @@ Challenge **I1 · Going abroad on a hunch** (Topic 10 Hackathon).
 
 A young Lithuanian (or Latvian) start-up picks its home country and a target country. The app compares the two side by side across 18 rules in 6 areas (colours and symbols, meetings, workers, payments, marketing law, calendar) and marks each one acceptable, risky or not acceptable. It then rates the market, builds a strategy, checks whether that strategy is real, and helps run a small, capped test before the company spends serious money.
 
-Countries: Lithuania, Latvia, Poland, Germany, USA, Japan, UAE.
+Countries (25): Lithuania, Latvia, Estonia, Poland, Germany, Finland, Sweden, Norway, UK, Ireland, France, Netherlands, Spain, Italy, Ukraine, Turkey, USA, Canada, Japan, China, South Korea, India, Singapore, Australia, UAE.
+
+Sectors (10 products and services): the chosen sector decides which rules matter (hidden or counted double), sets typical Five Forces values and adds sector rules for the target country (e.g. CPNP for cosmetics in the EU, halal for food in the UAE).
 
 ## Course models inside the app (and where the user sees them)
 

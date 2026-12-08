@@ -104,10 +104,10 @@ function renderCards() {
   CATEGORIES.filter((c) => S.cats.includes(c.id)).forEach((c) => {
     html += `<div class="cathead">${c.name}</div>`;
     const rows = DIMS.filter((d) => d.cat === c.id && weight(d) > 0 && hasData(d));
-    if (!rows.length) html += `<p class="tag">Not relevant for ${esc(sector().name.toLowerCase())}.</p>`;
+    if (!rows.length) html += `<p class="tag">Not relevant for ${esc(sector().name)}.</p>`;
     rows.forEach((d) => {
       const st = statusOf(d);
-      const key = weight(d) >= 2 ? ` <span class="tag">Key for ${esc(sector().name.toLowerCase())}</span>` : "";
+      const key = weight(d) >= 2 ? ` <span class="tag">Key for ${esc(sector().name)}</span>` : "";
       html += `<div class="card ${st}">
         <div class="t"><span>${esc(d.title)} <span class="tag">PESTEL: ${d.pestel}</span>${key}</span><span class="st ${st}">${STATUS_TXT[st]}</span></div>
         <div class="cmp"><div><b>${COUNTRIES[S.home].name} (home)</b>${esc(d.v[S.home][1])}</div><div><b>${COUNTRIES[S.target].name}</b>${esc(d.v[S.target][1])}</div></div>
@@ -115,18 +115,18 @@ function renderCards() {
     });
   });
   const hidden = DIMS.filter((d) => S.cats.includes(d.cat) && weight(d) === 0).length;
-  if (hidden) html = `<p class="tag">${hidden} rows hidden as not relevant for ${esc(sector().name.toLowerCase())}.</p>` + html;
+  if (hidden) html = `<p class="tag">${hidden} rows hidden as not relevant for ${esc(sector().name)}.</p>` + html;
   $("cards").innerHTML = html || "<p>Pick at least one area above.</p>";
   const ds = checkedDims();
   const n = (s) => ds.filter((d) => statusOf(d) === s).length;
   $("cultureScore").innerHTML = `<div>Culture Fit Score</div><div class="big">${cultureScore()}/100</div>
     <div>${n("green")} acceptable · ${n("yellow")} risky · ${n("red")} not acceptable</div>
-    <h3>Rules for ${esc(sector().name.toLowerCase())} in ${COUNTRIES[S.target].name}</h3>${li(sectorTips(), "No extra sector rules on file. Check with the official regulator.")}`;
+    <h3>Rules for ${esc(sector().name)} in ${COUNTRIES[S.target].name}</h3>${li(sectorTips(), "No extra sector rules on file. Check with the official regulator.")}`;
 }
 
 // ---------- step 3 ----------
 function initForces() {
-  $("forces").innerHTML = FORCES.map((f) => `<div class="force"><b>${f.name}</b>
+  $("forces").innerHTML = FORCES.map((f) => `<div class="force"><b>${f.name} <span class="tag" id="fv_${f.id}">${S.forces[f.id]} of 5</span></b>
     <input type="range" min="1" max="5" step="1" id="f_${f.id}" value="${S.forces[f.id]}">
     <div class="ends"><span>${f.low}</span><span>${f.high}</span></div></div>`).join("");
   FORCES.forEach((f) => $("f_" + f.id).addEventListener("input", (e) => { S.forces[f.id] = +e.target.value; save(); renderAll(); }));
@@ -179,16 +179,19 @@ function renderRumelt() {
   const problems = [];
   const all = (S.diag + " " + S.policy + " " + S.actions).toLowerCase();
   const reds = checkedDims().filter((d) => statusOf(d) === "red");
-  if (S.reason === "trend") problems.push("You picked the country because of a social media trend. A trend is not a diagnosis.");
-  if (S.reason === "friend") problems.push("You picked the country because a friend lives there. That is a contact, not a market.");
-  if (S.reason === "competitor") problems.push("You follow a competitor. Ask why they went and whether it worked.");
+  const hunch = S.diag.trim().length < 40;
+  if (S.reason === "trend" && hunch) problems.push("You picked the country because of a social media trend. A trend is not a diagnosis.");
+  if (S.reason === "friend" && hunch) problems.push("You picked the country because a friend lives there. That is a contact, not a market.");
+  if (S.reason === "competitor" && hunch) problems.push("You follow a competitor. Ask why they went and whether it worked.");
   if (S.diag.trim().length < 20) problems.push("No real diagnosis. Name the main problem in this market.");
   if (S.policy.trim().length < 15) problems.push("No guiding policy. Say how you will deal with the problem.");
   const acts = S.actions.split("\n").filter((x) => x.trim());
   if (acts.length < 2) problems.push("Fewer than 2 concrete actions.");
   const fluff = FLUFF.filter((f) => all.includes(f));
   if (fluff.length) problems.push(`Fluff words found: ${fluff.join(", ")}. Rumelt calls this bad strategy.`);
-  const ignored = reds.filter((d) => !all.includes(d.title.toLowerCase().split(" ")[0]) && !all.includes(d.id));
+  const STOP = ["people", "rules", "prices", "packs", "makes", "decision", "local", "methods", "shop", "labels", "support", "customer", "market"];
+  const keys = (d) => [d.id, ...d.title.toLowerCase().replace(/[^a-z ]/g, " ").split(" ").filter((w) => w.length > 4 && !STOP.includes(w)).map((w) => w.slice(0, 6))];
+  const ignored = reds.filter((d) => !keys(d).some((k) => all.includes(k)));
   if (reds.length && ignored.length === reds.length) problems.push(`Your plan ignores all ${reds.length} red cards (e.g. "${reds[0].title}").`);
   const cls = problems.length === 0 ? "green" : problems.length <= 2 ? "yellow" : "red";
   const head = cls === "green" ? "Good strategy: diagnosis, policy and actions fit together." : cls === "yellow" ? "Weak strategy: fix these first." : "Bad strategy (Rumelt): this is a hunch, not a plan.";
@@ -213,7 +216,7 @@ function drawCurve() {
 function initRogers() {
   $("rogers").innerHTML = ROGERS.map((r) => r.id === "compatibility"
     ? `<div class="force"><b>${r.name}</b><div class="tag">${r.q}</div><div id="compVal"></div></div>`
-    : `<div class="force"><b>${r.name}</b><div class="tag">${r.q}</div><input type="range" min="1" max="5" id="r_${r.id}" value="${S.rogers[r.id]}"></div>`).join("");
+    : `<div class="force"><b>${r.name} <span class="tag" id="rv_${r.id}">${S.rogers[r.id]} of 5</span></b><div class="tag">${r.q}</div><input type="range" min="1" max="5" id="r_${r.id}" value="${S.rogers[r.id]}"></div>`).join("");
   ROGERS.filter((r) => r.id !== "compatibility").forEach((r) => $("r_" + r.id).addEventListener("input", (e) => { S.rogers[r.id] = +e.target.value; save(); renderAll(); }));
   ["budget", "weeks", "targetWeek", "stopRule"].forEach((id) => {
     $(id).value = S[id];
@@ -242,10 +245,12 @@ function testVerdict() {
   const spent = S.log.reduce((a, w) => a + w.spent, 0);
   const last2 = S.log.slice(-2);
   const weak = last2.length === 2 && last2.every((w) => w.result < S.targetWeek * 0.5);
-  const changes = S.log.filter((w) => w.note.trim()).length;
+  const changes = S.log.filter((w) => /chang|switch|add|drop|mov|new|pivot|stop|start|replac|tri|test/i.test(w.note)).length;
   const lastHit = S.log[S.log.length - 1].result >= S.targetWeek;
+  if (spent >= S.budget && lastHit) return { cls: "yellow", txt: `Budget used up (€${spent} of €${S.budget}), but the last week hit the target. Decide on purpose whether to raise the budget: don't let sunk costs decide (escalation of commitment).` };
   if (spent >= S.budget) return { cls: "red", txt: `Budget cap hit (€${spent} of €${S.budget}). Stop rule says: stop and review. Don't escalate commitment.` };
   if (weak) return { cls: "red", txt: "Two weeks in a row below 50% of target. Stop rule says: stop or change the plan." };
+  if (S.log.length >= S.weeks && !lastHit) return { cls: "red", txt: `The planned ${S.weeks}-week test is over and the target was not reached. Decide now: stop, or write a new plan. Don't just keep going.` };
   if (lastHit && changes) return { cls: "green", txt: `Emergent strategy is working: you changed course ${changes} time(s) and the last week hit the target. Write the new plan down: it becomes your deliberate strategy.` };
   if (lastHit) return { cls: "green", txt: "Deliberate strategy on track: the plan works as written." };
   return { cls: "yellow", txt: `Below target, still within budget (€${spent} of €${S.budget}). Keep testing, log what you change.` };
@@ -288,7 +293,7 @@ function renderResult() {
     <div class="bar"><span class="lbl">Market, Five Forces (35%)</span><span class="track"><span class="fill" style="display:block;width:${m}%;background:var(--ink)"></span></span><span>${m}</span></div>
     <div class="bar"><span class="lbl">Adoption, Rogers (25%)</span><span class="track"><span class="fill" style="display:block;width:${a}%;background:var(--ink)"></span></span><span>${a}</span></div>
     <h2>3 things to change before launch</h2>${li(fixes, "Nothing major. Still run a small test.")}
-    <h2>Sector rules: ${esc(sector().name.toLowerCase())}</h2>${li(sectorTips(), "No extra sector rules on file.")}
+    <h2>Sector rules: ${esc(sector().name)}</h2>${li(sectorTips(), "No extra sector rules on file.")}
     <h2>Strategy check</h2><div class="verdict ${$("rumelt").className.split(" ")[1] || ""}">${$("rumelt").innerHTML}</div>
     <h2>Test so far</h2><div class="verdict ${tv ? tv.cls : ""}">${tv ? tv.txt : "No test weeks logged yet."}</div>`;
 }
@@ -322,23 +327,32 @@ function go(n) {
   $("step" + n).classList.remove("hidden");
   document.querySelectorAll("#steps button").forEach((b) => b.classList.toggle("active", +b.dataset.step === n));
   window.scrollTo(0, 0);
+  const act = document.querySelector("#steps button.active");
+  if (act && act.scrollIntoView) act.scrollIntoView({ inline: "center", block: "nearest" });
 }
 function renderAll() {
   $("pairLabel").textContent = S.home + " → " + S.target;
+  FORCES.forEach((f) => { const el = $("fv_" + f.id); if (el) el.textContent = S.forces[f.id] + " of 5"; if ($("f_" + f.id)) $("f_" + f.id).value = S.forces[f.id]; });
+  ROGERS.forEach((r) => { const el = $("rv_" + r.id); if (el) el.textContent = S.rogers[r.id] + " of 5"; });
   renderCards(); renderMarket(); renderStrategy(); renderTest(); renderResult();
   if ($("aiPrompt")) $("aiPrompt").value = aiPrompt();
 }
 document.querySelectorAll("#steps button").forEach((b) => (b.onclick = () => go(+b.dataset.step)));
 document.querySelectorAll("button.next").forEach((b) => (b.onclick = () => go(+b.dataset.go)));
-$("askAI").onclick = async () => {
+$("askAI").onclick = () => {
   const text = aiPrompt();
   $("aiPrompt").value = text;
+  // copy synchronously so the click still counts as a user gesture for the new tab
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.top = "-1000px";
+  document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
   let ok = false;
-  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
-    $("aiPrompt").select(); try { ok = document.execCommand("copy"); } catch (e2) {}
-  }
-  $("askNote").textContent = ok ? "Prompt copied. Paste it into Gemini and press Enter." : "Copy the prompt below, then paste it into Gemini.";
-  window.open("https://gemini.google.com/app", "_blank", "noopener");
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => {}, () => {});
+  const w = window.open("https://gemini.google.com/app", "_blank");
+  if (w) w.opener = null;
+  $("askNote").textContent = ok ? "Prompt copied. Paste it into Gemini and press Enter." : "Open \"See the prompt\", copy it, then paste it into Gemini.";
 };
 $("reset").onclick = () => { if (confirm("Clear all answers?")) { localStorage.removeItem(KEY); location.reload(); } };
 $("sources").innerHTML = SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("");
