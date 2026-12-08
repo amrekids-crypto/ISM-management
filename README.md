@@ -3,7 +3,8 @@
 Challenge **I1 · Going abroad on a hunch** (Topic 10 Hackathon).
 
 - App: https://amrekids-crypto.github.io/ISM-management/
-- Video: (add YouTube Unlisted link)
+- Video: YouTube Unlisted, link sent with the hand-in (due 9 Dec 12:00)
+- Team: Kristaps Ziemelis, Karolis Kasperiunas, Meri Antonyan, Viktorija Arbačiauskaitė, Ivan Folomieiev, Mykhailo Okonskyi
 - Build log and AI-use declaration: [BUILD_LOG.md](BUILD_LOG.md)
 
 ## The problem

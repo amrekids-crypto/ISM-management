@@ -65,9 +65,11 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | Gut vs evidence (Q1 slider + result), market map of all countries for the sector, share link (#s= in URL), added to prompt and PDF | app.js, summary.js, index.html, i18n.js, style.css, README.md, BUILD_LOG.md | 08:26 UTC |
 
+| Claude (session A) | Team names in README and BUILD_LOG; Final version commit | README.md, BUILD_LOG.md, WORKLOG.md | 08:40 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.
-- Add team names and the video link to BUILD_LOG.md and README.md.
+- Add the YouTube link to the hand-in (due 9 Dec 12:00).
 - Test on a phone: every step, every country pair, report bugs here.
 - Video script (2 to 3 min) for tomorrow.

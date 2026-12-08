@@ -58,4 +58,4 @@ We pasted the hackathon brief into Claude Code and asked: "Need to create a proj
 
 No API keys, passwords or personal data are in the repository. Country facts are short summaries: the app tells users to check official sources before spending money.
 
-Team: (add names)
+Team: Kristaps Ziemelis, Karolis Kasperiunas, Meri Antonyan, Viktorija Arbačiauskaitė, Ivan Folomieiev, Mykhailo Okonskyi
