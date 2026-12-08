@@ -83,6 +83,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | Result shows the test verdict only once weeks are logged; example removed | app.js | 09:36 UTC |
 
+| Claude (session A) | Removed the "Change my answers" button from the result | index.html | 09:39 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.
