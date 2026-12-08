@@ -285,7 +285,7 @@ function swotData() {
   const greens = ds.filter((d) => statusOf(d) === "green" && weight(d) > 0).sort((a, b) => weight(b) - weight(a));
   const O = greens.length ? [trString("Works like at home:") + " " + greens.slice(0, 4).map((d) => trString(d.title).toLowerCase()).join(", ") + (greens.length > 4 ? " " + T("and {n} more", { n: greens.length - 4 }) : "")] : [];
   FORCES.filter((f) => S.forces[f.id] <= 2).forEach((f) => O.push(trString(f.low) + " (" + trString(f.name).toLowerCase() + ")"));
-  const Th = ds.filter((d) => statusOf(d) === "red").slice(0, 4).map((d) => trString(d.title) + ": " + d.v[S.target][1]);
+  const Th = ds.filter((d) => statusOf(d) === "red").slice(0, 4).map((d) => trString(d.title) + ": " + trString(d.v[S.target][1]));
   const yl = ds.filter((d) => statusOf(d) === "yellow");
   const Ty = yl.length ? [trString("Needs adapting:") + " " + yl.map((d) => trString(d.title).toLowerCase()).join(", ")] : [];
   FORCES.filter((f) => S.forces[f.id] >= 4).forEach((f) => Th.push(trString(f.high) + " (" + trString(f.name).toLowerCase() + ")"));
@@ -451,7 +451,7 @@ function decision() {
   if (reason().hunch && cls === "green") { verdict = "Test small before spending more"; cls = "yellow"; }
   const byKey = (a, b) => (weight(b) - weight(a)) || ((a.id === "sunday") - (b.id === "sunday"));
   const ordered = [...reds.sort(byKey), ...yell.sort(byKey)];
-  const fixes = [...ordered.filter((d) => d.id !== "sunday"), ...ordered.filter((d) => d.id === "sunday")].slice(0, 3).map((d) => `${trString(d.title)}: ${d.v[S.target][1]}`);
+  const fixes = [...ordered.filter((d) => d.id !== "sunday"), ...ordered.filter((d) => d.id === "sunday")].slice(0, 3).map((d) => `${trString(d.title)}: ${trString(d.v[S.target][1])}`);
   return { c, m, a, total, reds, yell, verdict, cls, fixes };
 }
 function gutScore() { return (S.gut || 7) * 10; }

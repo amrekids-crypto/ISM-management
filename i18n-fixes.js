@@ -1,7 +1,7 @@
 // LT and RU for strings found missing in the QA review
 Object.assign(I18N.lt, {
   "(home)": "(jūsų šalis)",
-  "Go": "Pirmyn", "Test first": "Pirma testas", "Not now": "Kol kas ne",
+  "Go": "Pirmyn", "Test first": "Pirmiausia testas", "Not now": "Kol kas ne",
   "Holder": "Turėtojas", "Destination": "Paskirties šalis", "Goods": "Prekės", "Valid for": "Galioja", "Score": "Balas", "Decision": "Sprendimas",
   "{w}-week test, €{b}": "{w} sav. testas, €{b}",
   "Details: tap a section to open it.": "Išsamiau: paspauskite skiltį, kad ją atidarytumėte.",
@@ -44,7 +44,7 @@ Object.assign(I18N.ru, {
   "Best culture fit:": "Лучше всего подходят по культуре:",
   "You are viewing a shared result. Your own saved answers stay as they were until you change something.": "Вы смотрите чужой результат по ссылке. Ваши сохранённые ответы не изменятся, пока вы что-нибудь не поменяете.",
   "Go: start with a small test": "Вперёд: начните с маленького теста",
-  "Good strategy: diagnosis, policy and actions fit together.": "Хорошая стратегия: диагноз, курс и действия сходятся.",
+  "Good strategy: diagnosis, policy and actions fit together.": "Хорошая стратегия: диагноз, общий подход и действия сходятся.",
   "Weak strategy: fix these first.": "Слабая стратегия: сначала исправьте это.",
   "The forces are weak enough to make money here.": "Силы достаточно слабые, чтобы здесь можно было заработать.",
   "Likely to spread fast among early adopters.": "Скорее всего, быстро разойдётся среди ранних последователей.",
@@ -56,7 +56,7 @@ Object.assign(I18N.ru, {
   "No extra sector rules on file.": "Дополнительных правил для сектора нет.",
   "No extra sector rules on file. Check with the official regulator.": "Дополнительных правил для сектора нет. Уточните у официального регулятора.",
   "None found": "Не найдено", "No red flags": "Красных флагов нет",
-  "Prompt copied. Paste it into Gemini and press Enter.": "Промт скопирован. Вставьте его в Gemini и нажмите Enter.",
+  "Prompt copied. Paste it into Gemini and press Enter.": "Промпт скопирован. Вставьте его в Gemini и нажмите Enter.",
   "Open \"See the prompt\", copy it, then paste it into Gemini.": "Откройте \"Показать промпт\", скопируйте его и вставьте в Gemini.",
   "Enter spend and sign-ups.": "Введите расходы и регистрации.",
   "Clear all answers?": "Удалить все ответы?",

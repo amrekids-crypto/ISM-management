@@ -37,7 +37,7 @@ Object.assign(I18N.ru, {
   "Download summary (PDF)": "Скачать сводку (PDF)",
   "Making the PDF...": "Делаем PDF...",
   "Could not make the PDF. Try again or use Ctrl+P.": "Не получилось сделать PDF. Попробуйте ещё раз или нажмите Ctrl+P.",
-  "TOWS moves": "Ходы TOWS",
+  "TOWS moves": "Действия по TOWS",
   "Budget €{b}, {w} weeks, target {t} sign-ups a week.": "Бюджет €{b}, {w} нед., цель {t} регистраций в неделю.",
   "Week {n}: spent €{s}, {r} sign-ups.": "Неделя {n}: потрачено €{s}, регистраций {r}."
 });

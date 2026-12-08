@@ -109,3 +109,4 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 - Add the YouTube link to the hand-in (due 9 Dec 12:00).
 - Test on a phone: every step, every country pair, report bugs here.
 - Video script (2 to 3 min) for tomorrow.
+| Claude (session A) | LT/RU: 534 country notes and sector tips translated (new i18n-notes.js), notes in '3 things', SWOT threats and PDF now translated; RU wording fixes (TOWS, SO/ST/WO/WT, test verdicts, Five Forces line, product field); LT verdict 'Pirmiausia testas' | i18n-notes.js, i18n-ru.js, i18n-ru-2.js, i18n-fixes.js, i18n.js, app.js, summary.js, index.html | 10:23 UTC |

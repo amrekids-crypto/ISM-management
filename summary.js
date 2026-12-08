@@ -222,7 +222,7 @@ async function exportPdf() {
   const colW = (CW - 8) / 2;
   s.rows.forEach((r) => {
     doc.setFont("Plex", "normal"); doc.setFontSize(9);
-    const a = doc.splitTextToSize(r.home, colW), b = doc.splitTextToSize(r.target, colW);
+    const a = doc.splitTextToSize(trString(r.home), colW), b = doc.splitTextToSize(trString(r.target), colW);
     const h = 11 + Math.max(a.length, b.length) * 4.1;
     need(h + 2);
     doc.setFillColor(...C[r.status]); doc.roundedRect(M, y, CW, h, 1.5, 1.5, "F");
