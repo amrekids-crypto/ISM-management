@@ -95,6 +95,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | Soft verdict fills reverted to side stripes; stamp animates as before; slow drifting background wash in burgundy, green and ochre (40s loop, off with reduced motion) | style.css | 10:20 UTC |
 
+| Claude (session A) | Header: pattern lines removed, static soft burgundy gradient instead | style.css | 10:23 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.
