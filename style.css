@@ -174,3 +174,16 @@ details textarea { margin-top: 8px; font-size: 14px; line-height: 20px; }
 .flagsel { position: relative; display: block; }
 .flagsel .flag { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 24px; height: 18px; object-fit: cover; border: 1px solid var(--rule); pointer-events: none; }
 .flagsel select { padding-left: 44px; }
+
+/* culture rows: soft background fill instead of status words */
+.card { padding: 12px; border-bottom: 0; margin: 4px 0; border-radius: var(--r); }
+.card.green { background: #dfece3; }
+.card.yellow { background: #f3e9cf; }
+.card.red { background: #f3dad5; }
+.card .cmp b { color: #4d5955; }
+.legend span::before { content: ""; display: inline-block; width: 16px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.legend .g, .legend .y, .legend .r { color: var(--ink); }
+.legend .g::before { background: #dfece3; border: 1px solid #b9d3c1; }
+.legend .y::before { background: #f3e9cf; border: 1px solid #ddc893; }
+.legend .r::before { background: #f3dad5; border: 1px solid #dcaea5; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

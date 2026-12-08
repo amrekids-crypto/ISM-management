@@ -53,6 +53,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | 11 strengths and 11 weaknesses (removed "Experience in the Baltics"), each with its own TOWS move | data.js, app.js | 07:56 UTC |
 
+| Claude (session A) | Culture rows: soft green/yellow/red background instead of status words; legend with swatches | app.js, index.html, style.css | 07:59 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.

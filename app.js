@@ -187,7 +187,7 @@ function renderCards() {
       const st = statusOf(d);
       const key = weight(d) >= 2 ? ` <span class="tag">Key for ${esc(sector().name)}</span>` : "";
       html += `<div class="card ${st}">
-        <div class="t"><span>${esc(d.title)} <span class="tag">PESTEL: ${d.pestel}</span>${key}</span><span class="st ${st}">${STATUS_TXT[st]}</span></div>
+        <div class="t"><span>${esc(d.title)} <span class="tag">PESTEL: ${d.pestel}</span>${key}</span><span class="sr-only">${STATUS_TXT[st]}</span></div>
         <div class="cmp"><div><b>${COUNTRIES[S.home].name} (home)</b>${esc(d.v[S.home][1])}</div><div><b>${COUNTRIES[S.target].name}</b>${esc(d.v[S.target][1])}</div></div>
       </div>`;
     });
