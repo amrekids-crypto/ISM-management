@@ -93,8 +93,7 @@ th { font-weight: 600; border-bottom: 2px solid var(--ink); }
 
 /* the one bright moment: an entry stamp */
 .stampwrap { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin: 8px 0 24px; }
-.stamp { font-family: "IBM Plex Mono", monospace; display: inline-block; padding: 12px 16px; border: 3px solid currentColor; outline: 1px solid currentColor; outline-offset: 3px; border-radius: 8px; transform: rotate(-5deg); text-align: center; margin: 8px 0 0 8px; opacity: .92; }
-.stamp.fresh { animation: stampin .35s ease-out both; }
+.stamp { font-family: "IBM Plex Mono", monospace; display: inline-block; padding: 12px 16px; border: 3px solid currentColor; outline: 1px solid currentColor; outline-offset: 3px; border-radius: 8px; transform: rotate(-5deg); text-align: center; margin: 8px 0 0 8px; opacity: .92; animation: stampin .35s ease-out both; }
 .stamp.green { color: var(--ok); } .stamp.yellow { color: var(--risk); } .stamp.red { color: var(--no); }
 .stamp .s1 { font-size: 14px; }
 .stamp .s2 { font-size: 20px; line-height: 28px; font-weight: 700; margin: 4px 0; }
@@ -247,7 +246,15 @@ details.hype > summary { cursor: pointer; font-weight: 600; padding: 12px 0; min
 details.hype[open] { padding-bottom: 14px; }
 details.hype textarea { min-height: 120px; }
 
-/* verdict boxes: soft fill like the culture rows, no side stripe */
-.verdict { border-left: 0; border-radius: 4px; }
-:root { --tint-ok: #dfece3; --tint-risk: #f3e9cf; --tint-no: #f3dad5; }
-.verdict.green { background: var(--tint-ok); } .verdict.yellow { background: var(--tint-risk); } .verdict.red { background: var(--tint-no); }
+
+/* slow drifting colour wash behind the page, in the passport palette */
+body { position: relative; }
+body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 20% 25%, rgba(94, 27, 43, .20), transparent 70%),
+    radial-gradient(45% 40% at 80% 30%, rgba(46, 107, 74, .22), transparent 70%),
+    radial-gradient(50% 45% at 50% 85%, rgba(127, 92, 18, .18), transparent 70%),
+    var(--paper);
+  animation: drift 40s ease-in-out infinite alternate; }
+@keyframes drift { 0% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(4%, -3%) rotate(6deg); } 100% { transform: translate(-3%, 4%) rotate(-4deg); } }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }

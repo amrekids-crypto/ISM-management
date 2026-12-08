@@ -93,6 +93,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | Visa sticker result reverted to the stamp and big score (team didn't like it); soft verdict fills and one-time stamp animation kept | app.js, style.css | 10:15 UTC |
 
+| Claude (session A) | Soft verdict fills reverted to side stripes; stamp animates as before; slow drifting background wash in burgundy, green and ochre (40s loop, off with reduced motion) | style.css | 10:20 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.
