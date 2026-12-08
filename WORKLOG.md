@@ -20,7 +20,6 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Who | Task | Files | Started |
 |---|---|---|---|
-| Claude agents LT, RU | Batch 2 translations (advice, sector rules, templates) | i18n-lt-2.js, i18n-ru-2.js | 08:06 UTC |
 
 ## Done
 
@@ -57,6 +56,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 | Claude (session A) | Culture rows: soft green/yellow/red background instead of status words; legend with swatches | app.js, index.html, style.css | 07:59 UTC |
 
 | Claude (session A) + agents | Language switch EN / LT / RU (UI, options, verdicts; country notes stay English). Cache-busting ?v= on all files | i18n*.js, index.html, app.js, style.css | 08:04 UTC |
+
+| Claude agents LT, RU | Batch 2 translations: advice, sector rules, TOWS moves, sentence templates | i18n-lt-2.js, i18n-ru-2.js | 08:06 UTC |
 
 ## Free tasks (claim one by moving it to "In progress")
 
