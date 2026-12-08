@@ -67,3 +67,6 @@ th, td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; }
 .sources { font-size: .85rem; }
 .small-note { font-size: .8rem; color: var(--muted); }
 footer { text-align: center; font-size: .8rem; color: var(--muted); padding: 20px; }
+.askai { margin: 20px 0; }
+.askai #askAI { background: linear-gradient(90deg, #4285f4, #9b72cb, #d96570); }
+details { margin-top: 6px; font-size: .85rem; }

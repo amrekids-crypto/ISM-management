@@ -20,7 +20,7 @@ Steps in the app: 1 Setup → 2 Culture check (PESTEL tags) → 3 Five Forces + 
 
 | Who | Task | Files | Started |
 |---|---|---|---|
-| Claude (session A) | Build app.js logic, deploy to GitHub Pages | app.js | 07:20 UTC |
+| Claude (session A) | Deploy to GitHub Pages, README | README.md | 07:40 UTC |
 
 ## Done
 
@@ -30,10 +30,12 @@ Steps in the app: 1 Setup → 2 Culture check (PESTEL tags) → 3 Five Forces + 
 | Claude (session A) | Page layout for all 6 steps, mobile-first styles | index.html, style.css | 07:20 UTC |
 | Claude (session A) | Created this WORKLOG and AI rules (AGENTS.md, CLAUDE.md) | WORKLOG.md, AGENTS.md, CLAUDE.md | 07:22 UTC |
 
+| Claude (session A) | app.js: all 6 steps work, scores, SWOT/TOWS, Rumelt check, Rogers curve, Mintzberg log, Result | app.js | 07:38 UTC |
+| Claude (session A) | "Ask AI (Gemini)" button on Result: copies a full prompt and opens Gemini | app.js, index.html, style.css | 07:40 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.
-- Write README.md (what the app does, challenge code, theory, how to run).
 - Write BUILD_LOG.md (first prompt, 3 biggest changes, what AI got wrong and how we fixed it, where the user sees the theory).
 - Write the AI-use declaration.
 - Test on a phone: every step, every country pair, report bugs here.

@@ -1,0 +1,316 @@
+// CultureFit app logic. All state lives in localStorage, no server.
+const $ = (id) => document.getElementById(id);
+const KEY = "culturefit-v1";
+
+const defaults = {
+  step: 1, home: "LT", target: "LV", product: "", reason: "data",
+  strengths: [], weaknesses: [], cats: CATEGORIES.map((c) => c.id),
+  forces: { rivalry: 3, buyers: 3, suppliers: 3, substitutes: 3, entrants: 3 },
+  diag: "", policy: "", actions: "",
+  rogers: { advantage: 3, simplicity: 3, trialability: 3, observability: 3 },
+  budget: 500, weeks: 4, targetWeek: 10,
+  stopRule: "Stop if we reach less than 50% of target for 2 weeks in a row, or spend the full budget.",
+  log: []
+};
+let S = Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || "{}"));
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const C = (code) => COUNTRIES[code].flag + " " + COUNTRIES[code].name;
+const STATUS_TXT = { green: "Acceptable", yellow: "Risky", red: "Not acceptable" };
+const STATUS_PTS = { green: 1, yellow: 0.5, red: 0 };
+
+// ---------- core calculations ----------
+function statusOf(dim) {
+  const h = dim.v[S.home], t = dim.v[S.target];
+  if (dim.type === "match") return h[0] === t[0] ? "green" : dim.mismatch;
+  const gap = Math.abs(h[0] - t[0]);
+  return gap <= 1 ? "green" : gap === 2 ? "yellow" : "red";
+}
+function checkedDims() { return DIMS.filter((d) => S.cats.includes(d.cat)); }
+function cultureScore() {
+  const ds = checkedDims();
+  if (!ds.length) return 0;
+  return Math.round((ds.reduce((a, d) => a + STATUS_PTS[statusOf(d)], 0) / ds.length) * 100);
+}
+function marketScore() {
+  const vals = Object.values(S.forces);
+  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+  return Math.round(100 - ((avg - 1) / 4) * 100);
+}
+function adoptionScore() {
+  const comp = 1 + (cultureScore() / 100) * 4;
+  const vals = [S.rogers.advantage, comp, S.rogers.simplicity, S.rogers.trialability, S.rogers.observability];
+  return Math.round(((vals.reduce((a, b) => a + b, 0) / 5 - 1) / 4) * 100);
+}
+
+// ---------- step 1 ----------
+function initSetup() {
+  const opts = Object.keys(COUNTRIES).map((k) => `<option value="${k}">${C(k)}</option>`).join("");
+  $("home").innerHTML = opts; $("target").innerHTML = opts;
+  ["home", "target", "product", "reason"].forEach((id) => {
+    $(id).value = S[id];
+    $(id).addEventListener("input", () => {
+      S[id] = $(id).value;
+      if (S.home === S.target) {
+        if (id === "home") S.target = Object.keys(COUNTRIES).find((k) => k !== S.home);
+        else S.home = Object.keys(COUNTRIES).find((k) => k !== S.target);
+        $("home").value = S.home; $("target").value = S.target;
+      }
+      save(); renderAll();
+    });
+  });
+  chipGroup("strengths", STRENGTHS, "strengths");
+  chipGroup("weaknesses", WEAKNESSES, "weaknesses");
+}
+function chipGroup(el, items, key, labelFn) {
+  const draw = () => {
+    $(el).innerHTML = items.map((it) => {
+      const id = typeof it === "string" ? it : it.id;
+      const label = labelFn ? labelFn(it) : it;
+      return `<button class="chip ${S[key].includes(id) ? "on" : ""}" data-id="${esc(id)}">${esc(label)}</button>`;
+    }).join("");
+  };
+  $(el).addEventListener("click", (e) => {
+    const id = e.target.dataset.id; if (!id) return;
+    S[key] = S[key].includes(id) ? S[key].filter((x) => x !== id) : [...S[key], id];
+    save(); draw(); renderAll();
+  });
+  draw();
+}
+
+// ---------- step 2 ----------
+function renderCards() {
+  let html = "";
+  CATEGORIES.filter((c) => S.cats.includes(c.id)).forEach((c) => {
+    html += `<div class="cathead">${c.icon} ${c.name}</div>`;
+    DIMS.filter((d) => d.cat === c.id).forEach((d) => {
+      const st = statusOf(d);
+      html += `<div class="card ${st}">
+        <div class="t"><span>${esc(d.title)} <span class="tag">PESTEL: ${d.pestel}</span></span><span class="badge ${st}">${STATUS_TXT[st]}</span></div>
+        <div class="cmp"><div><b>${C(S.home)} (home)</b>${esc(d.v[S.home][1])}</div><div><b>${C(S.target)}</b>${esc(d.v[S.target][1])}</div></div>
+      </div>`;
+    });
+  });
+  $("cards").innerHTML = html || "<p>Pick at least one area above.</p>";
+  const ds = checkedDims();
+  const n = (s) => ds.filter((d) => statusOf(d) === s).length;
+  $("cultureScore").innerHTML = `<div>Culture Fit Score</div><div class="big">${cultureScore()}/100</div>
+    <div>${n("green")} acceptable · ${n("yellow")} risky · ${n("red")} not acceptable</div>`;
+}
+
+// ---------- step 3 ----------
+function initForces() {
+  $("forces").innerHTML = FORCES.map((f) => `<div class="force"><b>${f.name}</b>
+    <input type="range" min="1" max="5" step="1" id="f_${f.id}" value="${S.forces[f.id]}">
+    <div class="ends"><span>${f.low}</span><span>${f.high}</span></div></div>`).join("");
+  FORCES.forEach((f) => $("f_" + f.id).addEventListener("input", (e) => { S.forces[f.id] = +e.target.value; save(); renderAll(); }));
+}
+function renderMarket() {
+  const m = marketScore();
+  $("marketScore").innerHTML = `<div>Market Attractiveness</div><div class="big">${m}/100</div>
+    <div>${m >= 60 ? "The forces are weak enough to make money here." : m >= 40 ? "Average market: you need a clear edge." : "Strong forces: profits will be squeezed."}</div>`;
+  const letters = { P: "Political", E: "Economic", S: "Social", T: "Technological", En: "Environmental", L: "Legal" };
+  $("pestel").innerHTML = Object.entries(letters).map(([k, name]) => {
+    const ds = checkedDims().filter((d) => d.pestel === k);
+    if (!ds.length) return `<div class="bar"><span class="lbl">${name}</span><span class="tag">not covered, check it yourself</span></div>`;
+    const v = Math.round((ds.reduce((a, d) => a + STATUS_PTS[statusOf(d)], 0) / ds.length) * 100);
+    const col = v >= 70 ? "var(--g)" : v >= 40 ? "var(--y)" : "var(--r)";
+    return `<div class="bar"><span class="lbl">${name}</span><span class="track"><span class="fill" style="display:block;width:${Math.max(v, 3)}%;background:${col}"></span></span><span>${v}</span></div>`;
+  }).join("");
+}
+
+// ---------- step 4 ----------
+function swotData() {
+  const ds = checkedDims();
+  const O = ds.filter((d) => statusOf(d) === "green" && d.v[S.home][0] !== undefined).map((d) => d.title + " is similar to home");
+  FORCES.filter((f) => S.forces[f.id] <= 2).forEach((f) => O.push(f.low + " (" + f.name.toLowerCase() + ")"));
+  const T = ds.filter((d) => statusOf(d) === "red").map((d) => d.title + ": " + d.v[S.target][1]);
+  const Ty = ds.filter((d) => statusOf(d) === "yellow").map((d) => d.title + " needs adapting");
+  FORCES.filter((f) => S.forces[f.id] >= 4).forEach((f) => T.push(f.high + " (" + f.name.toLowerCase() + ")"));
+  const W = [...S.weaknesses, ...Ty];
+  return { S: S.strengths, W, O, T };
+}
+function li(arr, empty) { return arr.length ? "<ul>" + arr.map((x) => `<li>${esc(x)}</li>`).join("") + "</ul>" : `<p class="tag">${empty}</p>`; }
+function renderStrategy() {
+  const d = swotData();
+  $("swot").innerHTML = `<div><h4>Strengths</h4>${li(d.S, "Pick strengths in step 1")}</div>
+    <div><h4>Weaknesses</h4>${li(d.W, "Pick weaknesses in step 1")}</div>
+    <div><h4>Opportunities</h4>${li(d.O, "None found")}</div>
+    <div><h4>Threats</h4>${li(d.T, "No red flags")}</div>`;
+  const s = d.S[0] || "your strengths", w = d.W[0] || "your weak spots";
+  const o = (d.O[0] || "what fits").split(" is similar")[0], t = (d.T[0] || "the main risk").split(":")[0];
+  const SO = d.S.length && d.O.length ? [`Use "${s}" where the market already fits (${o}). Launch here first.`] : [];
+  const ST = d.S.length && d.T.length ? [`Use "${s}" to reduce the threat "${t}".`] : [];
+  const WO = d.W.length && d.O.length ? [`Fix "${w}" before scaling: find a local partner or freelancer, using "${o}" as a cheap entry point.`] : [];
+  const WT = d.W.length && d.T.length ? [`Danger zone: "${w}" plus "${t}". Keep the test tiny or pick another country.`] : [];
+  $("tows").innerHTML = `<div><h4>SO (maxi-maxi)</h4>${li(SO, "Need strengths + opportunities")}</div>
+    <div><h4>ST (maxi-mini)</h4>${li(ST, "Need strengths + threats")}</div>
+    <div><h4>WO (mini-maxi)</h4>${li(WO, "Need weaknesses + opportunities")}</div>
+    <div><h4>WT (mini-mini)</h4>${li(WT, "Need weaknesses + threats")}</div>`;
+  renderRumelt();
+}
+function renderRumelt() {
+  const problems = [];
+  const all = (S.diag + " " + S.policy + " " + S.actions).toLowerCase();
+  const reds = checkedDims().filter((d) => statusOf(d) === "red");
+  if (S.reason === "trend") problems.push("You picked the country because of a social media trend. A trend is not a diagnosis.");
+  if (S.reason === "friend") problems.push("You picked the country because a friend lives there. That is a contact, not a market.");
+  if (S.reason === "competitor") problems.push("You follow a competitor. Ask why they went and whether it worked.");
+  if (S.diag.trim().length < 20) problems.push("No real diagnosis. Name the main problem in this market.");
+  if (S.policy.trim().length < 15) problems.push("No guiding policy. Say how you will deal with the problem.");
+  const acts = S.actions.split("\n").filter((x) => x.trim());
+  if (acts.length < 2) problems.push("Fewer than 2 concrete actions.");
+  const fluff = FLUFF.filter((f) => all.includes(f));
+  if (fluff.length) problems.push(`Fluff words found: ${fluff.join(", ")}. Rumelt calls this bad strategy.`);
+  const ignored = reds.filter((d) => !all.includes(d.title.toLowerCase().split(" ")[0]) && !all.includes(d.id));
+  if (reds.length && ignored.length === reds.length) problems.push(`Your plan ignores all ${reds.length} red cards (e.g. "${reds[0].title}").`);
+  const cls = problems.length === 0 ? "green" : problems.length <= 2 ? "yellow" : "red";
+  const head = cls === "green" ? "Good strategy: diagnosis, policy and actions fit together." : cls === "yellow" ? "Weak strategy: fix these first." : "Bad strategy (Rumelt): this is a hunch, not a plan.";
+  $("rumelt").className = "verdict " + cls;
+  $("rumelt").innerHTML = `<b>${head}</b>${li(problems, "")}`;
+}
+
+// ---------- step 5 ----------
+function drawCurve() {
+  const pts = [];
+  for (let x = 0; x <= 320; x += 4) { const z = (x - 160) / 50; pts.push([x, 125 - 105 * Math.exp(-z * z / 2)]); }
+  const seg = [[0, 60, "#0f5f5c", "Innovators 2.5%"], [60, 110, "#2e8b57", "Early adopters 13.5%"], [110, 160, "#c9c3b5", "Early majority 34%"], [160, 210, "#ddd8cc", "Late majority 34%"], [210, 320, "#ebe7de", "Laggards 16%"]];
+  let svg = "";
+  seg.forEach(([a, b, col]) => {
+    const p = pts.filter(([x]) => x >= a && x <= b);
+    svg += `<path d="M${a},125 ${p.map(([x, y]) => `L${x},${y.toFixed(1)}`).join(" ")} L${b},125 Z" fill="${col}"/>`;
+  });
+  svg += `<text x="4" y="138" font-size="8">Innovators</text><text x="66" y="138" font-size="8" font-weight="700">Early adopters</text><text x="128" y="138" font-size="8">Early majority</text><text x="186" y="138" font-size="8">Late majority</text><text x="262" y="138" font-size="8">Laggards</text>`;
+  svg += `<text x="10" y="14" font-size="10" font-weight="700" fill="#0f5f5c">Test target: first 16%</text>`;
+  $("curve").innerHTML = svg;
+}
+function initRogers() {
+  $("rogers").innerHTML = ROGERS.map((r) => r.id === "compatibility"
+    ? `<div class="force"><b>${r.name}</b><div class="tag">${r.q}</div><div id="compVal"></div></div>`
+    : `<div class="force"><b>${r.name}</b><div class="tag">${r.q}</div><input type="range" min="1" max="5" id="r_${r.id}" value="${S.rogers[r.id]}"></div>`).join("");
+  ROGERS.filter((r) => r.id !== "compatibility").forEach((r) => $("r_" + r.id).addEventListener("input", (e) => { S.rogers[r.id] = +e.target.value; save(); renderAll(); }));
+  ["budget", "weeks", "targetWeek", "stopRule"].forEach((id) => {
+    $(id).value = S[id];
+    $(id).addEventListener("input", () => { S[id] = $(id).type === "number" ? +$(id).value : $(id).value; save(); renderAll(); });
+  });
+  ["diag", "policy", "actions"].forEach((id) => {
+    $(id).value = S[id];
+    $(id).addEventListener("input", () => { S[id] = $(id).value; save(); renderRumelt(); renderResult(); });
+  });
+  $("addLog").onclick = () => {
+    if ($("logSpent").value === "" || $("logResult").value === "") return alert("Enter spend and sign-ups.");
+    S.log.push({ spent: +$("logSpent").value, result: +$("logResult").value, note: $("logNote").value });
+    $("logSpent").value = $("logResult").value = $("logNote").value = "";
+    save(); renderAll();
+  };
+  $("demoLog").onclick = () => {
+    S.log = [{ spent: 120, result: 4, note: "English ads, almost no sign-ups" },
+      { spent: 110, result: 6, note: "Switched ads to local language" },
+      { spent: 100, result: 14, note: "Added local payment method, conversion doubled" }];
+    save(); renderAll();
+  };
+  $("clearLog").onclick = () => { S.log = []; save(); renderAll(); };
+}
+function testVerdict() {
+  if (!S.log.length) return null;
+  const spent = S.log.reduce((a, w) => a + w.spent, 0);
+  const last2 = S.log.slice(-2);
+  const weak = last2.length === 2 && last2.every((w) => w.result < S.targetWeek * 0.5);
+  const changes = S.log.filter((w) => w.note.trim()).length;
+  const lastHit = S.log[S.log.length - 1].result >= S.targetWeek;
+  if (spent >= S.budget) return { cls: "red", txt: `Budget cap hit (€${spent} of €${S.budget}). Stop rule says: stop and review. Don't escalate commitment.` };
+  if (weak) return { cls: "red", txt: "Two weeks in a row below 50% of target. Stop rule says: stop or change the plan." };
+  if (lastHit && changes) return { cls: "green", txt: `Emergent strategy is working: you changed course ${changes} time(s) and the last week hit the target. Write the new plan down: it becomes your deliberate strategy.` };
+  if (lastHit) return { cls: "green", txt: "Deliberate strategy on track: the plan works as written." };
+  return { cls: "yellow", txt: `Below target, still within budget (€${spent} of €${S.budget}). Keep testing, log what you change.` };
+}
+function renderTest() {
+  $("compVal").innerHTML = `<b>${(1 + (cultureScore() / 100) * 4).toFixed(1)} / 5</b> from Culture Fit ${cultureScore()}/100`;
+  const a = adoptionScore();
+  $("adoption").innerHTML = `<div>Adoption Potential (Rogers)</div><div class="big">${a}/100</div><div>${a >= 65 ? "Likely to spread fast among early adopters." : a >= 40 ? "Will spread slowly; make it easier to try." : "Hard to adopt; rethink the product for this market."}</div>`;
+  let spent = 0;
+  $("log").innerHTML = S.log.length ? `<table><tr><th>Week</th><th>Spent</th><th>Total</th><th>Sign-ups</th><th>vs target</th><th>Note</th></tr>${S.log.map((w, i) => {
+    spent += w.spent; const pct = Math.round((w.result / S.targetWeek) * 100);
+    return `<tr><td>${i + 1}</td><td>€${w.spent}</td><td>€${spent}</td><td>${w.result}</td><td>${pct}%</td><td>${esc(w.note)}</td></tr>`;
+  }).join("")}</table>` : "";
+  const v = testVerdict();
+  $("mintz").className = "verdict " + (v ? v.cls : "");
+  $("mintz").innerHTML = v ? v.txt : "No weeks logged yet. The plan above is your deliberate strategy.";
+}
+
+// ---------- result ----------
+function renderResult() {
+  const c = cultureScore(), m = marketScore(), a = adoptionScore();
+  const total = Math.round(c * 0.4 + m * 0.35 + a * 0.25);
+  const reds = checkedDims().filter((d) => statusOf(d) === "red");
+  const yell = checkedDims().filter((d) => statusOf(d) === "yellow");
+  let verdict, cls;
+  if (total >= 70 && reds.length <= 1) { verdict = "GO: test it"; cls = "green"; }
+  else if (total >= 45) { verdict = "TEST SMALL first"; cls = "yellow"; }
+  else { verdict = "NO-GO for now"; cls = "red"; }
+  if ((S.reason === "trend" || S.reason === "friend") && cls === "green") { verdict = "TEST SMALL first"; cls = "yellow"; }
+  const fixes = [...reds, ...yell].slice(0, 3).map((d) => `${d.title}: ${d.v[S.target][1]}`);
+  const tv = testVerdict();
+  $("result").innerHTML = `<div class="resultbig verdict ${cls}"><div>${C(S.home)} → ${C(S.target)}</div>
+    <div class="big">${total}/100</div><div style="font-size:1.4rem;font-weight:800">${verdict}</div></div>
+    <div class="bar"><span class="lbl">Culture fit (40%)</span><span class="track"><span class="fill" style="display:block;width:${c}%;background:var(--accent)"></span></span><span>${c}</span></div>
+    <div class="bar"><span class="lbl">Market, 5 Forces (35%)</span><span class="track"><span class="fill" style="display:block;width:${m}%;background:var(--accent)"></span></span><span>${m}</span></div>
+    <div class="bar"><span class="lbl">Adoption, Rogers (25%)</span><span class="track"><span class="fill" style="display:block;width:${a}%;background:var(--accent)"></span></span><span>${a}</span></div>
+    <h2>3 things to change before launch</h2>${li(fixes, "Nothing major. Still run a small test.")}
+    <h2>Strategy check</h2><div class="verdict ${$("rumelt").className.split(" ")[1] || ""}">${$("rumelt").innerHTML}</div>
+    <h2>Test so far</h2><div class="verdict ${tv ? tv.cls : ""}">${tv ? tv.txt : "No test weeks logged yet."}</div>`;
+}
+
+// ---------- Ask AI ----------
+function aiPrompt() {
+  const ds = checkedDims();
+  const lines = ds.map((d) => `- ${d.title}: ${STATUS_TXT[statusOf(d)]}. Home: ${d.v[S.home][1]} Target: ${d.v[S.target][1]}`);
+  const sw = swotData();
+  const reasons = { data: "market research", trend: "a social media trend", friend: "a friend lives there", competitor: "a competitor went there" };
+  return `I run a young start-up from ${COUNTRIES[S.home].name}. Product: ${S.product || "(not given)"}.
+I want to expand to ${COUNTRIES[S.target].name}. I picked it because of ${reasons[S.reason]}.
+I used the CultureFit tool (PESTEL, Porter's Five Forces, SWOT/TOWS, Rumelt, Mintzberg, Rogers). Results:
+Culture Fit ${cultureScore()}/100, Market Attractiveness ${marketScore()}/100, Adoption Potential ${adoptionScore()}/100.
+Five Forces (1 weak to 5 strong): ${FORCES.map((f) => f.name + " " + S.forces[f.id]).join(", ")}.
+Culture check:
+${lines.join("\n")}
+Strengths: ${sw.S.join(", ") || "none"}. Weaknesses: ${sw.W.join(", ") || "none"}.
+My diagnosis: ${S.diag || "none"}. Guiding policy: ${S.policy || "none"}. Actions: ${S.actions.replace(/\n/g, "; ") || "none"}.
+Test plan: €${S.budget} budget, ${S.weeks} weeks, target ${S.targetWeek} sign-ups per week. Stop rule: ${S.stopRule}
+Weekly results: ${S.log.map((w, i) => `week ${i + 1}: €${w.spent}, ${w.result} sign-ups (${w.note})`).join("; ") || "none yet"}.
+
+Please: 1) check if any of these culture or legal facts are wrong or out of date, 2) tell me honestly if I should enter this market now, 3) give me 3 concrete, cheap next steps for the first 30 days, 4) say what result would prove I should stop.`;
+}
+
+// ---------- nav ----------
+function go(n) {
+  S.step = n; save();
+  document.querySelectorAll(".step").forEach((s) => s.classList.add("hidden"));
+  $("step" + n).classList.remove("hidden");
+  document.querySelectorAll("#steps button").forEach((b) => b.classList.toggle("active", +b.dataset.step === n));
+  window.scrollTo(0, 0);
+}
+function renderAll() {
+  $("pairLabel").textContent = COUNTRIES[S.home].flag + " → " + COUNTRIES[S.target].flag;
+  renderCards(); renderMarket(); renderStrategy(); renderTest(); renderResult();
+  if ($("aiPrompt")) $("aiPrompt").value = aiPrompt();
+}
+document.querySelectorAll("#steps button").forEach((b) => (b.onclick = () => go(+b.dataset.step)));
+document.querySelectorAll("button.next").forEach((b) => (b.onclick = () => go(+b.dataset.go)));
+$("askAI").onclick = async () => {
+  const text = aiPrompt();
+  $("aiPrompt").value = text;
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    $("aiPrompt").select(); try { ok = document.execCommand("copy"); } catch (e2) {}
+  }
+  $("askNote").textContent = ok ? "Prompt copied. Paste it into Gemini and press Enter." : "Copy the prompt below, then paste it into Gemini.";
+  window.open("https://gemini.google.com/app", "_blank", "noopener");
+};
+$("reset").onclick = () => { if (confirm("Clear all answers?")) { localStorage.removeItem(KEY); location.reload(); } };
+$("sources").innerHTML = SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("");
+
+initSetup();
+chipGroup("cats", CATEGORIES, "cats", (c) => c.icon + " " + c.name);
+initForces(); initRogers(); drawCurve();
+renderAll(); go(S.step || 1);
