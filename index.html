@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CultureFit: Go or No-Go</title>
+<meta name="description" content="Help a young Lithuanian start-up choose and test its first foreign market.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">CultureFit <span>Go or No-Go</span></div>
+  <div class="pair" id="pairLabel"></div>
+</header>
+
+<nav class="steps" id="steps">
+  <button data-step="1" class="active">1 Setup</button>
+  <button data-step="2">2 Culture</button>
+  <button data-step="3">3 Market</button>
+  <button data-step="4">4 Strategy</button>
+  <button data-step="5">5 Test</button>
+  <button data-step="6">Result</button>
+</nav>
+
+<main>
+  <!-- STEP 1 -->
+  <section class="step" id="step1">
+    <h1>Where do you want to sell next?</h1>
+    <p class="lead">Many young founders pick a country because of a TikTok trend or a friend who lives there. This tool checks the choice before you spend money.</p>
+    <div class="grid2">
+      <label>Your home country<select id="home"></select></label>
+      <label>Target country<select id="target"></select></label>
+    </div>
+    <label>Your product, in one line<input id="product" placeholder="e.g. handmade linen clothes sold online"></label>
+    <label>Why this country?
+      <select id="reason">
+        <option value="data">Market research and numbers</option>
+        <option value="trend">It looks big on TikTok / Instagram</option>
+        <option value="friend">A friend or relative lives there</option>
+        <option value="competitor">A competitor went there</option>
+      </select>
+    </label>
+    <h3>Your strengths</h3>
+    <div class="chips" id="strengths"></div>
+    <h3>Your weaknesses</h3>
+    <div class="chips" id="weaknesses"></div>
+    <button class="next" data-go="2">Check the culture →</button>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step hidden" id="step2">
+    <h1>Culture check</h1>
+    <p class="lead">Pick the areas to compare. Each card shows what is normal at home and what is normal in the target country.</p>
+    <div class="chips" id="cats"></div>
+    <div class="legend"><span class="g">Acceptable</span><span class="y">Risky, adapt</span><span class="r">Not acceptable as is</span></div>
+    <div id="cards"></div>
+    <div class="scorebox" id="cultureScore"></div>
+    <button class="next" data-go="3">Rate the market →</button>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step hidden" id="step3">
+    <h1>Market check</h1>
+    <h2>Porter's Five Forces</h2>
+    <p class="lead">Move each slider. Left is a weak force (good for you), right is a strong force (bad for you).</p>
+    <div id="forces"></div>
+    <div class="scorebox" id="marketScore"></div>
+    <h2>PESTEL from your culture check</h2>
+    <p class="lead">Every card above is tagged with one PESTEL letter. Bars show how well the target fits on each.</p>
+    <div id="pestel"></div>
+    <button class="next" data-go="4">Build the strategy →</button>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step hidden" id="step4">
+    <h1>SWOT → TOWS</h1>
+    <p class="lead">Built from your strengths and weaknesses, the culture cards and the Five Forces.</p>
+    <div class="swot" id="swot"></div>
+    <h2>TOWS strategies</h2>
+    <div class="tows" id="tows"></div>
+    <h2>Rumelt check: good or bad strategy?</h2>
+    <p class="lead">A good strategy has a diagnosis, a guiding policy and coherent actions. Goals and buzzwords are not a strategy.</p>
+    <label>Diagnosis: what is the main problem in this market?<textarea id="diag" rows="2" placeholder="e.g. Polish buyers pay with BLIK and shops close on Sundays, so our checkout and delivery don't fit."></textarea></label>
+    <label>Guiding policy: how will you deal with it?<textarea id="policy" rows="2" placeholder="e.g. Start online only, adapt checkout before spending on ads."></textarea></label>
+    <label>Coherent actions (one per line)<textarea id="actions" rows="3" placeholder="Add BLIK via payment provider&#10;Translate shop into Polish&#10;Run €300 Instagram test in Warsaw"></textarea></label>
+    <div class="verdict" id="rumelt"></div>
+    <button class="next" data-go="5">Plan the test →</button>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step hidden" id="step5">
+    <h1>Test small before you go big</h1>
+    <h2>Rogers: who buys first?</h2>
+    <svg id="curve" viewBox="0 0 320 140" class="curve"></svg>
+    <p class="lead">Start with innovators and early adopters (2.5% + 13.5% of the market). Rate your product on Rogers' five attributes:</p>
+    <div id="rogers"></div>
+    <div class="scorebox" id="adoption"></div>
+
+    <h2>Test plan (deliberate strategy)</h2>
+    <div class="grid3">
+      <label>Budget cap, €<input type="number" id="budget" value="500" min="0"></label>
+      <label>Weeks<input type="number" id="weeks" value="4" min="1" max="12"></label>
+      <label>Target sign-ups per week<input type="number" id="targetWeek" value="10" min="1"></label>
+    </div>
+    <label>Stop rule<input id="stopRule" value="Stop if we reach less than 50% of target for 2 weeks in a row, or spend the full budget."></label>
+
+    <h2>Weekly log (Mintzberg: deliberate vs emergent)</h2>
+    <p class="lead">Log what really happens. When reality moves away from the plan and you change course, that is emergent strategy. Write down what you learned.</p>
+    <div class="grid3 logform">
+      <label>Spent, €<input type="number" id="logSpent" min="0"></label>
+      <label>Sign-ups<input type="number" id="logResult" min="0"></label>
+      <label>What changed / what we learned<input id="logNote" placeholder="e.g. Ads in Polish worked 3x better"></label>
+    </div>
+    <button id="addLog" class="small">Add week</button>
+    <button id="demoLog" class="small ghost">Fill demo weeks</button>
+    <button id="clearLog" class="small ghost">Clear</button>
+    <div id="log"></div>
+    <div class="verdict" id="mintz"></div>
+    <button class="next" data-go="6">See the result →</button>
+  </section>
+
+  <!-- RESULT -->
+  <section class="step hidden" id="step6">
+    <h1>Go or No-Go?</h1>
+    <div id="result"></div>
+    <h2>Sources</h2>
+    <ul id="sources" class="sources"></ul>
+    <p class="small-note">Rules change. Check each fact with an official source before you spend money. Your answers are saved only in this browser.</p>
+    <button id="reset" class="small ghost">Start over</button>
+  </section>
+</main>
+
+<footer>Theory used: PESTEL · Porter's Five Forces · SWOT → TOWS · Rumelt · Mintzberg · Rogers</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

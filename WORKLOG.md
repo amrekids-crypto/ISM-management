@@ -1,0 +1,40 @@
+# WORKLOG: who did what
+
+Every person and every AI on this team writes here. Read the whole file BEFORE you start, so two people don't build the same thing.
+
+## Rules (for humans and AI assistants)
+
+1. Before starting: `git pull`, read this file, check the "In progress" table.
+2. Claim your task: add a row to "In progress" with your name/AI, the task and the files you will touch. Commit and push this change right away.
+3. Don't edit files someone else has claimed. If you must, ask them first.
+4. When done: move your row to "Done" with a one-line summary, then commit and push.
+5. Keep commits small and pull often to avoid merge conflicts.
+
+## Project
+
+CultureFit: Go or No-Go. Challenge I1 (Going abroad on a hunch). A static web app (HTML + CSS + JS, no server, no keys).
+Files: `index.html` (layout), `style.css`, `data.js` (country facts), `app.js` (logic).
+Steps in the app: 1 Setup → 2 Culture check (PESTEL tags) → 3 Five Forces + PESTEL bars → 4 SWOT → TOWS + Rumelt check → 5 Rogers curve + test plan + Mintzberg weekly log → Result.
+
+## In progress
+
+| Who | Task | Files | Started |
+|---|---|---|---|
+| Claude (session A) | Build app.js logic, deploy to GitHub Pages | app.js | 07:20 UTC |
+
+## Done
+
+| Who | What | Files | Time |
+|---|---|---|---|
+| Claude (session A) | Data for 7 countries (LT, LV, PL, DE, US, JP, UAE), 18 culture rows in 6 categories, with sources | data.js | 07:18 UTC |
+| Claude (session A) | Page layout for all 6 steps, mobile-first styles | index.html, style.css | 07:20 UTC |
+| Claude (session A) | Created this WORKLOG and AI rules (AGENTS.md, CLAUDE.md) | WORKLOG.md, AGENTS.md, CLAUDE.md | 07:22 UTC |
+
+## Free tasks (claim one by moving it to "In progress")
+
+- Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.
+- Write README.md (what the app does, challenge code, theory, how to run).
+- Write BUILD_LOG.md (first prompt, 3 biggest changes, what AI got wrong and how we fixed it, where the user sees the theory).
+- Write the AI-use declaration.
+- Test on a phone: every step, every country pair, report bugs here.
+- Video script (2 to 3 min) for tomorrow.
