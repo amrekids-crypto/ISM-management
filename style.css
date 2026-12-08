@@ -170,3 +170,7 @@ details textarea { margin-top: 8px; font-size: 14px; line-height: 20px; }
 
 .brand { color: inherit; text-decoration: none; }
 .brand:hover { text-decoration: underline; }
+
+.flagsel { position: relative; display: block; }
+.flagsel .flag { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 24px; height: 18px; object-fit: cover; border: 1px solid var(--rule); pointer-events: none; }
+.flagsel select { padding-left: 44px; }

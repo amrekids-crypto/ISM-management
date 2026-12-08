@@ -18,7 +18,8 @@ if (!COUNTRIES[S.home]) S.home = "LT";
 if (!COUNTRIES[S.target] || S.target === S.home) S.target = Object.keys(COUNTRIES).find((k) => k !== S.home);
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const C = (code) => COUNTRIES[code].flag + " " + COUNTRIES[code].name;
+const C = (code) => COUNTRIES[code].name;
+const flagUrl = (code) => `flags/${code.toLowerCase()}.svg`;
 const STATUS_TXT = { green: "Acceptable", yellow: "Risky", red: "Not acceptable" };
 const STATUS_PTS = { green: 1, yellow: 0.5, red: 0 };
 
@@ -415,6 +416,7 @@ function go(n) {
 }
 function renderAll() {
   $("pairLabel").textContent = S.home + " → " + S.target;
+  $("homeFlag").src = flagUrl(S.home); $("targetFlag").src = flagUrl(S.target);
   FORCES.forEach((f) => { const el = $("fv_" + f.id); if (el) el.textContent = S.forces[f.id] + " of 5"; if ($("f_" + f.id)) $("f_" + f.id).value = S.forces[f.id]; });
   ROGERS.forEach((r) => { const el = $("rv_" + r.id); if (el) el.textContent = S.rogers[r.id] + " of 5"; });
   renderCards(); renderMarket(); renderStrategy(); renderTest(); renderResult();

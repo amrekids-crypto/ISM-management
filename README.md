@@ -44,6 +44,7 @@ Static site, no build, no server, no keys. Open `index.html`, or use GitHub Page
 - `sectors.js`: 10 products and services with row weights, Five Forces defaults and sector rules
 - `app.js`: logic, scoring, SWOT/TOWS, Rumelt check, Mintzberg tracker, Ask Gemini
 - `WORKLOG.md`, `AGENTS.md`: how our team and our AI assistants split the work
+- `flags/`: country flag SVGs from the flag-icons package (MIT licence, see flags/LICENSE)
 - `ux-review.md`: the AI usability test we used to fix bugs
 - `BUILD_LOG.md`: build log and AI-use declaration
 

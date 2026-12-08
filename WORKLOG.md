@@ -47,6 +47,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | Click on the CultureFit logo goes back to question 1 | index.html, app.js, style.css | 07:54 UTC |
 
+| Claude (session A) | Flags as SVG files in flags/ (flag-icons, MIT) because Windows does not draw flag emoji | flags/, index.html, app.js, style.css | 07:58 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.
