@@ -187,3 +187,9 @@ details textarea { margin-top: 8px; font-size: 14px; line-height: 20px; }
 .legend .y::before { background: #f3e9cf; border: 1px solid #ddc893; }
 .legend .r::before { background: #f3dad5; border: 1px solid #dcaea5; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.topright { display: flex; align-items: center; gap: 16px; }
+.lang { display: flex; gap: 2px; }
+.lang button { background: transparent; border: 1px solid transparent; color: var(--sheet); font: inherit; font-size: 13px; font-weight: 600; padding: 4px 8px; min-height: 32px; border-radius: var(--r); cursor: pointer; opacity: .75; }
+.lang button[aria-pressed="true"] { border-color: var(--sheet); opacity: 1; }
+.lang button:hover { opacity: 1; }

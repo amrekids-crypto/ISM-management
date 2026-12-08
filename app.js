@@ -407,7 +407,7 @@ My diagnosis: ${S.diag || "none"}. Guiding policy: ${S.policy || "none"}. Action
 Test plan: €${S.budget} budget, ${S.weeks} weeks, target ${S.targetWeek} sign-ups per week. Stop rule: ${S.stopRule}
 Weekly results: ${S.log.map((w, i) => `week ${i + 1}: €${w.spent}, ${w.result} sign-ups (${w.note})`).join("; ") || "none yet"}.
 
-Please: 1) check if any of these culture or legal facts are wrong or out of date, 2) tell me honestly if I should enter this market now, 3) give me 3 concrete, cheap next steps for the first 30 days, 4) say what result would prove I should stop.`;
+Please: 1) check if any of these culture or legal facts are wrong or out of date, 2) tell me honestly if I should enter this market now, 3) give me 3 concrete, cheap next steps for the first 30 days, 4) say what result would prove I should stop.${LANG === "lt" ? "\nAnswer in Lithuanian." : LANG === "ru" ? "\nAnswer in Russian." : ""}`;
 }
 
 // ---------- nav ----------
@@ -428,6 +428,7 @@ function renderAll() {
   ROGERS.forEach((r) => { const el = $("rv_" + r.id); if (el) el.textContent = S.rogers[r.id] + " of 5"; });
   renderCards(); renderMarket(); renderStrategy(); renderTest(); renderResult();
   if ($("aiPrompt")) $("aiPrompt").value = aiPrompt();
+  translatePage();
 }
 document.querySelectorAll("#steps button").forEach((b) => (b.onclick = () => go(+b.dataset.step)));
 document.querySelectorAll("button.next").forEach((b) => (b.onclick = () => go(+b.dataset.go)));
@@ -446,6 +447,7 @@ $("askAI").onclick = () => {
   if (w) w.opener = null;
   $("askNote").textContent = ok ? "Prompt copied. Paste it into Gemini and press Enter." : "Open \"See the prompt\", copy it, then paste it into Gemini.";
 };
+document.querySelectorAll(".lang button").forEach((b) => (b.onclick = () => setLang(b.dataset.lang)));
 $("logo").onclick = (e) => { e.preventDefault(); go(1); };
 $("reset").onclick = () => { if (confirm("Clear all answers?")) { localStorage.removeItem(KEY); location.reload(); } };
 $("sources").innerHTML = SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("");

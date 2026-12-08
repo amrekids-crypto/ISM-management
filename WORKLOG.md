@@ -20,6 +20,9 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Who | Task | Files | Started |
 |---|---|---|---|
+| Claude agent LT | Lithuanian UI translation | i18n-lt.js | 08:01 UTC |
+| Claude agent RU | Russian UI translation | i18n-ru.js | 08:01 UTC |
+| Claude (session A) | Language switch EN/LT/RU engine | i18n.js, index.html, app.js, style.css | 08:01 UTC |
 
 ## Done
 
