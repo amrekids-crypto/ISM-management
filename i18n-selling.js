@@ -1,5 +1,11 @@
 // LT and RU for selling.js and the new questions
 Object.assign(I18N.lt, {
+  "Your test (Mintzberg)": "Jūsų testas (Mintzbergas)",
+  "Nothing logged yet. After you launch, add one row a week in \"Track your test\" below.": "Kol kas nieko neįrašyta. Po paleidimo kas savaitę pridėkite eilutę skiltyje \"Stebėkite testą\" žemiau.",
+  "Example: budget €500, target 10 sign-ups a week.": "Pavyzdys: biudžetas €500, tikslas 10 registracijų per savaitę.",
+  "English ads, almost no sign-ups": "Reklama anglų kalba, beveik jokių registracijų",
+  "Switched ads to local language": "Reklamą perjungėme į vietinę kalbą",
+  "Added local payment method, conversion doubled": "Pridėjome vietinį mokėjimo būdą, konversija padvigubėjo",
   "Who buys from you?": "Kas pas jus perka?",
   "How will you sell there?": "Kaip ten parduosite?",
   "Your price compared with rivals": "Jūsų kaina, palyginti su konkurentais",
@@ -32,6 +38,12 @@ Object.assign(I18N.lt, {
   "Find out which marketplace people in {c} use most before you list.": "Prieš įkeldami prekes sužinokite, kuria prekyviete šalyje {c} naudojamasi dažniausiai."
 });
 Object.assign(I18N.ru, {
+  "Your test (Mintzberg)": "Ваш тест (Минцберг)",
+  "Nothing logged yet. After you launch, add one row a week in \"Track your test\" below.": "Пока ничего не записано. После запуска добавляйте по строке в неделю в разделе \"Отслеживайте тест\" ниже.",
+  "Example: budget €500, target 10 sign-ups a week.": "Пример: бюджет €500, цель 10 регистраций в неделю.",
+  "English ads, almost no sign-ups": "Реклама на английском, регистраций почти нет",
+  "Switched ads to local language": "Перевели рекламу на местный язык",
+  "Added local payment method, conversion doubled": "Добавили местный способ оплаты, конверсия выросла вдвое",
   "Who buys from you?": "Кто у вас покупает?",
   "How will you sell there?": "Как будете там продавать?",
   "Your price compared with rivals": "Ваша цена по сравнению с конкурентами",

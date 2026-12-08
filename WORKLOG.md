@@ -71,6 +71,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | New questions: who buys, sales channel, price level (weights, marketplace names, price vs wages), in result, prompt and PDF | selling.js, i18n-selling.js, app.js, summary.js, index.html | 09:02 UTC |
 
+| Claude (session A) | Empty test block on the result now shows a worked example (3 demo weeks and the Mintzberg verdict) | app.js, i18n-selling.js | 09:15 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.

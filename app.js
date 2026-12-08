@@ -332,12 +332,24 @@ function initRogers() {
     save(); renderAll();
   };
   $("demoLog").onclick = () => {
-    S.log = [{ spent: 120, result: 4, note: "English ads, almost no sign-ups" },
-      { spent: 110, result: 6, note: "Switched ads to local language" },
-      { spent: 100, result: 14, note: "Added local payment method, conversion doubled" }];
+    S.log = DEMO_WEEKS.map((w) => Object.assign({}, w));
     save(); renderAll();
   };
   $("clearLog").onclick = () => { S.log = []; save(); renderAll(); };
+}
+const DEMO_WEEKS = [{ spent: 120, result: 4, note: "English ads, almost no sign-ups" },
+  { spent: 110, result: 6, note: "Switched ads to local language" },
+  { spent: 100, result: 14, note: "Added local payment method, conversion doubled" }];
+// what the test block looks like once weeks are logged (budget €500, target 10 a week)
+function testExampleHtml() {
+  const keep = { log: S.log, budget: S.budget, targetWeek: S.targetWeek, weeks: S.weeks };
+  Object.assign(S, { log: DEMO_WEEKS, budget: 500, targetWeek: 10, weeks: 4 });
+  const v = testVerdict();
+  Object.assign(S, keep);
+  return `<p>${trString("Nothing logged yet. After you launch, add one row a week in \"Track your test\" below.")}</p>
+    <p class="tag">${trString("Example: budget €500, target 10 sign-ups a week.")}</p>
+    <ul>${DEMO_WEEKS.map((w, i) => `<li>${esc(T("Week {n}: spent €{s}, {r} sign-ups.", { n: i + 1, s: w.spent, r: w.result }))} ${esc(trString(w.note))}</li>`).join("")}</ul>
+    <div class="verdict ${v.cls}">${esc(trString(v.txt))}</div>`;
 }
 function testVerdict() {
   if (!S.log.length) return null;
@@ -443,7 +455,7 @@ function renderResult() {
     <h2>${esc(T("Sector rules: {s}", { s: sector().name }))}</h2>${li(sectorTips(), "No extra sector rules on file.")}
     <h2>${trString("How you sell")}</h2><p class="tag">${esc(sellLabel(BUYERS, S.buyer))} · ${esc(sellLabel(CHANNELS, S.channel))} · ${esc(sellLabel(PRICES, S.price))}</p>${li(sellingTips(), "Nothing extra for this way of selling.")}
     <h2>Strategy check (Rumelt)</h2><p class="tag">A good strategy has a diagnosis, a guiding policy and coherent actions.</p><div class="verdict ${$("rumelt").className.split(" ")[1] || ""}">${$("rumelt").innerHTML}</div>
-    <h2>Test so far</h2><div class="verdict ${tv ? tv.cls : ""}">${tv ? tv.txt : "No test weeks logged yet."}</div>`;
+    <h2>${trString("Your test (Mintzberg)")}</h2>${tv ? `<div class="verdict ${tv.cls}">${tv.txt}</div>` : `<div>${testExampleHtml()}</div>`}`;
 }
 
 // Ask AI prompt and PDF export live in summary.js
