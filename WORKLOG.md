@@ -20,7 +20,10 @@ Steps in the app: 1 Setup → 2 Culture check (PESTEL tags) → 3 Five Forces + 
 
 | Who | Task | Files | Started |
 |---|---|---|---|
-| Claude (session A) | Turn on GitHub Pages: a human must do it (Settings → Pages → main, root) | - | 07:35 UTC |
+| Claude agent 1 (countries) | Add more countries, all 18 rows each | data-more.js only | 07:40 UTC |
+| Claude agent 2 (sectors) | Product/service sector picker: sector weights + sector-specific warnings, wired into scores | sectors.js, app.js | 07:40 UTC |
+| Claude agent 3 (UI) | Visual polish, accessibility, microcopy, progress/navigation | style.css, index.html | 07:40 UTC |
+| Claude agent 4 (UX test) | Phone usability test of every step, prioritised issue list | ux-review.md only | 07:40 UTC |
 
 ## Done
 
@@ -34,7 +37,7 @@ Steps in the app: 1 Setup → 2 Culture check (PESTEL tags) → 3 Five Forces + 
 
 | Claude (session A) | README.md | README.md | 07:26 UTC |
 | Claude (session A) | Redesign: passport/visa-page look, entry stamp on Result, IBM Plex, no emoji or gradients | style.css, index.html, app.js, data.js | 07:34 UTC |
-| Claude (session A) | Moved code to branch main | - | 07:35 UTC |
+| Claude (session A) | Moved code to branch main; GitHub Pages turned on by owner | - | 07:36 UTC |
 
 ## Free tasks (claim one by moving it to "In progress")
 
