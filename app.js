@@ -235,25 +235,29 @@ function swotData() {
   return { S: S.strengths, W, O, T: Th };
 }
 function li(arr, empty) { return arr.length ? "<ul>" + arr.map((x) => `<li>${esc(x)}</li>`).join("") + "</ul>" : `<p class="tag">${empty}</p>`; }
+function towsData() {
+  const reds = checkedDims().filter((x) => statusOf(x) === "red").sort((a, b) => weight(b) - weight(a));
+  const SO = S.strengths.slice(0, 2).map((x) => STR_MOVE[x]).filter(Boolean).map(trString);
+  const ST = reds.slice(0, 2).map((x) => FIX[x.id]).filter(Boolean).map(trString);
+  const WO = S.weaknesses.slice(0, 2).map((x) => WEAK_MOVE[x]).filter(Boolean).map(trString);
+  const alt = closestMarket();
+  const WT = S.weaknesses.length && reds.length >= 2 ? [T("{r} red rows plus {w} weak spot(s): keep the test tiny, or compare with {c} (culture fit {f}).", { r: reds.length, w: S.weaknesses.length, c: COUNTRIES[alt.code].name, f: alt.score })] : [];
+  return { SO, ST, WO, WT };
+}
 function renderStrategy() {
   const d = swotData();
   $("swot").innerHTML = `<div><h4>Strengths</h4>${li(d.S, "Pick strengths in step 1")}</div>
     <div><h4>Weaknesses</h4>${li(d.W, "Pick weaknesses in step 1")}</div>
     <div><h4>Opportunities</h4>${li(d.O, "None found")}</div>
     <div><h4>Threats</h4>${li(d.T, "No red flags")}</div>`;
-  const reds = checkedDims().filter((x) => statusOf(x) === "red").sort((a, b) => weight(b) - weight(a));
-  const SO = S.strengths.slice(0, 2).map((x) => STR_MOVE[x]).filter(Boolean);
-  const ST = reds.slice(0, 2).map((x) => FIX[x.id]).filter(Boolean);
-  const WO = S.weaknesses.slice(0, 2).map((x) => WEAK_MOVE[x]).filter(Boolean);
-  const alt = closestMarket();
-  const WT = S.weaknesses.length && reds.length >= 2 ? [T("{r} red rows plus {w} weak spot(s): keep the test tiny, or compare with {c} (culture fit {f}).", { r: reds.length, w: S.weaknesses.length, c: COUNTRIES[alt.code].name, f: alt.score })] : [];
+  const { SO, ST, WO, WT } = towsData();
   $("tows").innerHTML = `<div><h4>SO: use strengths on opportunities</h4>${li(SO, "Pick strengths in question 1")}</div>
     <div><h4>ST: use strengths to block threats</h4>${li(ST, "No red rows to block")}</div>
     <div><h4>WO: fix weaknesses with opportunities</h4>${li(WO, "Pick weaknesses in question 1")}</div>
     <div><h4>WT: avoid the danger zone</h4>${li(WT, "No danger zone found")}</div>`;
   renderRumelt();
 }
-function renderRumelt() {
+function rumeltData() {
   const problems = [];
   const all = (S.diag + " " + S.policy + " " + S.actions).toLowerCase();
   const reds = checkedDims().filter((d) => statusOf(d) === "red");
@@ -271,6 +275,10 @@ function renderRumelt() {
   if (reds.length && ignored.length === reds.length) problems.push(T("Your plan ignores all {n} red rows (e.g. \"{t}\").", { n: reds.length, t: reds[0].title }));
   const cls = problems.length === 0 ? "green" : problems.length <= 2 ? "yellow" : "red";
   const head = cls === "green" ? "Good strategy: diagnosis, policy and actions fit together." : cls === "yellow" ? "Weak strategy: fix these first." : "Bad strategy (Rumelt): this is a hunch, not a plan.";
+  return { cls, head, problems };
+}
+function renderRumelt() {
+  const { cls, head, problems } = rumeltData();
   $("rumelt").className = "verdict " + cls;
   $("rumelt").innerHTML = `<b>${head}</b>${li(problems, "")}`;
 }
@@ -354,9 +362,13 @@ function nextStep(cls, reds) {
   const step = cls === "red" ? trString("Don't spend money here yet.") + altTxt
     : cls === "yellow" ? T("Step 1: {f} Step 2: run your €{b}, {w}-week test aimed at early adopters and follow the stop rule.", { f: first, b: S.budget, w: S.weeks }) + altTxt
     : T("Run your €{b}, {w}-week test now and log every week below.", { b: S.budget, w: S.weeks });
+  return { why, step };
+}
+function nextStepHtml(cls, reds) {
+  const { why, step } = nextStep(cls, reds);
   return (why ? `<p><b>${trString("About your reason.")}</b> ${esc(why)}</p>` : "") + `<p>${esc(step)}</p>`;
 }
-function renderResult() {
+function decision() {
   const c = cultureScore(), m = marketScore(), a = adoptionScore();
   const total = Math.round(c * 0.4 + m * 0.35 + a * 0.25);
   const reds = checkedDims().filter((d) => statusOf(d) === "red");
@@ -369,6 +381,10 @@ function renderResult() {
   const byKey = (a, b) => (weight(b) - weight(a)) || ((a.id === "sunday") - (b.id === "sunday"));
   const ordered = [...reds.sort(byKey), ...yell.sort(byKey)];
   const fixes = [...ordered.filter((d) => d.id !== "sunday"), ...ordered.filter((d) => d.id === "sunday")].slice(0, 3).map((d) => `${trString(d.title)}: ${d.v[S.target][1]}`);
+  return { c, m, a, total, reds, yell, verdict, cls, fixes };
+}
+function renderResult() {
+  const { c, m, a, total, reds, yell, verdict, cls, fixes } = decision();
   const tv = testVerdict();
   const stampWord = { green: "Admitted", yellow: "Admitted for testing", red: "Entry refused" }[cls];
   const today = new Date().toISOString().slice(0, 10);
@@ -380,33 +396,14 @@ function renderResult() {
     <div class="bar"><span class="lbl">Market, Five Forces (35%)</span><span class="track"><span class="fill" style="display:block;width:${m}%;background:var(--ink)"></span></span><span>${m}</span></div>
     <div class="bar"><span class="lbl">Adoption, Rogers (25%)</span><span class="track"><span class="fill" style="display:block;width:${a}%;background:var(--ink)"></span></span><span>${a}</span></div>
     ${S.forcesTouched ? "" : `<p class="tag">${trString("You didn't move the market sliders, so the market score uses average values.")}</p>`}
-    <h2>Your next step</h2><div class="verdict ${cls}">${nextStep(cls, reds)}</div>
+    <h2>Your next step</h2><div class="verdict ${cls}">${nextStepHtml(cls, reds)}</div>
     <h2>3 things to change before launch</h2>${li(fixes, "Nothing major. Still run a small test.")}
     <h2>${esc(T("Sector rules: {s}", { s: sector().name }))}</h2>${li(sectorTips(), "No extra sector rules on file.")}
     <h2>Strategy check (Rumelt)</h2><p class="tag">A good strategy has a diagnosis, a guiding policy and coherent actions.</p><div class="verdict ${$("rumelt").className.split(" ")[1] || ""}">${$("rumelt").innerHTML}</div>
     <h2>Test so far</h2><div class="verdict ${tv ? tv.cls : ""}">${tv ? tv.txt : "No test weeks logged yet."}</div>`;
 }
 
-// ---------- Ask AI ----------
-function aiPrompt() {
-  const ds = checkedDims();
-  const lines = ds.map((d) => `- ${d.title}: ${STATUS_TXT[statusOf(d)]}. Home: ${d.v[S.home][1]} Target: ${d.v[S.target][1]}`);
-  const sw = swotData();
-  return `I run a young start-up from ${COUNTRIES[S.home].name}. Sector: ${sector().name} (${sector().group.toLowerCase()}). Product: ${S.product || "(not given)"}.
-I want to expand to ${COUNTRIES[S.target].name}. I picked it because ${reason().short}.
-I used the CultureFit tool (PESTEL, Porter's Five Forces, SWOT/TOWS, Rumelt, Mintzberg, Rogers). Results:
-Culture Fit ${cultureScore()}/100, Market Attractiveness ${marketScore()}/100, Adoption Potential ${adoptionScore()}/100.
-Five Forces (1 weak to 5 strong): ${FORCES.map((f) => f.name + " " + S.forces[f.id]).join(", ")}.
-Culture check:
-${lines.join("\n")}
-Sector rules I found: ${sectorTips().join(" ") || "none"}
-Strengths: ${sw.S.join(", ") || "none"}. Weaknesses: ${sw.W.join(", ") || "none"}.
-My diagnosis: ${S.diag || "none"}. Guiding policy: ${S.policy || "none"}. Actions: ${S.actions.replace(/\n/g, "; ") || "none"}.
-Test plan: €${S.budget} budget, ${S.weeks} weeks, target ${S.targetWeek} sign-ups per week. Stop rule: ${S.stopRule}
-Weekly results: ${S.log.map((w, i) => `week ${i + 1}: €${w.spent}, ${w.result} sign-ups (${w.note})`).join("; ") || "none yet"}.
-
-Please: 1) check if any of these culture or legal facts are wrong or out of date, 2) tell me honestly if I should enter this market now, 3) give me 3 concrete, cheap next steps for the first 30 days, 4) say what result would prove I should stop.${LANG === "lt" ? "\nAnswer in Lithuanian." : LANG === "ru" ? "\nAnswer in Russian." : ""}`;
-}
+// Ask AI prompt and PDF export live in summary.js
 
 // ---------- nav ----------
 function go(n) {
@@ -446,6 +443,12 @@ $("askAI").onclick = () => {
   $("askNote").textContent = ok ? "Prompt copied. Paste it into Gemini and press Enter." : "Open \"See the prompt\", copy it, then paste it into Gemini.";
 };
 document.querySelectorAll(".lang button").forEach((b) => (b.onclick = () => setLang(b.dataset.lang)));
+$("exportPdf").onclick = async () => {
+  const btn = $("exportPdf"); const label = btn.textContent;
+  btn.disabled = true; btn.textContent = trString("Making the PDF...");
+  try { await exportPdf(); } catch (e) { console.error(e); alert(trString("Could not make the PDF. Try again or use Ctrl+P.")); }
+  btn.disabled = false; btn.textContent = label;
+};
 $("logo").onclick = (e) => { e.preventDefault(); go(1); };
 $("reset").onclick = () => { if (confirm("Clear all answers?")) { localStorage.removeItem(KEY); location.reload(); } };
 $("sources").innerHTML = SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("");

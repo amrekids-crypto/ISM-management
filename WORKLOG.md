@@ -61,6 +61,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | Removed filler labels (hidden rows, key-for, row counts, question numbers), plainer hints, flags next to Your result tab instead of LT → FR in header | app.js, index.html, i18n*.js, style.css | 08:14 UTC |
 
+| Claude (session A) | summary.js: full Gemini prompt with all user answers; Download summary (PDF) with jsPDF + IBM Plex (works for LT and RU letters). Pitch videos recorded (desktop + mobile, 60s cuts) | summary.js, app.js, index.html, vendor/, fonts/ | 08:19 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.

@@ -42,7 +42,10 @@ Static site, no build, no server, no keys. Open `index.html`, or use GitHub Page
 - `data.js`: 7 core countries, 18 culture rows, Five Forces, Rogers, sources
 - `data-more.js`: 18 more countries for the same rows
 - `sectors.js`: 10 products and services with row weights, Five Forces defaults and sector rules
-- `app.js`: logic, scoring, SWOT/TOWS, Rumelt check, Mintzberg tracker, Ask Gemini
+- `app.js`: logic, scoring, SWOT/TOWS, Rumelt check, Mintzberg tracker
+- `summary.js`: collects every answer and result; builds the Ask Gemini prompt and the downloadable PDF summary
+- `i18n*.js`: English, Lithuanian and Russian interface
+- `vendor/jspdf.umd.min.js`: jsPDF 2.5.2 (MIT) for the PDF; `fonts/`: IBM Plex Sans (SIL Open Font Licence)
 - `WORKLOG.md`, `AGENTS.md`: how our team and our AI assistants split the work
 - `flags/`: country flag SVGs from the flag-icons package (MIT licence, see flags/LICENSE)
 - `ux-review.md`: the AI usability test we used to fix bugs

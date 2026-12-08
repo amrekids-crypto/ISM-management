@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CultureFit: Go or No-Go</title>
 <meta name="description" content="Help a young Lithuanian start-up choose and test its first foreign market.">
-<link rel="stylesheet" href="style.css?v=0813">
+<link rel="stylesheet" href="style.css?v=0819">
 </head>
 <body>
 <header class="top">
@@ -79,7 +79,7 @@
     <h1>Your entry decision</h1>
     <div id="result"></div>
     <div class="askai">
-      <button id="askAI" class="primary">Ask Gemini about this result</button>
+      <div class="btnrow"><button id="askAI" class="primary">Ask Gemini about this result</button><button id="exportPdf" class="small ghost">Download summary (PDF)</button></div>
       <p class="small-note" id="askNote" aria-live="polite">This copies your full result as a prompt and opens Gemini in a new tab. Paste it there and press Enter.</p>
       <details><summary>See the prompt</summary><textarea id="aiPrompt" rows="8" readonly></textarea></details>
     </div>
@@ -132,14 +132,15 @@
 </main>
 
 <footer>Built on PESTEL, Porter's Five Forces, SWOT and TOWS, Rumelt's good and bad strategy, Mintzberg's deliberate and emergent strategy, and Rogers' diffusion of innovations.</footer>
-<script src="i18n.js?v=0813"></script>
-<script src="i18n-lt.js?v=0813"></script>
-<script src="i18n-ru.js?v=0813"></script>
-<script src="i18n-lt-2.js?v=0813"></script>
-<script src="i18n-ru-2.js?v=0813"></script>
-<script src="data.js?v=0813"></script>
-<script src="data-more.js?v=0813"></script>
-<script src="sectors.js?v=0813"></script>
-<script src="app.js?v=0813"></script>
+<script src="i18n.js?v=0819"></script>
+<script src="i18n-lt.js?v=0819"></script>
+<script src="i18n-ru.js?v=0819"></script>
+<script src="i18n-lt-2.js?v=0819"></script>
+<script src="i18n-ru-2.js?v=0819"></script>
+<script src="data.js?v=0819"></script>
+<script src="data-more.js?v=0819"></script>
+<script src="sectors.js?v=0819"></script>
+<script src="summary.js?v=0819"></script>
+<script src="app.js?v=0819"></script>
 </body>
 </html>

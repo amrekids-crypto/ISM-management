@@ -14,7 +14,13 @@ Object.assign(I18N.lt, {
   "New things spread from a few early fans to everyone else. Test on the first 16%.": "Naujovės plinta nuo kelių pirmųjų gerbėjų iki visų kitų. Testuokite su pirmaisiais 16 %.",
   "Your plan is the deliberate strategy. What you change along the way is the emergent one (Mintzberg). Add a row each week.": "Jūsų planas yra apgalvota strategija. Tai, ką keičiate pakeliui, yra besiformuojanti strategija (Mintzbergas). Kas savaitę pridėkite eilutę.",
   "You didn't move the market sliders, so the market score uses average values.": "Rinkos slankiklių nejudinote, todėl rinkos balas skaičiuojamas pagal vidutines reikšmes.",
-  "Your result": "Jūsų rezultatas"
+  "Your result": "Jūsų rezultatas",
+  "Download summary (PDF)": "Atsisiųsti santrauką (PDF)",
+  "Making the PDF...": "Kuriamas PDF...",
+  "Could not make the PDF. Try again or use Ctrl+P.": "Nepavyko sukurti PDF. Bandykite dar kartą arba spauskite Ctrl+P.",
+  "TOWS moves": "TOWS veiksmai",
+  "Budget €{b}, {w} weeks, target {t} sign-ups a week.": "Biudžetas €{b}, {w} sav., tikslas {t} registracijų per savaitę.",
+  "Week {n}: spent €{s}, {r} sign-ups.": "{n} savaitė: išleista €{s}, registracijų {r}."
 });
 Object.assign(I18N.ru, {
   "For young Baltic start-ups picking their first foreign market. Three short screens, then your result.": "Для молодых стартапов из Балтии, которые выбирают первый зарубежный рынок. Три коротких экрана, потом ваш результат.",
@@ -27,7 +33,13 @@ Object.assign(I18N.ru, {
   "New things spread from a few early fans to everyone else. Test on the first 16%.": "Новое распространяется от немногих первых фанатов ко всем остальным. Тестируйте на первых 16%.",
   "Your plan is the deliberate strategy. What you change along the way is the emergent one (Mintzberg). Add a row each week.": "Ваш план это запланированная стратегия. То, что вы меняете по ходу, это возникающая стратегия (Минцберг). Добавляйте строку каждую неделю.",
   "You didn't move the market sliders, so the market score uses average values.": "Вы не двигали ползунки рынка, поэтому оценка рынка считается по средним значениям.",
-  "Your result": "Ваш результат"
+  "Your result": "Ваш результат",
+  "Download summary (PDF)": "Скачать сводку (PDF)",
+  "Making the PDF...": "Делаем PDF...",
+  "Could not make the PDF. Try again or use Ctrl+P.": "Не получилось сделать PDF. Попробуйте ещё раз или нажмите Ctrl+P.",
+  "TOWS moves": "Ходы TOWS",
+  "Budget €{b}, {w} weeks, target {t} sign-ups a week.": "Бюджет €{b}, {w} нед., цель {t} регистраций в неделю.",
+  "Week {n}: spent €{s}, {r} sign-ups.": "Неделя {n}: потрачено €{s}, регистраций {r}."
 });
 const LANG_KEY = "culturefit-lang";
 let LANG = localStorage.getItem(LANG_KEY) || "en";
