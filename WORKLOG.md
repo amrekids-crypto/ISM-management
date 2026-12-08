@@ -75,6 +75,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | QA fixes from Gemini review (FEEDBACK.md on feedback/qa-review): Rumelt box shown twice, sector Five Forces on first load, zero target/budget guards, SWOT translated in PDF, 20+ missing LT/RU strings, SWOT one column on phones, Rogers 5th attribute hint, duplicate sources. Not done: Hype Check (needs server/API), RU/LT keyword detection, Rogers label overlap in LT/RU | app.js, style.css, index.html, data.js, i18n-fixes.js | 09:20 UTC |
 
+| Claude (session A) | QA round 2: Rogers labels as a legend (no overlap in LT/RU), plan check and test notes understand RU/LT words, PDF score and 'not covered' layout, gut verdict and market map in PDF and prompt, PDF button keeps language, '(home)' translated, share link no longer overwrites saved answers, home/target swap, phone tabs and test table. FEEDBACK.md copied to main | app.js, summary.js, style.css, index.html, i18n-fixes.js, FEEDBACK.md | 09:22 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.

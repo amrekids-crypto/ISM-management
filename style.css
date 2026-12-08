@@ -203,3 +203,22 @@ label .ends { display: flex; justify-content: space-between; font-size: 12px; fo
 .mflag { width: 20px; height: 15px; object-fit: cover; border: 1px solid var(--rule); }
 .mapl .bar.me { background: var(--sheet); outline: 2px solid var(--cover); border-radius: var(--r); padding: 4px 6px; margin-left: -6px; margin-right: -6px; }
 .mapl .bar.me .lbl { font-weight: 700; }
+
+.curvelab { display: grid; grid-template-columns: 60fr 50fr 50fr 50fr 110fr; font-size: 12px; line-height: 15px; color: var(--muted); margin: 2px 0 12px; }
+.curvelab span { padding-right: 4px; overflow-wrap: anywhere; }
+.curvelab b { color: var(--ink); }
+@media (max-width: 560px) {
+  .steps button { padding: 8px 8px; font-size: 13px; }
+  .tablewrap table { min-width: 0; }
+  .tablewrap th:nth-child(3), .tablewrap td:nth-child(3) { display: none; }
+}
+.curvelab span { overflow-wrap: normal; }
+@media (max-width: 560px) {
+  .curvelab { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .curvelab span::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 5px; border: 1px solid var(--rule); vertical-align: -1px; }
+  .curvelab span:nth-child(1)::before { background: #5e1b2b; }
+  .curvelab span:nth-child(2)::before { background: #8c4a57; }
+  .curvelab span:nth-child(3)::before { background: #c5cec9; }
+  .curvelab span:nth-child(4)::before { background: #d4dbd7; }
+  .curvelab span:nth-child(5)::before { background: #e1e6e3; }
+}

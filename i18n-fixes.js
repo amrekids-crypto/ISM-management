@@ -1,5 +1,9 @@
 // LT and RU for strings found missing in the QA review
 Object.assign(I18N.lt, {
+  "(home)": "(jūsų šalis)",
+  "You didn't move the market sliders, so the market score uses typical values for your sector.": "Rinkos slankiklių nejudinote, todėl rinkos balas skaičiuojamas pagal įprastas jūsų sektoriaus reikšmes.",
+  "Best culture fit:": "Geriausiai tinka kultūriškai:",
+  "You are viewing a shared result. Your own saved answers stay as they were until you change something.": "Žiūrite bendrinamą rezultatą. Jūsų išsaugoti atsakymai nepasikeis, kol ką nors nepakeisite.",
   "Go: start with a small test": "Pirmyn: pradėkite nuo mažo testo",
   "Good strategy: diagnosis, policy and actions fit together.": "Gera strategija: diagnozė, kryptis ir veiksmai dera tarpusavyje.",
   "Weak strategy: fix these first.": "Silpna strategija: pirmiausia pataisykite tai.",
@@ -21,6 +25,10 @@ Object.assign(I18N.lt, {
   "Compatibility, the fifth one, is worked out from your culture check.": "Penktas, suderinamumas, apskaičiuojamas iš jūsų kultūros patikros."
 });
 Object.assign(I18N.ru, {
+  "(home)": "(ваша страна)",
+  "You didn't move the market sliders, so the market score uses typical values for your sector.": "Вы не двигали ползунки рынка, поэтому оценка рынка считается по типичным значениям для вашего сектора.",
+  "Best culture fit:": "Лучше всего подходят по культуре:",
+  "You are viewing a shared result. Your own saved answers stay as they were until you change something.": "Вы смотрите чужой результат по ссылке. Ваши сохранённые ответы не изменятся, пока вы что-нибудь не поменяете.",
   "Go: start with a small test": "Вперёд: начните с маленького теста",
   "Good strategy: diagnosis, policy and actions fit together.": "Хорошая стратегия: диагноз, курс и действия сходятся.",
   "Weak strategy: fix these first.": "Слабая стратегия: сначала исправьте это.",

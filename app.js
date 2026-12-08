@@ -71,6 +71,18 @@ const KW = {
   peaks: ["season", "calendar", "ramadan", "golden week", "singles", "11.11", "diwali", "black friday", "christmas", "holiday"],
   sunday: ["sunday", "weekend", "opening hours", "online only"]
 };
+// the same check for plans written in Russian or Lithuanian
+const KW_LOCAL = {
+  colours: ["цвет", "дизайн", "spalv", "dizain"], numbers: ["числ", "цифр", "skaič"], religion: ["религ", "халял", "relig", "halal"],
+  gifts: ["подар", "dovan"], punctual: ["пункту", "опозд", "vėluo", "punktual"], direct: ["прям", "вежлив", "tiesmuk", "mandag"],
+  hierarchy: ["иерарх", "решени", "руковод", "hierarch", "sprend", "vadov"], leave: ["отпуск", "atostog"],
+  wage: ["зарплат", "найм", "atlygin", "samd"], firing: ["договор", "контракт", "фрилан", "sutart", "laisvai samdom"],
+  payment: ["оплат", "платеж", "платёж", "mokėj", "apmokėj"], returns: ["возврат", "grąžin"],
+  language: ["перевод", "перевед", "язык", "išvers", "vert", "kalb"], data: ["данн", "конфиденц", "duomen", "privatum"],
+  ads: ["реклам", "блогер", "инфлюенс", "reklam", "influenc"], entry: ["тамож", "пошлин", "налог", "лиценз", "ндс", "muit", "mokesč", "licenc", "pvm"],
+  peaks: ["сезон", "праздн", "распрод", "sezon", "švent", "išpardav"], sunday: ["воскрес", "выходн", "sekmad", "savaitgal"]
+};
+Object.keys(KW_LOCAL).forEach((k) => { KW[k] = (KW[k] || []).concat(KW_LOCAL[k]); });
 // what to do about each row when it is a threat (TOWS ST moves)
 const FIX = {
   colours: "Redesign colours and visuals with a local designer before launch.",
@@ -155,10 +167,11 @@ function initSetup() {
   ["home", "target", "product", "reason", "buyer", "channel", "price"].forEach((id) => {
     $(id).value = S[id];
     $(id).addEventListener("input", () => {
+      const prev = S[id];
       S[id] = $(id).value;
       if (S.home === S.target) {
-        if (id === "home") S.target = Object.keys(COUNTRIES).find((k) => k !== S.home);
-        else S.home = Object.keys(COUNTRIES).find((k) => k !== S.target);
+        if (id === "home") S.target = prev !== S.home ? prev : Object.keys(COUNTRIES).find((k) => k !== S.home);
+        else S.home = prev !== S.target ? prev : Object.keys(COUNTRIES).find((k) => k !== S.target);
         $("home").value = S.home; $("target").value = S.target;
       }
       save(); renderAll();
@@ -203,7 +216,7 @@ function renderCards() {
       const key = "";
       html += `<div class="card ${st}">
         <div class="t"><span>${esc(d.title)} <span class="tag">PESTEL: ${d.pestel}</span>${key}</span><span class="sr-only">${STATUS_TXT[st]}</span></div>
-        <div class="cmp"><div><b>${COUNTRIES[S.home].name} (home)</b>${esc(d.v[S.home][1])}</div><div><b>${COUNTRIES[S.target].name}</b>${esc(d.v[S.target][1])}</div></div>
+        <div class="cmp"><div><b>${COUNTRIES[S.home].name} <span>(home)</span></b>${esc(d.v[S.home][1])}</div><div><b>${COUNTRIES[S.target].name}</b>${esc(d.v[S.target][1])}</div></div>
       </div>`;
     });
   });
@@ -286,7 +299,8 @@ function rumeltData() {
   const fluff = FLUFF.filter((f) => all.includes(f));
   if (fluff.length) problems.push(T("Fluff words found: {w}. Rumelt calls this bad strategy.", { w: fluff.join(", ") }));
   const STOP = ["people", "rules", "prices", "packs", "makes", "decision", "local", "methods", "shop", "labels", "support", "customer", "market"];
-  const keys = (d) => [d.id, ...d.title.toLowerCase().replace(/[^a-z ]/g, " ").split(" ").filter((w) => w.length > 4 && !STOP.includes(w)).map((w) => w.slice(0, 6))];
+  const words = (t) => t.toLowerCase().replace(/[^\p{L} ]/gu, " ").split(" ").filter((w) => w.length > 4 && !STOP.includes(w)).map((w) => w.slice(0, 6));
+  const keys = (d) => [d.id, ...words(d.title), ...(I18N.lt[d.title] ? words(I18N.lt[d.title]) : []), ...(I18N.ru[d.title] ? words(I18N.ru[d.title]) : [])];
   const ignored = reds.filter((d) => !keys(d).concat(KW[d.id] || []).some((k) => all.includes(k)));
   if (reds.length && ignored.length === reds.length) problems.push(T("Your plan ignores all {n} red rows (e.g. \"{t}\").", { n: reds.length, t: reds[0].title }));
   const cls = problems.length === 0 ? "green" : problems.length <= 2 ? "yellow" : "red";
@@ -309,7 +323,6 @@ function drawCurve() {
     const p = pts.filter(([x]) => x >= a && x <= b);
     svg += `<path d="M${a},125 ${p.map(([x, y]) => `L${x},${y.toFixed(1)}`).join(" ")} L${b},125 Z" fill="${col}"/>`;
   });
-  svg += `<text x="4" y="138" font-size="8">Innovators</text><text x="66" y="138" font-size="8" font-weight="700">Early adopters</text><text x="128" y="138" font-size="8">Early majority</text><text x="186" y="138" font-size="8">Late majority</text><text x="262" y="138" font-size="8">Laggards</text>`;
   svg += `<text x="10" y="14" font-size="10" font-weight="700" fill="#5e1b2b">Test target: first 16%</text>`;
   $("curve").innerHTML = svg;
 }
@@ -358,7 +371,7 @@ function testVerdict() {
   const tgt = Math.max(1, +S.targetWeek || 0), bud = +S.budget || 0;
   const last2 = S.log.slice(-2);
   const weak = last2.length === 2 && last2.every((w) => w.result < tgt * 0.5);
-  const changes = S.log.filter((w) => /chang|switch|add|drop|mov|new|pivot|stop|start|replac|tri|test/i.test(w.note)).length;
+  const changes = S.log.filter((w) => /chang|switch|add|drop|mov|new|pivot|stop|start|replac|tri|test|измен|помен|перев|переш|добав|убра|замен|попроб|тест|запуст|pakeit|perėj|pridėj|išbraukė|pakeitė|išband|test|pradėj|nauj/i.test(w.note)).length;
   const lastHit = S.log[S.log.length - 1].result >= tgt;
   if (bud > 0 && spent >= bud && lastHit) return { cls: "yellow", txt: T("Budget used up (€{s} of €{b}), but the last week hit the target. Decide on purpose whether to raise the budget: don't let sunk costs decide (escalation of commitment).", { s: spent, b: S.budget }) };
   if (bud > 0 && spent >= bud) return { cls: "red", txt: T("Budget cap hit (€{s} of €{b}). Stop rule says: stop and review. Don't escalate commitment.", { s: spent, b: S.budget }) };
@@ -413,22 +426,30 @@ function decision() {
   return { c, m, a, total, reds, yell, verdict, cls, fixes };
 }
 function gutScore() { return (S.gut || 7) * 10; }
-function gutHtml(total) {
+function gutMsg(total) {
   const g = gutScore(), gap = g - total;
   const msg = gap >= 25 ? trString("You are much more sure than the facts are. This gap is how start-ups keep spending after the signals say stop (escalation of commitment). Let the test decide, not the feeling.")
     : gap <= -25 ? trString("The facts look better than you feel. Your doubts may be about something the app doesn't check: write them down as test questions.")
     : trString("Your feeling roughly matches the evidence. Good: now let the small test confirm it.");
   const cls = gap >= 25 ? "red" : gap <= -25 ? "yellow" : "green";
+  return { msg, cls };
+}
+function gutHtml(total) {
+  const g = gutScore(), { msg, cls } = gutMsg(total);
   return `<div class="bar"><span class="lbl">${trString("Your gut feeling")}</span><span class="track"><span class="fill" style="display:block;width:${g}%;background:var(--cover)"></span></span><span>${g}</span></div>
     <div class="bar"><span class="lbl">${trString("The evidence")}</span><span class="track"><span class="fill" style="display:block;width:${total}%;background:var(--ink)"></span></span><span>${total}</span></div>
     <div class="verdict ${cls}">${esc(msg)}</div>`;
 }
-function marketMapHtml() {
+function marketList() {
   const keep = S.target;
   const list = Object.keys(COUNTRIES).filter((k) => k !== S.home).map((k) => { S.target = k; return { k, v: cultureScore() }; });
   S.target = keep;
   list.sort((a, b) => b.v - a.v);
-  const rank = list.findIndex((x) => x.k === keep) + 1;
+  return { list, rank: list.findIndex((x) => x.k === keep) + 1 };
+}
+function marketMapHtml() {
+  const keep = S.target;
+  const { list, rank } = marketList();
   const shown = list.slice(0, 8);
   if (rank > 8) shown.push(list[rank - 1]);
   return `<p>${T("{c} is number {r} of {n} for you.", { c: COUNTRIES[keep].name, r: rank, n: list.length })}</p><div class="mapl">` + shown.map((x) => {
@@ -449,7 +470,7 @@ function renderResult() {
     <div class="bar"><span class="lbl">Culture fit (40%)</span><span class="track"><span class="fill" style="display:block;width:${c}%;background:var(--ink)"></span></span><span>${c}</span></div>
     <div class="bar"><span class="lbl">Market, Five Forces (35%)</span><span class="track"><span class="fill" style="display:block;width:${m}%;background:var(--ink)"></span></span><span>${m}</span></div>
     <div class="bar"><span class="lbl">Adoption, Rogers (25%)</span><span class="track"><span class="fill" style="display:block;width:${a}%;background:var(--ink)"></span></span><span>${a}</span></div>
-    ${S.forcesTouched ? "" : `<p class="tag">${trString("You didn't move the market sliders, so the market score uses average values.")}</p>`}
+    ${S.forcesTouched ? "" : `<p class="tag">${trString("You didn't move the market sliders, so the market score uses typical values for your sector.")}</p>`}
     <h2>${trString("Your gut vs the evidence")}</h2>${gutHtml(total)}
     <h2>Your next step</h2><div class="verdict ${cls}">${nextStepHtml(cls, reds)}</div>
     <h2>${trString("Market map: all countries for your sector")}</h2><p class="tag">${trString("Culture fit from your home country, with your sector's key rows counted double. Your target is marked.")}</p>${marketMapHtml()}
@@ -499,14 +520,14 @@ $("askAI").onclick = () => {
   if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => {}, () => {});
   const w = window.open("https://gemini.google.com/app", "_blank");
   if (w) w.opener = null;
-  $("askNote").textContent = ok ? trString("Prompt copied. Paste it into Gemini and press Enter.") : trString("Open \"See the prompt\", copy it, then paste it into Gemini.");
+  $("askNote").textContent = ok ? "Prompt copied. Paste it into Gemini and press Enter." : "Open \"See the prompt\", copy it, then paste it into Gemini."; translatePage($("askNote"));
 };
 document.querySelectorAll(".lang button").forEach((b) => (b.onclick = () => setLang(b.dataset.lang)));
 $("exportPdf").onclick = async () => {
-  const btn = $("exportPdf"); const label = btn.textContent;
+  const btn = $("exportPdf");
   btn.disabled = true; btn.textContent = trString("Making the PDF...");
   try { await exportPdf(); } catch (e) { console.error(e); alert(trString("Could not make the PDF. Try again or use Ctrl+P.")); }
-  btn.disabled = false; btn.textContent = label;
+  btn.disabled = false; btn.textContent = "Download summary (PDF)"; translatePage(btn);
 };
 $("gut").addEventListener("input", (e) => { S.gut = +e.target.value; save(); renderAll(); });
 $("shareLink").onclick = () => {
@@ -514,7 +535,7 @@ $("shareLink").onclick = () => {
   const ta = document.createElement("textarea"); ta.value = url; ta.style.position = "fixed"; ta.style.top = "-1000px";
   document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e) {} ta.remove();
   if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => {}, () => {});
-  $("askNote").textContent = ok ? trString("Link copied. Anyone who opens it sees this result with your answers.") : url;
+  $("askNote").textContent = ok ? "Link copied. Anyone who opens it sees this result with your answers." : url; translatePage($("askNote"));
 };
 $("logo").onclick = (e) => { e.preventDefault(); go(1); };
 $("reset").onclick = () => { if (confirm(trString("Clear all answers?"))) { localStorage.removeItem(KEY); location.reload(); } };
@@ -524,4 +545,4 @@ initSetup();
 chipGroup("cats", CATEGORIES, "cats", (c) => c.name);
 initForces(); initRogers(); drawCurve();
 renderAll(); go(S.step || 1);
-if (fromLink) { save(); history.replaceState(null, "", location.pathname); }
+if (fromLink) { history.replaceState(null, "", location.pathname); $("askNote").textContent = "You are viewing a shared result. Your own saved answers stay as they were until you change something."; translatePage($("askNote")); }

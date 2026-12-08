@@ -23,6 +23,8 @@ function buildSummary() {
     home: COUNTRIES[S.home].name, target: COUNTRIES[S.target].name, homeCode: S.home, targetCode: S.target,
     sector: trString(sector().name), sectorGroup: trString(sector().group),
     product: S.product.trim(),
+    gutMsg: gutMsg(d.total).msg,
+    mapLine: (() => { const { list, rank } = marketList(); return T("{c} is number {r} of {n} for you.", { c: COUNTRIES[S.target].name, r: rank, n: list.length }) + " " + trString("Best culture fit:") + " " + list.slice(0, 5).map((x) => `${trString(COUNTRIES[x.k].name)} ${x.v}`).join(", "); })(),
     buyer: sellLabel(BUYERS, S.buyer), channel: sellLabel(CHANNELS, S.channel), price: sellLabel(PRICES, S.price), selling: sellingTips(),
     reason: trString(reason().label), reasonIsHunch: reason().hunch, gut: S.gut || 7,
     strengths: S.strengths.map(trString), weaknesses: S.weaknesses.map(trString),
@@ -91,6 +93,8 @@ function aiPrompt() {
   lines.push(`- Things to change before launch: ${s.fixes.join(" | ") || "none"}`);
   lines.push(`- Sector rules: ${s.sectorRules.join(" | ") || "none"}`);
   lines.push(`- Advice for how we sell: ${s.selling.join(" | ") || "none"}`);
+  lines.push(`- Gut vs evidence: ${s.gutMsg}`);
+  lines.push(`- Market map: ${s.mapLine}`);
   lines.push(`- SWOT. Strengths: ${s.swot.S.join("; ") || "-"}. Weaknesses: ${s.swot.W.join("; ") || "-"}. Opportunities: ${s.swot.O.join("; ") || "-"}. Threats: ${s.swot.T.join("; ") || "-"}`);
   lines.push(`- TOWS moves. SO: ${s.tows.SO.join(" ") || "-"} ST: ${s.tows.ST.join(" ") || "-"} WO: ${s.tows.WO.join(" ") || "-"} WT: ${s.tows.WT.join(" ") || "-"}`);
   if (s.testVerdict) lines.push(`- Test verdict (Mintzberg): ${s.testVerdict}`);
@@ -149,9 +153,9 @@ async function exportPdf() {
   });
   const bar = (label, v, color) => {
     need(8); doc.setFont("Plex", "normal"); doc.setFontSize(10); doc.setTextColor(...C.ink);
-    doc.text(label, M, y + 4); doc.setFillColor(...C.rule); doc.rect(M + 62, y + 1.6, 100, 3, "F");
-    if (v !== null) { doc.setFillColor(...(color || C.ink)); doc.rect(M + 62, y + 1.6, Math.max(v, 2), 3, "F"); doc.text(String(v), M + 166, y + 4); }
-    else { doc.setTextColor(...C.muted); doc.text(trString("not covered, check it yourself"), M + 166, y + 4); }
+    doc.text(label, M, y + 4);
+    if (v !== null) { doc.setFillColor(...C.rule); doc.rect(M + 62, y + 1.6, 100, 3, "F"); doc.setFillColor(...(color || C.ink)); doc.rect(M + 62, y + 1.6, Math.max(v, 2), 3, "F"); doc.text(String(v), M + 166, y + 4); }
+    else { doc.setTextColor(...C.muted); doc.text(trString("not covered, check it yourself"), M + 62, y + 4); }
     y += 7;
   };
 
@@ -167,7 +171,7 @@ async function exportPdf() {
   const vc = { green: [C.green, C.gInk], yellow: [C.yellow, C.yInk], red: [C.red, C.rInk] }[s.cls];
   doc.setFillColor(...vc[0]); doc.roundedRect(M, y, CW, 26, 2, 2, "F");
   doc.setTextColor(...vc[1]); doc.setFont("Plex", "bold"); doc.setFontSize(30); doc.text(String(s.total), M + 6, y + 17);
-  doc.setFontSize(10); doc.setFont("Plex", "normal"); doc.text("/ 100", M + 25, y + 17);
+  const tw = doc.getTextWidth(String(s.total)); doc.setFontSize(10); doc.setFont("Plex", "normal"); doc.text("/ 100", M + 8 + tw, y + 17);
   doc.setFont("Plex", "bold"); doc.setFontSize(14); doc.text(s.stamp, M + 46, y + 11);
   doc.setFont("Plex", "normal"); doc.setFontSize(11); doc.setTextColor(...C.ink); doc.text(s.verdict, M + 46, y + 19);
   y += 32;
@@ -175,7 +179,9 @@ async function exportPdf() {
   bar(trString("Market, Five Forces (35%)"), s.market);
   bar(trString("Adoption, Rogers (25%)"), s.adoption);
   text(`${trString("Your gut feeling")}: ${s.gut * 10}  ·  ${trString("The evidence")}: ${s.total}`, { size: 9.5, color: C.muted });
-  if (!s.forcesTouched) text(trString("You didn't move the market sliders, so the market score uses average values."), { size: 8.5, color: C.muted });
+  text(s.gutMsg, { size: 9.5 });
+  text(s.mapLine, { size: 9.5 });
+  if (!s.forcesTouched) text(trString("You didn't move the market sliders, so the market score uses typical values for your sector."), { size: 8.5, color: C.muted });
 
   h2(trString("Your next step"));
   if (s.next.why) text(s.next.why);
