@@ -3,7 +3,7 @@ const $ = (id) => document.getElementById(id);
 const KEY = "culturefit-v1";
 
 const defaults = {
-  step: 1, home: "LT", target: "LV", product: "", reason: "data",
+  step: 1, home: "LT", target: "LV", sector: "fashion", product: "", reason: "data",
   strengths: [], weaknesses: [], cats: CATEGORIES.map((c) => c.id),
   forces: { rivalry: 3, buyers: 3, suppliers: 3, substitutes: 3, entrants: 3 },
   diag: "", policy: "", actions: "",
@@ -13,6 +13,9 @@ const defaults = {
   log: []
 };
 let S = Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || "{}"));
+if (!SECTORS.some((x) => x.id === S.sector)) S.sector = SECTORS[0].id;
+if (!COUNTRIES[S.home]) S.home = "LT";
+if (!COUNTRIES[S.target] || S.target === S.home) S.target = Object.keys(COUNTRIES).find((k) => k !== S.home);
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const C = (code) => COUNTRIES[code].flag + " " + COUNTRIES[code].name;
@@ -26,11 +29,19 @@ function statusOf(dim) {
   const gap = Math.abs(h[0] - t[0]);
   return gap <= 1 ? "green" : gap === 2 ? "yellow" : "red";
 }
-function checkedDims() { return DIMS.filter((d) => S.cats.includes(d.cat)); }
-function cultureScore() {
-  const ds = checkedDims();
-  if (!ds.length) return 0;
-  return Math.round((ds.reduce((a, d) => a + STATUS_PTS[statusOf(d)], 0) / ds.length) * 100);
+function sector() { return SECTORS.find((x) => x.id === S.sector) || SECTORS[0]; }
+function weight(d) { const w = sector().weights[d.id]; return w === undefined ? 1 : w; }
+function hasData(d) { return d.v[S.home] && d.v[S.target]; }
+function checkedDims() { return DIMS.filter((d) => S.cats.includes(d.cat) && weight(d) > 0 && hasData(d)); }
+function weightedFit(ds) {
+  const tw = ds.reduce((a, d) => a + weight(d), 0);
+  if (!tw) return 0;
+  return Math.round((ds.reduce((a, d) => a + weight(d) * STATUS_PTS[statusOf(d)], 0) / tw) * 100);
+}
+function cultureScore() { return weightedFit(checkedDims()); }
+function sectorTips() {
+  const t = sector().tips, eu = EU_CODES.includes(S.target);
+  return [...(t.all || []), ...(eu ? t.EU || [] : t.nonEU || []), ...(t[S.target] || [])];
 }
 function marketScore() {
   const vals = Object.values(S.forces);
@@ -59,6 +70,15 @@ function initSetup() {
       save(); renderAll();
     });
   });
+  const groups = [...new Set(SECTORS.map((x) => x.group))];
+  $("sector").innerHTML = groups.map((g) => `<optgroup label="${g}">${SECTORS.filter((x) => x.group === g).map((x) => `<option value="${x.id}">${esc(x.name)}</option>`).join("")}</optgroup>`).join("");
+  $("sector").value = S.sector;
+  $("sector").addEventListener("input", () => {
+    S.sector = $("sector").value;
+    S.forces = Object.assign({}, sector().forces);
+    FORCES.forEach((f) => { if ($("f_" + f.id)) $("f_" + f.id).value = S.forces[f.id]; });
+    save(); renderAll();
+  });
   chipGroup("strengths", STRENGTHS, "strengths");
   chipGroup("weaknesses", WEAKNESSES, "weaknesses");
 }
@@ -83,19 +103,25 @@ function renderCards() {
   let html = "";
   CATEGORIES.filter((c) => S.cats.includes(c.id)).forEach((c) => {
     html += `<div class="cathead">${c.name}</div>`;
-    DIMS.filter((d) => d.cat === c.id).forEach((d) => {
+    const rows = DIMS.filter((d) => d.cat === c.id && weight(d) > 0 && hasData(d));
+    if (!rows.length) html += `<p class="tag">Not relevant for ${esc(sector().name.toLowerCase())}.</p>`;
+    rows.forEach((d) => {
       const st = statusOf(d);
+      const key = weight(d) >= 2 ? ` <span class="tag">Key for ${esc(sector().name.toLowerCase())}</span>` : "";
       html += `<div class="card ${st}">
-        <div class="t"><span>${esc(d.title)} <span class="tag">PESTEL: ${d.pestel}</span></span><span class="st ${st}">${STATUS_TXT[st]}</span></div>
+        <div class="t"><span>${esc(d.title)} <span class="tag">PESTEL: ${d.pestel}</span>${key}</span><span class="st ${st}">${STATUS_TXT[st]}</span></div>
         <div class="cmp"><div><b>${COUNTRIES[S.home].name} (home)</b>${esc(d.v[S.home][1])}</div><div><b>${COUNTRIES[S.target].name}</b>${esc(d.v[S.target][1])}</div></div>
       </div>`;
     });
   });
+  const hidden = DIMS.filter((d) => S.cats.includes(d.cat) && weight(d) === 0).length;
+  if (hidden) html = `<p class="tag">${hidden} rows hidden as not relevant for ${esc(sector().name.toLowerCase())}.</p>` + html;
   $("cards").innerHTML = html || "<p>Pick at least one area above.</p>";
   const ds = checkedDims();
   const n = (s) => ds.filter((d) => statusOf(d) === s).length;
   $("cultureScore").innerHTML = `<div>Culture Fit Score</div><div class="big">${cultureScore()}/100</div>
-    <div>${n("green")} acceptable · ${n("yellow")} risky · ${n("red")} not acceptable</div>`;
+    <div>${n("green")} acceptable · ${n("yellow")} risky · ${n("red")} not acceptable</div>
+    <h3>Rules for ${esc(sector().name.toLowerCase())} in ${COUNTRIES[S.target].name}</h3>${li(sectorTips(), "No extra sector rules on file. Check with the official regulator.")}`;
 }
 
 // ---------- step 3 ----------
@@ -113,7 +139,7 @@ function renderMarket() {
   $("pestel").innerHTML = Object.entries(letters).map(([k, name]) => {
     const ds = checkedDims().filter((d) => d.pestel === k);
     if (!ds.length) return `<div class="bar"><span class="lbl">${name}</span><span class="tag">not covered, check it yourself</span></div>`;
-    const v = Math.round((ds.reduce((a, d) => a + STATUS_PTS[statusOf(d)], 0) / ds.length) * 100);
+    const v = weightedFit(ds);
     const col = v >= 70 ? "var(--ok)" : v >= 40 ? "var(--risk)" : "var(--no)";
     return `<div class="bar"><span class="lbl">${name}</span><span class="track"><span class="fill" style="display:block;width:${Math.max(v, 3)}%;background:${col}"></span></span><span>${v}</span></div>`;
   }).join("");
@@ -249,7 +275,8 @@ function renderResult() {
   else if (total >= 45) { verdict = "Test small before spending more"; cls = "yellow"; }
   else { verdict = "No-go for now"; cls = "red"; }
   if ((S.reason === "trend" || S.reason === "friend") && cls === "green") { verdict = "Test small before spending more"; cls = "yellow"; }
-  const fixes = [...reds, ...yell].slice(0, 3).map((d) => `${d.title}: ${d.v[S.target][1]}`);
+  const byKey = (a, b) => weight(b) - weight(a);
+  const fixes = [...reds.sort(byKey), ...yell.sort(byKey)].slice(0, 3).map((d) => `${d.title}: ${d.v[S.target][1]}`);
   const tv = testVerdict();
   const stampWord = { green: "Admitted", yellow: "Admitted for testing", red: "Entry refused" }[cls];
   const today = new Date().toISOString().slice(0, 10);
@@ -261,6 +288,7 @@ function renderResult() {
     <div class="bar"><span class="lbl">Market, Five Forces (35%)</span><span class="track"><span class="fill" style="display:block;width:${m}%;background:var(--ink)"></span></span><span>${m}</span></div>
     <div class="bar"><span class="lbl">Adoption, Rogers (25%)</span><span class="track"><span class="fill" style="display:block;width:${a}%;background:var(--ink)"></span></span><span>${a}</span></div>
     <h2>3 things to change before launch</h2>${li(fixes, "Nothing major. Still run a small test.")}
+    <h2>Sector rules: ${esc(sector().name.toLowerCase())}</h2>${li(sectorTips(), "No extra sector rules on file.")}
     <h2>Strategy check</h2><div class="verdict ${$("rumelt").className.split(" ")[1] || ""}">${$("rumelt").innerHTML}</div>
     <h2>Test so far</h2><div class="verdict ${tv ? tv.cls : ""}">${tv ? tv.txt : "No test weeks logged yet."}</div>`;
 }
@@ -271,13 +299,14 @@ function aiPrompt() {
   const lines = ds.map((d) => `- ${d.title}: ${STATUS_TXT[statusOf(d)]}. Home: ${d.v[S.home][1]} Target: ${d.v[S.target][1]}`);
   const sw = swotData();
   const reasons = { data: "market research", trend: "a social media trend", friend: "a friend lives there", competitor: "a competitor went there" };
-  return `I run a young start-up from ${COUNTRIES[S.home].name}. Product: ${S.product || "(not given)"}.
+  return `I run a young start-up from ${COUNTRIES[S.home].name}. Sector: ${sector().name} (${sector().group.toLowerCase()}). Product: ${S.product || "(not given)"}.
 I want to expand to ${COUNTRIES[S.target].name}. I picked it because of ${reasons[S.reason]}.
 I used the CultureFit tool (PESTEL, Porter's Five Forces, SWOT/TOWS, Rumelt, Mintzberg, Rogers). Results:
 Culture Fit ${cultureScore()}/100, Market Attractiveness ${marketScore()}/100, Adoption Potential ${adoptionScore()}/100.
 Five Forces (1 weak to 5 strong): ${FORCES.map((f) => f.name + " " + S.forces[f.id]).join(", ")}.
 Culture check:
 ${lines.join("\n")}
+Sector rules I found: ${sectorTips().join(" ") || "none"}
 Strengths: ${sw.S.join(", ") || "none"}. Weaknesses: ${sw.W.join(", ") || "none"}.
 My diagnosis: ${S.diag || "none"}. Guiding policy: ${S.policy || "none"}. Actions: ${S.actions.replace(/\n/g, "; ") || "none"}.
 Test plan: €${S.budget} budget, ${S.weeks} weeks, target ${S.targetWeek} sign-ups per week. Stop rule: ${S.stopRule}
