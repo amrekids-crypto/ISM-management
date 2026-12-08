@@ -484,14 +484,13 @@ function renderResult() {
     <div class="bar"><span class="lbl">Market, Five Forces (35%)</span><span class="track"><span class="fill" style="display:block;width:${m}%;background:var(--ink)"></span></span><span>${m}</span></div>
     <div class="bar"><span class="lbl">Adoption, Rogers (25%)</span><span class="track"><span class="fill" style="display:block;width:${a}%;background:var(--ink)"></span></span><span>${a}</span></div>
     ${S.forcesTouched ? "" : `<p class="tag">${trString("You didn't move the market sliders, so the market score uses typical values for your sector.")}</p>`}
-    <h2>${trString("Your gut vs the evidence")}</h2>${gutHtml(total)}
     <h2>Your next step</h2><div class="verdict ${cls}">${nextStepHtml(cls, reds)}</div>
-    <h2>${trString("Market map: all countries for your sector")}</h2><p class="tag">${trString("Culture fit from your home country, with your sector's key rows counted double. Your target is marked.")}</p>${marketMapHtml()}
     <h2>3 things to change before launch</h2>${li(fixes, "Nothing major. Still run a small test.")}
-    <h2>${esc(T("Sector rules: {s}", { s: sector().name }))}</h2>${li(sectorTips(), "No extra sector rules on file.")}
-    <h2>${trString("Launch checklist")}</h2>${checklistHtml()}
-    <h2>${trString("How you sell")}</h2><p class="tag">${esc(sellLabel(BUYERS, S.buyer))} · ${esc(sellLabel(CHANNELS, S.channel))} · ${esc(sellLabel(PRICES, S.price))}</p>${li(sellingTips(), "Nothing extra for this way of selling.")}
+    <h2>${trString("Launch checklist")}</h2>
+    <p class="tag">${esc(sellLabel(BUYERS, S.buyer))} · ${esc(sellLabel(CHANNELS, S.channel))} · ${esc(sellLabel(PRICES, S.price))} · ${esc(trString(sector().name))}</p>${checklistHtml()}
     <h2>Strategy check (Rumelt)</h2><p class="tag">A good strategy has a diagnosis, a guiding policy and coherent actions.</p><div class="verdict ${$("rumelt").dataset.cls || ""}">${$("rumelt").innerHTML}</div>
+    <h2>${trString("Your gut vs the evidence")}</h2>${gutHtml(total)}
+    <h2>${trString("Market map: all countries for your sector")}</h2><p class="tag">${trString("Culture fit from your home country, with your sector's key rows counted double. Your target is marked.")}</p>${marketMapHtml()}
     <h2>${trString("Your test (Mintzberg)")}</h2>${tv ? `<div class="verdict ${tv.cls}">${tv.txt}</div>` : `<div>${testExampleHtml()}</div>`}`;
 }
 

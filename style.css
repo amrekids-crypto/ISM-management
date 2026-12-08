@@ -228,3 +228,12 @@ label .ends { display: flex; justify-content: space-between; font-size: 12px; fo
 .checklist label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; min-height: 44px; cursor: pointer; }
 .checklist input { width: 20px; height: 20px; margin: 2px 0 0; flex: 0 0 auto; accent-color: var(--cover); }
 .checklist input:checked + span { text-decoration: line-through; color: var(--muted); }
+
+details.sec { border-top: 2px solid var(--ink); margin-top: 8px; }
+details.sec > summary { list-style: none; cursor: pointer; font-size: 20px; font-weight: 700; padding: 14px 32px 14px 0; position: relative; min-height: 44px; }
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary::after { content: "+"; position: absolute; right: 4px; top: 10px; font-size: 24px; font-weight: 400; color: var(--cover); }
+details.sec[open] > summary::after { content: "\2212"; }
+details.sec[open] { padding-bottom: 12px; }
+.secnote { margin-top: 24px; }
+.checklist label { font-weight: 400; font-size: 15px; }

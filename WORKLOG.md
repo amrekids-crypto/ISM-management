@@ -79,6 +79,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | Launch checklist on the result: every fix, sector rule and selling tip as a tick box, saved in the browser, EN/LT/RU | app.js, style.css, i18n-fixes.js | 09:24 UTC |
 
+| Claude (session A) | Result page reordered: next step, 3 fixes and the checklist first; sector rules and selling tips live in the checklist; detailed model sections fold open on tap | app.js, index.html, style.css, i18n-fixes.js | 09:35 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.

@@ -1,6 +1,7 @@
 // LT and RU for strings found missing in the QA review
 Object.assign(I18N.lt, {
   "(home)": "(jūsų šalis)",
+  "Details: tap a section to open it.": "Išsamiau: paspauskite skiltį, kad ją atidarytumėte.",
   "Launch checklist": "Paleidimo sąrašas",
   "{n} of {m} done. Your ticks are saved in this browser.": "Atlikta {n} iš {m}. Pažymėjimai išsaugomi šioje naršyklėje.",
   "Set up the stop rule and log every test week below.": "Nustatykite sustojimo taisyklę ir žemiau įrašykite kiekvieną testo savaitę.",
@@ -29,6 +30,7 @@ Object.assign(I18N.lt, {
 });
 Object.assign(I18N.ru, {
   "(home)": "(ваша страна)",
+  "Details: tap a section to open it.": "Подробности: нажмите на раздел, чтобы открыть его.",
   "Launch checklist": "Чеклист запуска",
   "{n} of {m} done. Your ticks are saved in this browser.": "Сделано {n} из {m}. Галочки сохраняются в этом браузере.",
   "Set up the stop rule and log every test week below.": "Задайте правило остановки и записывайте каждую неделю теста ниже.",

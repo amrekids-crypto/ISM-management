@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CultureFit: Go or No-Go</title>
 <meta name="description" content="Help a young Lithuanian start-up choose and test its first foreign market.">
-<link rel="stylesheet" href="style.css?v=0920">
+<link rel="stylesheet" href="style.css?v=0934">
 </head>
 <body>
 <header class="top">
@@ -94,19 +94,22 @@
       <details><summary>See the prompt</summary><textarea id="aiPrompt" rows="8" readonly></textarea></details>
     </div>
 
-    <h2>Culture check</h2>
+    <p class="hint secnote">Details: tap a section to open it.</p>
+    <details class="sec"><summary>Culture check</summary>
     <p class="hint">Home on the left, your target on the right. The letter shows which part of PESTEL the row belongs to.</p>
     <div class="legend"><span class="g">Works like at home</span><span class="y">Adapt it</span><span class="r">Must change</span></div>
     <div id="cards"></div>
     <div class="scorebox" id="cultureScore"></div>
 
-    <h2>Market</h2>
+    </details>
+    <details class="sec"><summary>Market</summary>
     <p class="hint">The stronger these five forces are, the less money is left for a newcomer (Porter).</p>
     <div class="scorebox" id="marketScore"></div>
     <h3>PESTEL fit</h3>
     <div id="pestel"></div>
 
-    <h2>Strategy</h2>
+    </details>
+    <details class="sec"><summary>Strategy</summary>
     <p class="hint">SWOT is what's true now. TOWS turns it into moves.</p>
     <h3>SWOT</h3>
     <div class="swot" id="swot"></div>
@@ -114,13 +117,15 @@
     <div class="tows" id="tows"></div>
     <div class="hidden" id="rumelt"></div>
 
-    <h2>Who buys first (Rogers)</h2>
+    </details>
+    <details class="sec"><summary>Who buys first (Rogers)</summary>
     <p class="hint">New things spread from a few early fans to everyone else. Test on the first 16%.</p>
     <svg id="curve" viewBox="0 0 320 128" class="curve" role="img" aria-label="Rogers adoption curve: innovators 2.5%, early adopters 13.5%, early majority 34%, late majority 34%, laggards 16%"></svg>
     <div class="curvelab" aria-hidden="true"><span>Innovators</span><span><b>Early adopters</b></span><span>Early majority</span><span>Late majority</span><span>Laggards</span></div>
     <div class="scorebox" id="adoption"></div>
 
-    <h2>Track your test (Mintzberg)</h2>
+    </details>
+    <details class="sec"><summary>Track your test (Mintzberg)</summary>
     <p class="hint">Your plan is the deliberate strategy. What you change along the way is the emergent one (Mintzberg). Add a row each week.</p>
     <div class="grid3 logform">
       <label>Spent, €<input type="number" id="logSpent" min="0"></label>
@@ -135,31 +140,33 @@
     <div id="log" class="tablewrap"></div>
     <div class="verdict" id="mintz" aria-live="polite"></div>
 
-    <h2>Sources</h2>
+    </details>
+    <details class="sec"><summary>Sources</summary>
     <ul id="sources" class="sources"></ul>
     <p class="small-note">Rules change. Check each fact with an official source before you spend money. Your answers are saved only in this browser.</p>
+    </details>
     <div class="navrow"><button class="next back" data-go="3">Change my answers</button><button id="reset" class="small ghost">Start over</button></div>
   </section>
 </main>
 
 <footer>Built on PESTEL, Porter's Five Forces, SWOT and TOWS, Rumelt's good and bad strategy, Mintzberg's deliberate and emergent strategy, and Rogers' diffusion of innovations.</footer>
-<script src="i18n.js?v=0920"></script>
-<script src="i18n-lt.js?v=0920"></script>
-<script src="i18n-ru.js?v=0920"></script>
-<script src="i18n-lt-2.js?v=0920"></script>
-<script src="i18n-ru-2.js?v=0920"></script>
-<script src="data.js?v=0920"></script>
-<script src="data-more.js?v=0920"></script>
-<script src="data-more-2.js?v=0920"></script>
-<script src="sectors.js?v=0920"></script>
-<script src="sectors-more.js?v=0920"></script>
-<script src="i18n-sectors-2.js?v=0920"></script>
-<script src="sectors-tips-2.js?v=0920"></script>
-<script src="i18n-countries-2.js?v=0920"></script>
-<script src="selling.js?v=0920"></script>
-<script src="i18n-fixes.js?v=0920"></script>
-<script src="i18n-selling.js?v=0920"></script>
-<script src="summary.js?v=0920"></script>
-<script src="app.js?v=0920"></script>
+<script src="i18n.js?v=0934"></script>
+<script src="i18n-lt.js?v=0934"></script>
+<script src="i18n-ru.js?v=0934"></script>
+<script src="i18n-lt-2.js?v=0934"></script>
+<script src="i18n-ru-2.js?v=0934"></script>
+<script src="data.js?v=0934"></script>
+<script src="data-more.js?v=0934"></script>
+<script src="data-more-2.js?v=0934"></script>
+<script src="sectors.js?v=0934"></script>
+<script src="sectors-more.js?v=0934"></script>
+<script src="i18n-sectors-2.js?v=0934"></script>
+<script src="sectors-tips-2.js?v=0934"></script>
+<script src="i18n-countries-2.js?v=0934"></script>
+<script src="selling.js?v=0934"></script>
+<script src="i18n-fixes.js?v=0934"></script>
+<script src="i18n-selling.js?v=0934"></script>
+<script src="summary.js?v=0934"></script>
+<script src="app.js?v=0934"></script>
 </body>
 </html>
