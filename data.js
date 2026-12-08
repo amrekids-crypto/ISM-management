@@ -112,7 +112,7 @@ const DIMS = [
       LT: [3, "Minimum wage €1,153 per month gross (2026)."],
       LV: [2, "Minimum wage €780 per month (2026)."],
       PL: [3, "Minimum wage PLN 4,806 per month (2026), about €1,130."],
-      DE: [5, "Minimum wage €13.90 per hour (2026), about €2,400 per month."],
+      DE: [5, "Minimum wage €13.90 per hour (2026), €14.60 from 2027."],
       US: [4, "Federal $7.25/h, but many states and cities pay $15+."],
       JP: [4, "National average minimum about ¥1,121/h (Oct 2025). Check the latest."],
       AE: [3, "No general minimum wage, but skilled staff are expensive and employers pay visas."]
@@ -207,8 +207,8 @@ const DIMS = [
     v: {
       LT: [1, "Shops open on Sundays."],
       LV: [1, "Shops open on Sundays."],
-      PL: [5, "Most Sunday trading is banned (phased in 2018 to 2020)."],
-      DE: [5, "Shops closed on Sundays by law, with few exceptions."],
+      PL: [5, "Most Sunday trading in shops is banned (8 trading Sundays in 2026). Online sales are allowed."],
+      DE: [5, "Shops closed on Sundays by law. Online sales are allowed."],
       US: [1, "Shops open on Sundays."],
       JP: [1, "Shops open on Sundays."],
       AE: [1, "Weekend is Saturday and Sunday since 2022; malls open daily."]
@@ -237,6 +237,12 @@ const ROGERS = [
 const FLUFF = ["best", "leading", "world-class", "synergy", "disrupt", "revolutionary", "viral", "number one", "#1", "everyone", "dominate", "go big", "innovative", "maximize"];
 
 const SOURCES = [
+  ["Lithuania: Ministry of Social Security and Labour", "https://socmin.lrv.lt/en/"],
+  ["Poland: legal acts database (Sunday trading law, Labour Code)", "https://isap.sejm.gov.pl/"],
+  ["Poland: government portal", "https://www.gov.pl/"],
+  ["UK National Minimum Wage rates", "https://www.gov.uk/national-minimum-wage-rates"],
+  ["Netherlands minimum wage (Rijksoverheid)", "https://www.rijksoverheid.nl/onderwerpen/minimumloon"],
+  ["Australia minimum wages (Fair Work)", "https://www.fairwork.gov.au/pay-and-wage/minimum-wages"],
   ["EU consumer rights, 14-day cancellation", "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm"],
   ["EU minimum wages (Eurostat)", "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Minimum_wage_statistics"],
   ["EU paid annual leave (Your Europe)", "https://europa.eu/youreurope/citizens/work/work-abroad/working-hours-holiday-leave/index_en.htm"],

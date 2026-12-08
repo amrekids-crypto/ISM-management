@@ -1,0 +1,59 @@
+# Build log: CultureFit (I1 · Going abroad on a hunch)
+
+App: https://amrekids-crypto.github.io/ISM-management/
+Repository: https://github.com/amrekids-crypto/ISM-management
+Times below are Vilnius time (UTC+2), from the git history and WORKLOG.md.
+
+## First prompt
+
+We pasted the hackathon brief into Claude Code and asked: "Need to create a project". Then we asked for three ideas, picked I1, and gave our own idea (translated from Russian): "You are a company: you pick which country you are from and which country you want to expand to. You can pick several categories (colours, meetings, workers) and it shows what is acceptable and not acceptable. Expand this idea."
+
+## Timeline
+
+- 09:27 First working version: 7 countries, 18 culture rows, PESTEL tags, Five Forces, SWOT/TOWS, Rumelt check, Rogers curve, Mintzberg log, Ask Gemini button.
+- 09:30 Redesign as a passport visa page; the result is an entry stamp (Admitted / Admitted for testing / Entry refused).
+- 09:39 to 09:43 Four AI agents worked in parallel on separate files: 18 more countries, 10 product/service sectors, UI and accessibility, a usability test.
+- 09:45 Questionnaire first, one personal result at the end.
+- 09:55 Fixes after an independent fact check and review.
+
+## Three biggest changes
+
+1. From a tool that showed results on every step to a 3-screen questionnaire that ends with one personal result. Users answer first and are not influenced by scores while answering.
+2. From 7 countries and one generic product to 25 countries and 10 sectors. The sector decides which rules matter: for SaaS, returns and Sunday trading are hidden; for food, religion and import rules count double; sector rules are added (e.g. EU allergen labels, halal in the UAE).
+3. The result became advice, not only a score: a "Your next step" box that reacts to why the founder chose the country (TikTok trend, a friend, a competitor), names the first fix and compares with the market closest to home.
+
+## What the AI got wrong and how we fixed it
+
+- Out-of-date facts: 9 minimum wages (GB, FR, NL, ES, IE, UA, KR, CA, AU) were 2025 values. A second AI (Claude on the web) checked them against official sites (gov.uk, info.gouv.fr, rijksoverheid.nl, BOE, gov.ie, easylaw.go.kr, canada.ca, fairwork.gov.au) and we replaced them with 2026 values.
+- The Rumelt check never turned green when the reason was "TikTok trend", even with a good plan. Fixed: the hunch is flagged when the diagnosis is weak, and is always explained in "Your next step".
+- The "plan ignores red flags" check was fooled: "Add BLIK checkout" did not count as dealing with the payment row because it matched only words from the row title. Fixed with a keyword list per row.
+- TOWS produced sentences that made no sense ("Use strong social media to reduce the threat need for local payment methods"). Rewritten: each strength, weakness and red row has its own concrete move.
+- Opportunities listed 12 near-identical lines; now one summary line.
+- The Sunday trading ban showed as a top fix for online shops. The text now says online sales are allowed, and it moves to the end of the list.
+- The Ask Gemini button could be blocked on iPhone (the tab opened after an async copy). Fixed: copy first without waiting, then open the tab.
+- The market score silently used default slider values. Now the result says so.
+- The AI wrote estimated times in WORKLOG that were ahead of the real clock; we corrected them from git.
+- The AI could not turn on GitHub Pages (no permission); we did it by hand in Settings.
+
+## Course models inside the app and where the user sees them
+
+| Model | Question screen | Result page |
+|---|---|---|
+| PESTEL | Q2: areas to check | Culture check rows with PESTEL letters; PESTEL fit bars |
+| Porter's Five Forces | Q2: five sliders written as questions | Market score |
+| SWOT → TOWS | Q1: strengths and weaknesses | SWOT grid and four TOWS moves |
+| Rumelt: good vs bad strategy | Q3: problem, approach, actions | Strategy check (Rumelt) and "Your next step" |
+| Mintzberg: deliberate vs emergent | Q3: budget, weeks, target, stop rule | Track your test: weekly log and verdict |
+| Rogers: adoption | Q2: four product sliders | Adoption curve and score; compatibility comes from the culture check |
+
+# AI-use declaration
+
+| Tool | What for | What we checked | What we changed |
+|---|---|---|---|
+| Claude Code (cloud session) with 4 sub-agents | Ideas, all code, country and sector data, design, README, this log | Ran the app on phone and desktop; automated test of 2 home countries x 24 targets x 10 sectors (no errors); read every result screen | Picked the challenge and the core idea ourselves; asked for questionnaire-first flow, more countries and sectors, Ask Gemini button; rejected and fixed the issues listed above |
+| Claude (web) | Independent check of the live app, repo and facts | Compared wages, leave and Sunday trading rules with official government sites | Updated 9 wage figures, Sunday trading text, added Polish and Lithuanian sources |
+| Gemini | Not used to build. The app's "Ask Gemini" button sends the user's own result to Gemini for a second opinion | | |
+
+No API keys, passwords or personal data are in the repository. Country facts are short summaries: the app tells users to check official sources before spending money.
+
+Team: (add names)

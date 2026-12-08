@@ -39,6 +39,68 @@ function weightedFit(ds) {
   return Math.round((ds.reduce((a, d) => a + weight(d) * STATUS_PTS[statusOf(d)], 0) / tw) * 100);
 }
 function cultureScore() { return weightedFit(checkedDims()); }
+// keywords that show a plan deals with a culture row (Rumelt check)
+const KW = {
+  colours: ["colour", "color", "white", "green", "design"], numbers: ["number", "four", "pack", "price"],
+  religion: ["relig", "modest", "halal", "alcohol", "pork", "ramadan"], gifts: ["gift"],
+  punctual: ["punctual", "on time", "late"], direct: ["direct", "polite", "feedback", "communicat"],
+  hierarchy: ["hierarch", "senior", "consensus", "decision", "owner"], leave: ["holiday", "leave", "vacation"],
+  wage: ["wage", "salary", "labour cost", "labor cost", "hire", "hiring"], firing: ["contract", "dismiss", "freelanc", "hire"],
+  payment: ["paymen", "checkout", "blik", "paypal", "ideal", "swish", "vipps", "mobilepay", "bizum", "konbini", "paypay", "alipay", "wechat", "upi", "paynow", "interac", "cash on delivery", "invoice", "klarna"],
+  returns: ["return", "refund"], language: ["translat", "language", "localis", "localiz"],
+  data: ["gdpr", "privacy", "personal data", "pdpl", "appi", "ccpa"], ads: ["advert", "influencer", "#ad", "permit", "werbung"],
+  entry: ["customs", "duty", "duties", "vat", "licen", "import", "tax"],
+  peaks: ["season", "calendar", "ramadan", "golden week", "singles", "11.11", "diwali", "black friday", "christmas", "holiday"],
+  sunday: ["sunday", "weekend", "opening hours", "online only"]
+};
+// what to do about each row when it is a threat (TOWS ST moves)
+const FIX = {
+  colours: "Redesign colours and visuals with a local designer before launch.",
+  numbers: "Change pack sizes and prices that use unlucky numbers.",
+  religion: "Check every ad and photo against local religious norms.",
+  gifts: "Learn the local gift etiquette before the first partner meeting.",
+  punctual: "Plan meetings around local time habits; confirm the day before.",
+  direct: "Adapt how you give feedback and say no; brief the team on local style.",
+  hierarchy: "Find out who really decides and meet that person, not only the contact.",
+  leave: "Budget for local holiday rules before hiring anyone.",
+  wage: "Start with freelancers or an agency instead of local staff.",
+  firing: "Use contractors first; take local legal advice before hiring.",
+  payment: "Add the local payment method to checkout before spending on ads.",
+  returns: "Write a return policy that meets local law and buyer habits.",
+  language: "Translate the shop, labels and support into the local language.",
+  data: "Check data-protection rules before collecting customer data.",
+  ads: "Check local ad and influencer rules before the first campaign.",
+  entry: "Price in customs, duties and local tax; get the needed licence.",
+  peaks: "Time the launch around the local shopping calendar.",
+  sunday: "Sell online first; plan deliveries and shop hours around Sunday rules."
+};
+const STR_MOVE = {
+  "Low price": "Lead with price: compare yourself openly with local rivals.",
+  "Unique product": "Show what locals can't buy elsewhere; aim at innovators first.",
+  "Strong social media": "Reach early adopters on social media, in the local language.",
+  "Fast delivery": "Promise and prove fast delivery from the Baltics.",
+  "Team speaks English": "Handle support and partners in English while you translate the shop.",
+  "Experience in the Baltics": "Reuse what worked at home where the market is similar."
+};
+const WEAK_MOVE = {
+  "Small budget": "Cap the first test at the budget you set and start online only.",
+  "No local language speaker": "Hire a freelance translator or native student for shop and ads.",
+  "No local partner": "Find one local partner (reseller, influencer, marketplace) before scaling.",
+  "Team of 1 to 3 people": "Use a marketplace or agency so the team stays small.",
+  "No brand abroad": "Borrow trust: marketplaces, local reviews, small influencers."
+};
+// the market most similar to home for this sector (for WT and next-step advice)
+function closestMarket() {
+  const keep = S.target; let best = null, bestScore = -1;
+  Object.keys(COUNTRIES).forEach((k) => {
+    if (k === S.home) return;
+    S.target = k; const sc = cultureScore();
+    if (sc > bestScore) { bestScore = sc; best = k; }
+  });
+  S.target = keep;
+  return { code: best, score: bestScore };
+}
+
 function sectorTips() {
   const t = sector().tips, eu = EU_CODES.includes(S.target);
   return [...(t.all || []), ...(eu ? t.EU || [] : t.nonEU || []), ...(t[S.target] || [])];
@@ -129,7 +191,7 @@ function initForces() {
   $("forces").innerHTML = FORCES.map((f) => `<div class="force"><b>${f.q} <span class="tag" id="fv_${f.id}">${S.forces[f.id]} of 5</span></b><div class="tag">${f.name}</div>
     <input type="range" min="1" max="5" step="1" id="f_${f.id}" value="${S.forces[f.id]}">
     <div class="ends"><span>${f.low}</span><span>${f.high}</span></div></div>`).join("");
-  FORCES.forEach((f) => $("f_" + f.id).addEventListener("input", (e) => { S.forces[f.id] = +e.target.value; save(); renderAll(); }));
+  FORCES.forEach((f) => $("f_" + f.id).addEventListener("input", (e) => { S.forces[f.id] = +e.target.value; S.forcesTouched = true; save(); renderAll(); }));
 }
 function renderMarket() {
   const m = marketScore();
@@ -140,18 +202,20 @@ function renderMarket() {
     const ds = checkedDims().filter((d) => d.pestel === k);
     if (!ds.length) return `<div class="bar"><span class="lbl">${name}</span><span class="tag">not covered, check it yourself</span></div>`;
     const v = weightedFit(ds);
-    const col = v >= 70 ? "var(--ok)" : v >= 40 ? "var(--risk)" : "var(--no)";
-    return `<div class="bar"><span class="lbl">${name}</span><span class="track"><span class="fill" style="display:block;width:${Math.max(v, 3)}%;background:${col}"></span></span><span>${v}</span></div>`;
+    const col = ds.length < 2 ? "var(--muted)" : v >= 70 ? "var(--ok)" : v >= 40 ? "var(--risk)" : "var(--no)";
+    return `<div class="bar"><span class="lbl">${name} <span class="tag">${ds.length} row${ds.length > 1 ? "s" : ""}</span></span><span class="track"><span class="fill" style="display:block;width:${Math.max(v, 3)}%;background:${col}"></span></span><span>${v}</span></div>`;
   }).join("");
 }
 
 // ---------- step 4 ----------
 function swotData() {
   const ds = checkedDims();
-  const O = ds.filter((d) => statusOf(d) === "green" && d.v[S.home][0] !== undefined).map((d) => d.title + " is similar to home");
+  const greens = ds.filter((d) => statusOf(d) === "green" && weight(d) > 0).sort((a, b) => weight(b) - weight(a));
+  const O = greens.length ? ["Works like at home: " + greens.slice(0, 4).map((d) => d.title.toLowerCase()).join(", ") + (greens.length > 4 ? ` and ${greens.length - 4} more` : "")] : [];
   FORCES.filter((f) => S.forces[f.id] <= 2).forEach((f) => O.push(f.low + " (" + f.name.toLowerCase() + ")"));
-  const T = ds.filter((d) => statusOf(d) === "red").map((d) => d.title + ": " + d.v[S.target][1]);
-  const Ty = ds.filter((d) => statusOf(d) === "yellow").map((d) => d.title + " needs adapting");
+  const T = ds.filter((d) => statusOf(d) === "red").slice(0, 4).map((d) => d.title + ": " + d.v[S.target][1]);
+  const yl = ds.filter((d) => statusOf(d) === "yellow");
+  const Ty = yl.length ? ["Needs adapting: " + yl.map((d) => d.title.toLowerCase()).join(", ")] : [];
   FORCES.filter((f) => S.forces[f.id] >= 4).forEach((f) => T.push(f.high + " (" + f.name.toLowerCase() + ")"));
   const W = [...S.weaknesses, ...Ty];
   return { S: S.strengths, W, O, T };
@@ -163,16 +227,16 @@ function renderStrategy() {
     <div><h4>Weaknesses</h4>${li(d.W, "Pick weaknesses in step 1")}</div>
     <div><h4>Opportunities</h4>${li(d.O, "None found")}</div>
     <div><h4>Threats</h4>${li(d.T, "No red flags")}</div>`;
-  const s = d.S[0] || "your strengths", w = d.W[0] || "your weak spots";
-  const o = (d.O[0] || "what fits").split(" is similar")[0], t = (d.T[0] || "the main risk").split(":")[0];
-  const SO = d.S.length && d.O.length ? [`Use "${s}" where the market already fits (${o}). Launch here first.`] : [];
-  const ST = d.S.length && d.T.length ? [`Use "${s}" to reduce the threat "${t}".`] : [];
-  const WO = d.W.length && d.O.length ? [`Fix "${w}" before scaling: find a local partner or freelancer, using "${o}" as a cheap entry point.`] : [];
-  const WT = d.W.length && d.T.length ? [`Danger zone: "${w}" plus "${t}". Keep the test tiny or pick another country.`] : [];
-  $("tows").innerHTML = `<div><h4>SO (maxi-maxi)</h4>${li(SO, "Need strengths + opportunities")}</div>
-    <div><h4>ST (maxi-mini)</h4>${li(ST, "Need strengths + threats")}</div>
-    <div><h4>WO (mini-maxi)</h4>${li(WO, "Need weaknesses + opportunities")}</div>
-    <div><h4>WT (mini-mini)</h4>${li(WT, "Need weaknesses + threats")}</div>`;
+  const reds = checkedDims().filter((x) => statusOf(x) === "red").sort((a, b) => weight(b) - weight(a));
+  const SO = S.strengths.slice(0, 2).map((x) => STR_MOVE[x]).filter(Boolean);
+  const ST = reds.slice(0, 2).map((x) => FIX[x.id]).filter(Boolean);
+  const WO = S.weaknesses.slice(0, 2).map((x) => WEAK_MOVE[x]).filter(Boolean);
+  const alt = closestMarket();
+  const WT = S.weaknesses.length && reds.length >= 2 ? [`${reds.length} red rows plus ${S.weaknesses.length} weak spot(s): keep the test tiny, or compare with ${COUNTRIES[alt.code].name} (culture fit ${alt.score}).`] : [];
+  $("tows").innerHTML = `<div><h4>SO: use strengths on opportunities</h4>${li(SO, "Pick strengths in question 1")}</div>
+    <div><h4>ST: use strengths to block threats</h4>${li(ST, "No red rows to block")}</div>
+    <div><h4>WO: fix weaknesses with opportunities</h4>${li(WO, "Pick weaknesses in question 1")}</div>
+    <div><h4>WT: avoid the danger zone</h4>${li(WT, "No danger zone found")}</div>`;
   renderRumelt();
 }
 function renderRumelt() {
@@ -191,7 +255,7 @@ function renderRumelt() {
   if (fluff.length) problems.push(`Fluff words found: ${fluff.join(", ")}. Rumelt calls this bad strategy.`);
   const STOP = ["people", "rules", "prices", "packs", "makes", "decision", "local", "methods", "shop", "labels", "support", "customer", "market"];
   const keys = (d) => [d.id, ...d.title.toLowerCase().replace(/[^a-z ]/g, " ").split(" ").filter((w) => w.length > 4 && !STOP.includes(w)).map((w) => w.slice(0, 6))];
-  const ignored = reds.filter((d) => !keys(d).some((k) => all.includes(k)));
+  const ignored = reds.filter((d) => !keys(d).concat(KW[d.id] || []).some((k) => all.includes(k)));
   if (reds.length && ignored.length === reds.length) problems.push(`Your plan ignores all ${reds.length} red cards (e.g. "${reds[0].title}").`);
   const cls = problems.length === 0 ? "green" : problems.length <= 2 ? "yellow" : "red";
   const head = cls === "green" ? "Good strategy: diagnosis, policy and actions fit together." : cls === "yellow" ? "Weak strategy: fix these first." : "Bad strategy (Rumelt): this is a hunch, not a plan.";
@@ -270,6 +334,21 @@ function renderTest() {
 }
 
 // ---------- result ----------
+function nextStep(cls, reds) {
+  const why = {
+    trend: `You picked ${COUNTRIES[S.target].name} because of a social media trend. Check that the trend is local: search the hashtag in the local language and count local sellers before you spend.`,
+    friend: `You picked ${COUNTRIES[S.target].name} because a friend lives there. Use the friend for 5 customer interviews, not as proof of a market.`,
+    competitor: `You picked ${COUNTRIES[S.target].name} because a competitor went there. Find out if it worked for them before you follow.`,
+    data: ""
+  }[S.reason];
+  const alt = closestMarket();
+  const altTxt = alt.code !== S.target ? ` For comparison: ${COUNTRIES[alt.code].name} has the best culture fit for you (${alt.score}).` : "";
+  const first = reds[0] ? FIX[reds[0].id] : "Prepare the shop and ads in the local language.";
+  const step = cls === "red" ? `Don't spend money here yet.${altTxt}`
+    : cls === "yellow" ? `First: ${first} Then run your €${S.budget}, ${S.weeks}-week test aimed at early adopters and follow the stop rule.${altTxt}`
+    : `Run your €${S.budget}, ${S.weeks}-week test now and log every week below.`;
+  return (why ? `<p><b>About your reason.</b> ${esc(why)}</p>` : "") + `<p>${esc(step)}</p>`;
+}
 function renderResult() {
   const c = cultureScore(), m = marketScore(), a = adoptionScore();
   const total = Math.round(c * 0.4 + m * 0.35 + a * 0.25);
@@ -280,8 +359,9 @@ function renderResult() {
   else if (total >= 45) { verdict = "Test small before spending more"; cls = "yellow"; }
   else { verdict = "No-go for now"; cls = "red"; }
   if ((S.reason === "trend" || S.reason === "friend") && cls === "green") { verdict = "Test small before spending more"; cls = "yellow"; }
-  const byKey = (a, b) => weight(b) - weight(a);
-  const fixes = [...reds.sort(byKey), ...yell.sort(byKey)].slice(0, 3).map((d) => `${d.title}: ${d.v[S.target][1]}`);
+  const byKey = (a, b) => (weight(b) - weight(a)) || ((a.id === "sunday") - (b.id === "sunday"));
+  const ordered = [...reds.sort(byKey), ...yell.sort(byKey)];
+  const fixes = [...ordered.filter((d) => d.id !== "sunday"), ...ordered.filter((d) => d.id === "sunday")].slice(0, 3).map((d) => `${d.title}: ${d.v[S.target][1]}`);
   const tv = testVerdict();
   const stampWord = { green: "Admitted", yellow: "Admitted for testing", red: "Entry refused" }[cls];
   const today = new Date().toISOString().slice(0, 10);
@@ -292,9 +372,11 @@ function renderResult() {
     <div class="bar"><span class="lbl">Culture fit (40%)</span><span class="track"><span class="fill" style="display:block;width:${c}%;background:var(--ink)"></span></span><span>${c}</span></div>
     <div class="bar"><span class="lbl">Market, Five Forces (35%)</span><span class="track"><span class="fill" style="display:block;width:${m}%;background:var(--ink)"></span></span><span>${m}</span></div>
     <div class="bar"><span class="lbl">Adoption, Rogers (25%)</span><span class="track"><span class="fill" style="display:block;width:${a}%;background:var(--ink)"></span></span><span>${a}</span></div>
+    ${S.forcesTouched ? "" : `<p class="tag">The market score uses default answers. Move the sliders in question 2 for a real score.</p>`}
+    <h2>Your next step</h2><div class="verdict ${cls}">${nextStep(cls, reds)}</div>
     <h2>3 things to change before launch</h2>${li(fixes, "Nothing major. Still run a small test.")}
     <h2>Sector rules: ${esc(sector().name)}</h2>${li(sectorTips(), "No extra sector rules on file.")}
-    <h2>Strategy check</h2><div class="verdict ${$("rumelt").className.split(" ")[1] || ""}">${$("rumelt").innerHTML}</div>
+    <h2>Strategy check (Rumelt)</h2><p class="tag">A good strategy has a diagnosis, a guiding policy and coherent actions.</p><div class="verdict ${$("rumelt").className.split(" ")[1] || ""}">${$("rumelt").innerHTML}</div>
     <h2>Test so far</h2><div class="verdict ${tv ? tv.cls : ""}">${tv ? tv.txt : "No test weeks logged yet."}</div>`;
 }
 

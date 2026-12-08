@@ -14,7 +14,7 @@ Every person and every AI on this team writes here. Read the whole file BEFORE y
 
 CultureFit: Go or No-Go. Challenge I1 (Going abroad on a hunch). A static web app (HTML + CSS + JS, no server, no keys).
 Files: `index.html` (layout), `style.css`, `data.js` (country facts), `app.js` (logic).
-Steps in the app: 1 Setup → 2 Culture check (PESTEL tags) → 3 Five Forces + PESTEL bars → 4 SWOT → TOWS + Rumelt check → 5 Rogers curve + test plan + Mintzberg weekly log → Result.
+Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + areas; your plan: Rumelt fields + test plan) → one result page (stamp, next step, culture check with PESTEL, market, SWOT/TOWS, Rogers curve, Mintzberg test tracker, Ask Gemini).
 
 ## In progress
 
@@ -42,12 +42,12 @@ Steps in the app: 1 Setup → 2 Culture check (PESTEL tags) → 3 Five Forces + 
 
 | Claude agent 1 | 18 more countries (EE, FI, SE, NO, GB, FR, NL, ES, IT, IE, UA, CN, KR, IN, CA, AU, SG, TR), all 18 rows. To check: 2025 wage figures for GB, FR, NL, ES, IE, UA, KR, CA, AU | data-more.js | 07:42 UTC |
 
-| Claude (session A) | Questionnaire first (3 screens: about you, market, plan), one result page at the end; Five Forces and Rogers sliders written as questions | index.html, app.js, data.js, README.md | 07:50 UTC |
+| Claude (session A) | Questionnaire first (3 screens: about you, market, plan), one result page at the end; Five Forces and Rogers sliders written as questions | index.html, app.js, data.js, README.md | 07:45 UTC |
+| Claude (session A) | Fixes after web fact check: 2026 wages (9 countries), BLIK/keyword Rumelt bug, sensible TOWS, short Opportunities, Sunday trading order, default-slider note, PESTEL row counts, "Your next step" (reason + closest market), one-line model explanations, PL/LT sources, README problem + links, BUILD_LOG.md with AI declaration | data.js, data-more.js, app.js, index.html, README.md, BUILD_LOG.md | 07:53 UTC |
 
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.
-- Write BUILD_LOG.md (first prompt, 3 biggest changes, what AI got wrong and how we fixed it, where the user sees the theory).
-- Write the AI-use declaration.
+- Add team names and the video link to BUILD_LOG.md and README.md.
 - Test on a phone: every step, every country pair, report bugs here.
 - Video script (2 to 3 min) for tomorrow.

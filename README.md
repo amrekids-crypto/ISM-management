@@ -2,6 +2,14 @@
 
 Challenge **I1 · Going abroad on a hunch** (Topic 10 Hackathon).
 
+- App: https://amrekids-crypto.github.io/ISM-management/
+- Video: (add YouTube Unlisted link)
+- Build log and AI-use declaration: [BUILD_LOG.md](BUILD_LOG.md)
+
+## The problem
+
+Gen Z founders can sell online to any country from day one. Many pick the first foreign market because a trend looks big on TikTok or a friend lives there, and keep spending even when the signals say no. Example: a Lithuanian food brand goes to Poland after a viral video. The shop has no BLIK payment and English-only labels, so sales stay near zero while the ad budget burns. CultureFit makes the founder check the market, write a real strategy and run a small, capped test before spending more.
+
 A young Lithuanian (or Latvian) start-up picks its home country and a target country. The app compares the two side by side across 18 rules in 6 areas (colours and symbols, meetings, workers, payments, marketing law, calendar) and marks each one acceptable, risky or not acceptable. It then rates the market, builds a strategy, checks whether that strategy is real, and helps run a small, capped test before the company spends serious money.
 
 Countries (25): Lithuania, Latvia, Estonia, Poland, Germany, Finland, Sweden, Norway, UK, Ireland, France, Netherlands, Spain, Italy, Ukraine, Turkey, USA, Canada, Japan, China, South Korea, India, Singapore, Australia, UAE.
@@ -29,10 +37,14 @@ Static site, no build, no server, no keys. Open `index.html`, or use GitHub Page
 
 ## Files
 
-- `index.html`: layout of the 6 steps
-- `style.css`: mobile-first styles
-- `data.js`: country facts and sources
-- `app.js`: logic and scoring
+- `index.html`: questionnaire (3 screens) and the result page
+- `style.css`: passport visa-page look, mobile first
+- `data.js`: 7 core countries, 18 culture rows, Five Forces, Rogers, sources
+- `data-more.js`: 18 more countries for the same rows
+- `sectors.js`: 10 products and services with row weights, Five Forces defaults and sector rules
+- `app.js`: logic, scoring, SWOT/TOWS, Rumelt check, Mintzberg tracker, Ask Gemini
 - `WORKLOG.md`, `AGENTS.md`: how our team and our AI assistants split the work
+- `ux-review.md`: the AI usability test we used to fix bugs
+- `BUILD_LOG.md`: build log and AI-use declaration
 
 Facts in `data.js` are short summaries. Check them with the official sources listed in the app before making real decisions.
