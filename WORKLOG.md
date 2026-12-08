@@ -45,6 +45,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 | Claude (session A) | Questionnaire first (3 screens: about you, market, plan), one result page at the end; Five Forces and Rogers sliders written as questions | index.html, app.js, data.js, README.md | 07:45 UTC |
 | Claude (session A) | Fixes after web fact check: 2026 wages (9 countries), BLIK/keyword Rumelt bug, sensible TOWS, short Opportunities, Sunday trading order, default-slider note, PESTEL row counts, "Your next step" (reason + closest market), one-line model explanations, PL/LT sources, README problem + links, BUILD_LOG.md with AI declaration | data.js, data-more.js, app.js, index.html, README.md, BUILD_LOG.md | 07:53 UTC |
 
+| Claude (session A) | Click on the CultureFit logo goes back to question 1 | index.html, app.js, style.css | 07:54 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.

@@ -437,6 +437,7 @@ $("askAI").onclick = () => {
   if (w) w.opener = null;
   $("askNote").textContent = ok ? "Prompt copied. Paste it into Gemini and press Enter." : "Open \"See the prompt\", copy it, then paste it into Gemini.";
 };
+$("logo").onclick = (e) => { e.preventDefault(); go(1); };
 $("reset").onclick = () => { if (confirm("Clear all answers?")) { localStorage.removeItem(KEY); location.reload(); } };
 $("sources").innerHTML = SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("");
 

@@ -167,3 +167,6 @@ details textarea { margin-top: 8px; font-size: 14px; line-height: 20px; }
   .top { padding-left: calc((100% - 728px) / 2); padding-right: calc((100% - 728px) / 2); }
   .steps { padding-left: calc((100% - 728px) / 2 - 12px); padding-right: calc((100% - 728px) / 2); }
 }
+
+.brand { color: inherit; text-decoration: none; }
+.brand:hover { text-decoration: underline; }
