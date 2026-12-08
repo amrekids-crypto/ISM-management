@@ -91,6 +91,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | Design: the result is now a visa sticker (holder, destination, goods, valid for, score, decision), the entry stamp beside it and a machine-readable zone at the bottom; verdict boxes use soft fills instead of side stripes; stamp animates only when the result opens | app.js, style.css, i18n-fixes.js, i18n-ru.js | 10:10 UTC |
 
+| Claude (session A) | Visa sticker result reverted to the stamp and big score (team didn't like it); soft verdict fills and one-time stamp animation kept | app.js, style.css | 10:15 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.
