@@ -2,7 +2,7 @@
 // with the dictionaries in i18n-lt.js and i18n-ru.js. Anything without a translation stays in English.
 const I18N = { lt: {}, ru: {} };
 Object.assign(I18N.lt, { "Admitted": "Įleista", "Admitted for testing": "Įleista testui", "Entry refused": "Atsisakyta įleisti", "score {n}": "balas {n}", "Average market: you need a clear edge.": "Vidutinė rinka: reikia aiškaus pranašumo." });
-Object.assign(I18N.ru, { "Admitted": "Въезд разрешён", "Admitted for testing": "Въезд на тест", "Entry refused": "Во въезде отказано", "score {n}": "балл {n}", "Average market: you need a clear edge.": "Средний рынок: нужно явное преимущество." });
+Object.assign(I18N.ru, { "Admitted": "Въезд разрешён", "Admitted for testing": "Пробный въезд", "Entry refused": "Во въезде отказано", "score {n}": "балл {n}", "Average market: you need a clear edge.": "Средний рынок: нужно явное преимущество." });
 Object.assign(I18N.lt, {
   "For young Baltic start-ups picking their first foreign market. Three short screens, then your result.": "Jauniems Baltijos startuoliams, kurie renkasi pirmą užsienio rinką. Trys trumpi ekranai, tada jūsų rezultatas.",
   "Guess if you're not sure. 3 means average, or \"I don't know\".": "Jei nežinote, spėkite. 3 reiškia vidutiniškai arba \"nežinau\".",
