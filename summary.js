@@ -16,7 +16,7 @@ function buildSummary() {
   const next = nextStep(d.cls, d.reds);
   const tv = testVerdict();
   const spent = S.log.reduce((a, w) => a + w.spent, 0);
-  const stamp = { green: "Admitted", yellow: "Admitted for testing", red: "Entry refused" }[d.cls];
+  const stamp = VERDICT_LABEL[d.cls];
   const pestelNames = { P: "Political", E: "Economic", S: "Social", T: "Technological", L: "Legal" };
   return {
     date: new Date().toISOString().slice(0, 10),

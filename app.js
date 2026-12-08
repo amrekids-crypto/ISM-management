@@ -499,16 +499,16 @@ function checklistHtml() {
   return `<p class="tag">${esc(T("{n} of {m} done. Your ticks are saved in this browser.", { n, m: items.length }))}</p>
     <ul class="checklist">${items.map((x) => `<li><label><input type="checkbox" data-k="${esc(x)}" ${done.includes(x) ? "checked" : ""}> <span>${esc(trString(x))}</span></label></li>`).join("")}</ul>`;
 }
-let stampShown = false;
+const VERDICT_LABEL = { green: "Go", yellow: "Test first", red: "Not now" };
 function renderResult() {
   const { c, m, a, total, reds, yell, verdict, cls, fixes } = decision();
   const tv = testVerdict();
-  const stampWord = { green: "Admitted", yellow: "Admitted for testing", red: "Entry refused" }[cls];
+  const label = VERDICT_LABEL[cls];
   const today = new Date().toISOString().slice(0, 10);
-  const fresh = !stampShown; stampShown = true;
-  $("result").innerHTML = `<div class="stampwrap">
-      <div class="stamp ${cls} ${fresh ? "fresh" : ""}"><div class="s1">${S.home} → ${S.target}</div><div class="s2">${trString(stampWord)}</div><div class="s3">${today} · ${T("score {n}", { n: total })}</div></div>
-      <div class="scoreline"><div class="big">${total}<span class="tag"> / 100</span></div><div>${verdict}</div></div>
+  $("result").innerHTML = `<div class="scorehead ${cls}">
+      <div class="gauge" style="--p:${total}" role="img" aria-label="${total} / 100"><span>${total}</span></div>
+      <div class="scoretext"><div class="vlabel">${trString(label)}</div><div class="vtext">${verdict}</div>
+        <div class="tag"><img class="mflag" src="${flagUrl(S.home)}" alt=""> ${esc(trString(COUNTRIES[S.home].name))} → <img class="mflag" src="${flagUrl(S.target)}" alt=""> ${esc(trString(COUNTRIES[S.target].name))}, <span class="nowrap">${today}</span></div></div>
     </div>
     <div class="bar"><span class="lbl">Culture fit (40%)</span><span class="track"><span class="fill" style="display:block;width:${c}%;background:var(--ink)"></span></span><span>${c}</span></div>
     <div class="bar"><span class="lbl">Market, Five Forces (35%)</span><span class="track"><span class="fill" style="display:block;width:${m}%;background:var(--ink)"></span></span><span>${m}</span></div>
@@ -529,7 +529,6 @@ function renderResult() {
 // ---------- nav ----------
 function go(n) {
   if (!$("step" + n)) n = 1;
-  if (n !== 4) stampShown = false;
   S.step = n; save();
   document.querySelectorAll(".step").forEach((s) => s.classList.add("hidden"));
   $("step" + n).classList.remove("hidden");

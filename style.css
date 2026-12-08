@@ -1,13 +1,13 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap");
 
 :root {
-  --paper: #e9edea;      /* security paper of a visa page */
+  --paper: #e9edea;
   --sheet: #f3f5f2;
   --ink: #1c2624;
   --muted: #56625e;
   --rule: #c5cec9;
-  --cover: #5e1b2b;      /* passport cover burgundy, the one accent */
-  --ok: #2e6b4a;         /* stamp inks */
+  --cover: #5e1b2b;      /* the one accent */
+  --ok: #2e6b4a;         /* verdict colours */
   --risk: #7f5c12;
   --no: #a63022;
   --r: 4px;
@@ -47,7 +47,7 @@ button.next, button.primary { display: block; min-height: 48px; margin: 0; paddi
 button.small { min-height: 44px; padding: 8px 16px; border: 1px solid var(--ink); border-radius: var(--r); background: var(--ink); color: var(--sheet); font: inherit; font-size: 14px; cursor: pointer; margin: 4px 4px 4px 0; }
 button.ghost { background: transparent; color: var(--ink); }
 
-/* status words, coloured like stamp ink */
+/* status words */
 .legend { display: flex; gap: 16px; flex-wrap: wrap; margin: 16px 0 8px; font-size: 14px; }
 .st { font-weight: 700; font-size: 14px; white-space: nowrap; }
 .st.green, .legend .g { color: var(--ok); }
@@ -91,15 +91,15 @@ table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12p
 th, td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 th { font-weight: 600; border-bottom: 2px solid var(--ink); }
 
-/* the one bright moment: an entry stamp */
-.stampwrap { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin: 8px 0 24px; }
-.stamp { font-family: "IBM Plex Mono", monospace; display: inline-block; padding: 12px 16px; border: 3px solid currentColor; outline: 1px solid currentColor; outline-offset: 3px; border-radius: 8px; transform: rotate(-5deg); text-align: center; margin: 8px 0 0 8px; opacity: .92; animation: stampin .35s ease-out both; }
-.stamp.green { color: var(--ok); } .stamp.yellow { color: var(--risk); } .stamp.red { color: var(--no); }
-.stamp .s1 { font-size: 14px; }
-.stamp .s2 { font-size: 20px; line-height: 28px; font-weight: 700; margin: 4px 0; }
-.stamp .s3 { font-size: 12px; }
-@keyframes stampin { from { transform: rotate(-5deg) scale(1.4); opacity: 0; } to { transform: rotate(-5deg) scale(1); opacity: .92; } }
-@media (prefers-reduced-motion: reduce) { .stamp { animation: none; } }
+/* the one bright moment: the score ring, filled in the verdict colour */
+.scorehead { display: flex; gap: 24px; align-items: center; margin: 8px 0 24px; padding: 20px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; }
+.scorehead.green { --c: var(--ok); } .scorehead.yellow { --c: var(--risk); } .scorehead.red { --c: var(--no); }
+.gauge { flex: 0 0 auto; width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--p) * 1%), var(--rule) 0); }
+.gauge span { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; background: var(--sheet); font-size: 40px; line-height: 48px; }
+.vlabel { font-size: 28px; line-height: 36px; font-weight: 700; color: var(--c); }
+.vtext { font-size: 18px; line-height: 28px; margin: 4px 0 8px; }
+.scoretext .mflag { width: 20px; height: 15px; vertical-align: -3px; border: 1px solid var(--rule); }
+@media (max-width: 420px) { .scorehead { gap: 16px; padding: 16px; } .gauge { width: 96px; height: 96px; } .gauge span { width: 76px; height: 76px; font-size: 32px; } .vlabel { font-size: 24px; line-height: 32px; } }
 .scoreline .big { font-size: 56px; line-height: 64px; }
 
 .askai { margin: 24px 0; }
@@ -237,9 +237,7 @@ details.sec[open] > summary::after { content: "\2212"; }
 details.sec[open] { padding-bottom: 12px; }
 .secnote { margin-top: 24px; }
 .checklist label { font-weight: 400; font-size: 15px; }
-/* passport page security print: fine wavy lines on the page, guilloche on the cover band */
 .top { background: linear-gradient(120deg, #5e1b2b 0%, #6e2236 45%, #4f2a33 75%, #3f3b2e 100%); }
-.brand::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-right: 8px; vertical-align: -3px; border: 2px solid currentColor; border-radius: 50%; background: radial-gradient(circle, transparent 0 3px, currentColor 3px 4px, transparent 4px); }
 
 details.hype { border: 1px solid var(--rule); border-radius: var(--r); background: var(--sheet); padding: 0 14px; margin: 8px 0 16px; }
 details.hype > summary { cursor: pointer; font-weight: 600; padding: 12px 0; min-height: 44px; }
@@ -247,7 +245,7 @@ details.hype[open] { padding-bottom: 14px; }
 details.hype textarea { min-height: 120px; }
 
 
-/* slow drifting colour wash behind the page, in the passport palette */
+/* slow drifting colour wash behind the page */
 body { position: relative; }
 body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
   background:
@@ -258,3 +256,4 @@ body::before { content: ""; position: fixed; inset: -20%; z-index: -1; pointer-e
   animation: drift 40s ease-in-out infinite alternate; }
 @keyframes drift { 0% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(4%, -3%) rotate(6deg); } 100% { transform: translate(-3%, 4%) rotate(-4deg); } }
 @media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+.nowrap { white-space: nowrap; }

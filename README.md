@@ -41,7 +41,7 @@ The Result screen combines Culture Fit (40%), Market (35%) and Adoption (25%) in
 - **Hype Check.** Founders often go abroad because a post went viral. Paste the comments and the app guesses each comment's language from letters, common words and flag emoji, then shows how many are in the target country's language. "5,000 comments" can turn out to be 2% Polish. No server. For a YouTube link the app loads up to 300 comments itself with the user's own free YouTube API key, which stays in their browser and is never stored in the repo or the share link. TikTok and Instagram need a login to read comments, so there the user pastes them.
 - **Launch checklist.** Every fix, sector rule and selling tip for the chosen pair becomes a tick box, saved in the browser, so the result turns into a to-do list.
 - **Share link without a server.** All answers are packed into the URL (`#s=...`), so a teammate or boss opens the same result. Nothing is stored online.
-- **Passport stamp result**, a Rumelt "fluff word" and "ignored red flag" detector, a PDF summary and a full prompt for Gemini.
+- **A score ring with a plain verdict (Go, Test first, Not now)**, a Rumelt "fluff word" and "ignored red flag" detector, a PDF summary and a full prompt for Gemini.
 
 ## Run
 
@@ -50,7 +50,7 @@ Static site, no build, no server, no keys. Open `index.html`, or use GitHub Page
 ## Files
 
 - `index.html`: questionnaire (3 screens) and the result page
-- `style.css`: passport visa-page look, mobile first
+- `style.css`: styles, mobile first
 - `data.js`: 7 core countries, 18 culture rows, Five Forces, Rogers, sources
 - `data-more.js`: 18 more countries for the same rows
 - `data-more-2.js`: 12 more countries (DK, CZ, AT, CH, BE, PT, GR, RO, HU, BR, MX, SA)
