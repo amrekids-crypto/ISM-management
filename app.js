@@ -182,7 +182,7 @@ function renderCards() {
   CATEGORIES.filter((c) => S.cats.includes(c.id)).forEach((c) => {
     html += `<div class="cathead">${c.name}</div>`;
     const rows = DIMS.filter((d) => d.cat === c.id && weight(d) > 0 && hasData(d));
-    if (!rows.length) html += `<p class="tag">Not relevant for ${esc(sector().name)}.</p>`;
+    if (!rows.length) html += `<p class="tag">${esc(T("Not relevant for {s}.", { s: sector().name }))}</p>`;
     rows.forEach((d) => {
       const st = statusOf(d);
       const key = weight(d) >= 2 ? ` <span class="tag">Key for ${esc(sector().name)}</span>` : "";
@@ -198,8 +198,8 @@ function renderCards() {
   const ds = checkedDims();
   const n = (s) => ds.filter((d) => statusOf(d) === s).length;
   $("cultureScore").innerHTML = `<div>Culture Fit Score</div><div class="big">${cultureScore()}/100</div>
-    <div>${n("green")} acceptable · ${n("yellow")} risky · ${n("red")} not acceptable</div>
-    <h3>Rules for ${esc(sector().name)} in ${COUNTRIES[S.target].name}</h3>${li(sectorTips(), "No extra sector rules on file. Check with the official regulator.")}`;
+    <div>${T("{g} acceptable, {y} risky, {r} not acceptable", { g: n("green"), y: n("yellow"), r: n("red") })}</div>
+    <h3>${esc(T("Rules for {s} in {c}", { s: sector().name, c: COUNTRIES[S.target].name }))}</h3>${li(sectorTips(), "No extra sector rules on file. Check with the official regulator.")}`;
 }
 
 // ---------- step 3 ----------
@@ -227,14 +227,14 @@ function renderMarket() {
 function swotData() {
   const ds = checkedDims();
   const greens = ds.filter((d) => statusOf(d) === "green" && weight(d) > 0).sort((a, b) => weight(b) - weight(a));
-  const O = greens.length ? ["Works like at home: " + greens.slice(0, 4).map((d) => d.title.toLowerCase()).join(", ") + (greens.length > 4 ? ` and ${greens.length - 4} more` : "")] : [];
-  FORCES.filter((f) => S.forces[f.id] <= 2).forEach((f) => O.push(f.low + " (" + f.name.toLowerCase() + ")"));
-  const T = ds.filter((d) => statusOf(d) === "red").slice(0, 4).map((d) => d.title + ": " + d.v[S.target][1]);
+  const O = greens.length ? [trString("Works like at home:") + " " + greens.slice(0, 4).map((d) => trString(d.title).toLowerCase()).join(", ") + (greens.length > 4 ? T(" and {n} more", { n: greens.length - 4 }) : "")] : [];
+  FORCES.filter((f) => S.forces[f.id] <= 2).forEach((f) => O.push(trString(f.low) + " (" + trString(f.name).toLowerCase() + ")"));
+  const Th = ds.filter((d) => statusOf(d) === "red").slice(0, 4).map((d) => trString(d.title) + ": " + d.v[S.target][1]);
   const yl = ds.filter((d) => statusOf(d) === "yellow");
-  const Ty = yl.length ? ["Needs adapting: " + yl.map((d) => d.title.toLowerCase()).join(", ")] : [];
-  FORCES.filter((f) => S.forces[f.id] >= 4).forEach((f) => T.push(f.high + " (" + f.name.toLowerCase() + ")"));
+  const Ty = yl.length ? [trString("Needs adapting:") + " " + yl.map((d) => trString(d.title).toLowerCase()).join(", ")] : [];
+  FORCES.filter((f) => S.forces[f.id] >= 4).forEach((f) => Th.push(trString(f.high) + " (" + trString(f.name).toLowerCase() + ")"));
   const W = [...S.weaknesses, ...Ty];
-  return { S: S.strengths, W, O, T };
+  return { S: S.strengths, W, O, T: Th };
 }
 function li(arr, empty) { return arr.length ? "<ul>" + arr.map((x) => `<li>${esc(x)}</li>`).join("") + "</ul>" : `<p class="tag">${empty}</p>`; }
 function renderStrategy() {
@@ -248,7 +248,7 @@ function renderStrategy() {
   const ST = reds.slice(0, 2).map((x) => FIX[x.id]).filter(Boolean);
   const WO = S.weaknesses.slice(0, 2).map((x) => WEAK_MOVE[x]).filter(Boolean);
   const alt = closestMarket();
-  const WT = S.weaknesses.length && reds.length >= 2 ? [`${reds.length} red rows plus ${S.weaknesses.length} weak spot(s): keep the test tiny, or compare with ${COUNTRIES[alt.code].name} (culture fit ${alt.score}).`] : [];
+  const WT = S.weaknesses.length && reds.length >= 2 ? [T("{r} red rows plus {w} weak spot(s): keep the test tiny, or compare with {c} (culture fit {f}).", { r: reds.length, w: S.weaknesses.length, c: COUNTRIES[alt.code].name, f: alt.score })] : [];
   $("tows").innerHTML = `<div><h4>SO: use strengths on opportunities</h4>${li(SO, "Pick strengths in question 1")}</div>
     <div><h4>ST: use strengths to block threats</h4>${li(ST, "No red rows to block")}</div>
     <div><h4>WO: fix weaknesses with opportunities</h4>${li(WO, "Pick weaknesses in question 1")}</div>
@@ -266,11 +266,11 @@ function renderRumelt() {
   const acts = S.actions.split("\n").filter((x) => x.trim());
   if (acts.length < 2) problems.push("Fewer than 2 concrete actions.");
   const fluff = FLUFF.filter((f) => all.includes(f));
-  if (fluff.length) problems.push(`Fluff words found: ${fluff.join(", ")}. Rumelt calls this bad strategy.`);
+  if (fluff.length) problems.push(T("Fluff words found: {w}. Rumelt calls this bad strategy.", { w: fluff.join(", ") }));
   const STOP = ["people", "rules", "prices", "packs", "makes", "decision", "local", "methods", "shop", "labels", "support", "customer", "market"];
   const keys = (d) => [d.id, ...d.title.toLowerCase().replace(/[^a-z ]/g, " ").split(" ").filter((w) => w.length > 4 && !STOP.includes(w)).map((w) => w.slice(0, 6))];
   const ignored = reds.filter((d) => !keys(d).concat(KW[d.id] || []).some((k) => all.includes(k)));
-  if (reds.length && ignored.length === reds.length) problems.push(`Your plan ignores all ${reds.length} red cards (e.g. "${reds[0].title}").`);
+  if (reds.length && ignored.length === reds.length) problems.push(T("Your plan ignores all {n} red rows (e.g. \"{t}\").", { n: reds.length, t: reds[0].title }));
   const cls = problems.length === 0 ? "green" : problems.length <= 2 ? "yellow" : "red";
   const head = cls === "green" ? "Good strategy: diagnosis, policy and actions fit together." : cls === "yellow" ? "Weak strategy: fix these first." : "Bad strategy (Rumelt): this is a hunch, not a plan.";
   $("rumelt").className = "verdict " + cls;
@@ -325,16 +325,16 @@ function testVerdict() {
   const weak = last2.length === 2 && last2.every((w) => w.result < S.targetWeek * 0.5);
   const changes = S.log.filter((w) => /chang|switch|add|drop|mov|new|pivot|stop|start|replac|tri|test/i.test(w.note)).length;
   const lastHit = S.log[S.log.length - 1].result >= S.targetWeek;
-  if (spent >= S.budget && lastHit) return { cls: "yellow", txt: `Budget used up (€${spent} of €${S.budget}), but the last week hit the target. Decide on purpose whether to raise the budget: don't let sunk costs decide (escalation of commitment).` };
-  if (spent >= S.budget) return { cls: "red", txt: `Budget cap hit (€${spent} of €${S.budget}). Stop rule says: stop and review. Don't escalate commitment.` };
+  if (spent >= S.budget && lastHit) return { cls: "yellow", txt: T("Budget used up (€{s} of €{b}), but the last week hit the target. Decide on purpose whether to raise the budget: don't let sunk costs decide (escalation of commitment).", { s: spent, b: S.budget }) };
+  if (spent >= S.budget) return { cls: "red", txt: T("Budget cap hit (€{s} of €{b}). Stop rule says: stop and review. Don't escalate commitment.", { s: spent, b: S.budget }) };
   if (weak) return { cls: "red", txt: "Two weeks in a row below 50% of target. Stop rule says: stop or change the plan." };
-  if (S.log.length >= S.weeks && !lastHit) return { cls: "red", txt: `The planned ${S.weeks}-week test is over and the target was not reached. Decide now: stop, or write a new plan. Don't just keep going.` };
-  if (lastHit && changes) return { cls: "green", txt: `Emergent strategy is working: you changed course ${changes} time(s) and the last week hit the target. Write the new plan down: it becomes your deliberate strategy.` };
+  if (S.log.length >= S.weeks && !lastHit) return { cls: "red", txt: T("The planned {w}-week test is over and the target was not reached. Decide now: stop, or write a new plan. Don't just keep going.", { w: S.weeks }) };
+  if (lastHit && changes) return { cls: "green", txt: T("Emergent strategy is working: you changed course {n} time(s) and the last week hit the target. Write the new plan down: it becomes your deliberate strategy.", { n: changes }) };
   if (lastHit) return { cls: "green", txt: "Deliberate strategy on track: the plan works as written." };
-  return { cls: "yellow", txt: `Below target, still within budget (€${spent} of €${S.budget}). Keep testing, log what you change.` };
+  return { cls: "yellow", txt: T("Below target, still within budget (€{s} of €{b}). Keep testing, log what you change.", { s: spent, b: S.budget }) };
 }
 function renderTest() {
-  $("compVal").innerHTML = `<b>${(1 + (cultureScore() / 100) * 4).toFixed(1)} / 5</b> from Culture Fit ${cultureScore()}/100`;
+  $("compVal").innerHTML = `<b>${(1 + (cultureScore() / 100) * 4).toFixed(1)} / 5</b>`;
   const a = adoptionScore();
   $("adoption").innerHTML = `<div>Adoption Potential (Rogers)</div><div class="big">${a}/100</div><div>${a >= 65 ? "Likely to spread fast among early adopters." : a >= 40 ? "Will spread slowly; make it easier to try." : "Hard to adopt; rethink the product for this market."}</div>`;
   let spent = 0;
@@ -349,14 +349,14 @@ function renderTest() {
 
 // ---------- result ----------
 function nextStep(cls, reds) {
-  const why = reason().advice ? `You picked ${COUNTRIES[S.target].name} because ${reason().short}. ` + reason().advice.replace("{T}", COUNTRIES[S.target].name) : "";
+  const why = reason().advice ? T("You picked {c} because {r}.", { c: COUNTRIES[S.target].name, r: reason().short }) + " " + T(reason().advice, { T: COUNTRIES[S.target].name }) : "";
   const alt = closestMarket();
-  const altTxt = alt.code !== S.target ? ` For comparison: ${COUNTRIES[alt.code].name} has the best culture fit for you (${alt.score}).` : "";
+  const altTxt = alt.code !== S.target ? " " + T("For comparison: {c} has the best culture fit for you ({f}).", { c: COUNTRIES[alt.code].name, f: alt.score }) : "";
   const first = reds[0] ? FIX[reds[0].id] : "Prepare the shop and ads in the local language.";
-  const step = cls === "red" ? `Don't spend money here yet.${altTxt}`
-    : cls === "yellow" ? `First: ${first} Then run your €${S.budget}, ${S.weeks}-week test aimed at early adopters and follow the stop rule.${altTxt}`
-    : `Run your €${S.budget}, ${S.weeks}-week test now and log every week below.`;
-  return (why ? `<p><b>About your reason.</b> ${esc(why)}</p>` : "") + `<p>${esc(step)}</p>`;
+  const step = cls === "red" ? trString("Don't spend money here yet.") + altTxt
+    : cls === "yellow" ? T("First: {f} Then run your €{b}, {w}-week test aimed at early adopters and follow the stop rule.", { f: first, b: S.budget, w: S.weeks }) + altTxt
+    : T("Run your €{b}, {w}-week test now and log every week below.", { b: S.budget, w: S.weeks });
+  return (why ? `<p><b>${trString("About your reason.")}</b> ${esc(why)}</p>` : "") + `<p>${esc(step)}</p>`;
 }
 function renderResult() {
   const c = cultureScore(), m = marketScore(), a = adoptionScore();
@@ -370,12 +370,12 @@ function renderResult() {
   if (reason().hunch && cls === "green") { verdict = "Test small before spending more"; cls = "yellow"; }
   const byKey = (a, b) => (weight(b) - weight(a)) || ((a.id === "sunday") - (b.id === "sunday"));
   const ordered = [...reds.sort(byKey), ...yell.sort(byKey)];
-  const fixes = [...ordered.filter((d) => d.id !== "sunday"), ...ordered.filter((d) => d.id === "sunday")].slice(0, 3).map((d) => `${d.title}: ${d.v[S.target][1]}`);
+  const fixes = [...ordered.filter((d) => d.id !== "sunday"), ...ordered.filter((d) => d.id === "sunday")].slice(0, 3).map((d) => `${trString(d.title)}: ${d.v[S.target][1]}`);
   const tv = testVerdict();
   const stampWord = { green: "Admitted", yellow: "Admitted for testing", red: "Entry refused" }[cls];
   const today = new Date().toISOString().slice(0, 10);
   $("result").innerHTML = `<div class="stampwrap">
-      <div class="stamp ${cls}"><div class="s1">${S.home} → ${S.target}</div><div class="s2">${stampWord}</div><div class="s3">${today} · score ${total}</div></div>
+      <div class="stamp ${cls}"><div class="s1">${S.home} → ${S.target}</div><div class="s2">${trString(stampWord)}</div><div class="s3">${today} · ${T("score {n}", { n: total })}</div></div>
       <div class="scoreline"><div class="big">${total}<span class="tag"> / 100</span></div><div>${verdict}</div></div>
     </div>
     <div class="bar"><span class="lbl">Culture fit (40%)</span><span class="track"><span class="fill" style="display:block;width:${c}%;background:var(--ink)"></span></span><span>${c}</span></div>
@@ -384,7 +384,7 @@ function renderResult() {
     ${S.forcesTouched ? "" : `<p class="tag">The market score uses default answers. Move the sliders in question 2 for a real score.</p>`}
     <h2>Your next step</h2><div class="verdict ${cls}">${nextStep(cls, reds)}</div>
     <h2>3 things to change before launch</h2>${li(fixes, "Nothing major. Still run a small test.")}
-    <h2>Sector rules: ${esc(sector().name)}</h2>${li(sectorTips(), "No extra sector rules on file.")}
+    <h2>${esc(T("Sector rules: {s}", { s: sector().name }))}</h2>${li(sectorTips(), "No extra sector rules on file.")}
     <h2>Strategy check (Rumelt)</h2><p class="tag">A good strategy has a diagnosis, a guiding policy and coherent actions.</p><div class="verdict ${$("rumelt").className.split(" ")[1] || ""}">${$("rumelt").innerHTML}</div>
     <h2>Test so far</h2><div class="verdict ${tv ? tv.cls : ""}">${tv ? tv.txt : "No test weeks logged yet."}</div>`;
 }

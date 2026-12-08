@@ -1,6 +1,8 @@
 // Language switch: English is the source. Text nodes and placeholders are swapped by exact match
 // with the dictionaries in i18n-lt.js and i18n-ru.js. Anything without a translation stays in English.
 const I18N = { lt: {}, ru: {} };
+Object.assign(I18N.lt, { "Admitted": "Įleista", "Admitted for testing": "Įleista testui", "Entry refused": "Atsisakyta įleisti", "score {n}": "balas {n}" });
+Object.assign(I18N.ru, { "Admitted": "Въезд разрешён", "Admitted for testing": "Въезд на тест", "Entry refused": "Во въезде отказано", "score {n}": "балл {n}" });
 const LANG_KEY = "culturefit-lang";
 let LANG = localStorage.getItem(LANG_KEY) || "en";
 const I18N_PATTERNS = {
@@ -37,3 +39,9 @@ function translatePage(root) {
   document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === LANG));
 }
 function setLang(l) { LANG = l; localStorage.setItem(LANG_KEY, l); if (typeof renderAll === "function") renderAll(); translatePage(); }
+// translate a template with {name} slots; slot values are translated too (country and sector names)
+function T(tpl, vars) {
+  let s = trString(tpl);
+  for (const k in vars || {}) s = s.split("{" + k + "}").join(typeof vars[k] === "string" ? trString(vars[k]) : vars[k]);
+  return s;
+}
