@@ -1,8 +1,8 @@
 // Language switch: English is the source. Text nodes and placeholders are swapped by exact match
 // with the dictionaries in i18n-lt.js and i18n-ru.js. Anything without a translation stays in English.
 const I18N = { lt: {}, ru: {} };
-Object.assign(I18N.lt, { "Admitted": "Įleista", "Admitted for testing": "Įleista testui", "Entry refused": "Atsisakyta įleisti", "score {n}": "balas {n}" });
-Object.assign(I18N.ru, { "Admitted": "Въезд разрешён", "Admitted for testing": "Въезд на тест", "Entry refused": "Во въезде отказано", "score {n}": "балл {n}" });
+Object.assign(I18N.lt, { "Admitted": "Įleista", "Admitted for testing": "Įleista testui", "Entry refused": "Atsisakyta įleisti", "score {n}": "balas {n}", "Average market: you need a clear edge.": "Vidutinė rinka: reikia aiškaus pranašumo." });
+Object.assign(I18N.ru, { "Admitted": "Въезд разрешён", "Admitted for testing": "Въезд на тест", "Entry refused": "Во въезде отказано", "score {n}": "балл {n}", "Average market: you need a clear edge.": "Средний рынок: нужно явное преимущество." });
 const LANG_KEY = "culturefit-lang";
 let LANG = localStorage.getItem(LANG_KEY) || "en";
 const I18N_PATTERNS = {
