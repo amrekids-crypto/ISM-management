@@ -81,6 +81,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | Result page reordered: next step, 3 fixes and the checklist first; sector rules and selling tips live in the checklist; detailed model sections fold open on tap | app.js, index.html, style.css, i18n-fixes.js | 09:35 UTC |
 
+| Claude (session A) | Result shows the test verdict only once weeks are logged; example removed | app.js | 09:36 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.
