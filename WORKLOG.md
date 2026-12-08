@@ -20,17 +20,21 @@ Steps in the app: 1 Setup → 2 Culture check (PESTEL tags) → 3 Five Forces + 
 
 | Who | Task | Files | Started |
 |---|---|---|---|
-| Claude (session A) | README. Pages must be turned on by a human (Settings → Pages) | README.md | 07:42 UTC |
+| Claude (session A) | Turn on GitHub Pages: a human must do it (Settings → Pages → main, root) | - | 07:35 UTC |
 
 ## Done
 
 | Who | What | Files | Time |
 |---|---|---|---|
-| Claude (session A) | Data for 7 countries (LT, LV, PL, DE, US, JP, UAE), 18 culture rows in 6 categories, with sources | data.js | 07:18 UTC |
-| Claude (session A) | Page layout for all 6 steps, mobile-first styles | index.html, style.css | 07:20 UTC |
-| Claude (session A) | Created this WORKLOG and AI rules (AGENTS.md, CLAUDE.md) | WORKLOG.md, AGENTS.md, CLAUDE.md | 07:22 UTC |
-| Claude (session A) | app.js: all 6 steps work, scores, SWOT/TOWS, Rumelt check, Rogers curve, Mintzberg log, Result | app.js | 07:38 UTC |
-| Claude (session A) | "Ask AI (Gemini)" button on Result: copies a full prompt and opens Gemini | app.js, index.html, style.css | 07:40 UTC |
+| Claude (session A) | Data for 7 countries (LT, LV, PL, DE, US, JP, UAE), 18 culture rows in 6 categories, with sources | data.js | 07:16 UTC |
+| Claude (session A) | Page layout for all 6 steps, mobile-first styles | index.html, style.css | 07:17 UTC |
+| Claude (session A) | Created this WORKLOG and AI rules (AGENTS.md, CLAUDE.md) | WORKLOG.md, AGENTS.md, CLAUDE.md | 07:18 UTC |
+| Claude (session A) | app.js: all 6 steps work, scores, SWOT/TOWS, Rumelt check, Rogers curve, Mintzberg log, Result | app.js | 07:22 UTC |
+| Claude (session A) | "Ask AI (Gemini)" button on Result: copies a full prompt and opens Gemini | app.js, index.html, style.css | 07:24 UTC |
+
+| Claude (session A) | README.md | README.md | 07:26 UTC |
+| Claude (session A) | Redesign: passport/visa-page look, entry stamp on Result, IBM Plex, no emoji or gradients | style.css, index.html, app.js, data.js | 07:34 UTC |
+| Claude (session A) | Moved code to branch main | - | 07:35 UTC |
 
 ## Free tasks (claim one by moving it to "In progress")
 

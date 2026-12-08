@@ -9,7 +9,7 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand">CultureFit <span>Go or No-Go</span></div>
+  <div class="brand">CultureFit</div>
   <div class="pair" id="pairLabel"></div>
 </header>
 
@@ -44,7 +44,7 @@
     <div class="chips" id="strengths"></div>
     <h3>Your weaknesses</h3>
     <div class="chips" id="weaknesses"></div>
-    <button class="next" data-go="2">Check the culture →</button>
+    <button class="next" data-go="2">Check the culture</button>
   </section>
 
   <!-- STEP 2 -->
@@ -55,7 +55,7 @@
     <div class="legend"><span class="g">Acceptable</span><span class="y">Risky, adapt</span><span class="r">Not acceptable as is</span></div>
     <div id="cards"></div>
     <div class="scorebox" id="cultureScore"></div>
-    <button class="next" data-go="3">Rate the market →</button>
+    <button class="next" data-go="3">Rate the market</button>
   </section>
 
   <!-- STEP 3 -->
@@ -68,7 +68,7 @@
     <h2>PESTEL from your culture check</h2>
     <p class="lead">Every card above is tagged with one PESTEL letter. Bars show how well the target fits on each.</p>
     <div id="pestel"></div>
-    <button class="next" data-go="4">Build the strategy →</button>
+    <button class="next" data-go="4">Build the strategy</button>
   </section>
 
   <!-- STEP 4 -->
@@ -84,7 +84,7 @@
     <label>Guiding policy: how will you deal with it?<textarea id="policy" rows="2" placeholder="e.g. Start online only, adapt checkout before spending on ads."></textarea></label>
     <label>Coherent actions (one per line)<textarea id="actions" rows="3" placeholder="Add BLIK via payment provider&#10;Translate shop into Polish&#10;Run €300 Instagram test in Warsaw"></textarea></label>
     <div class="verdict" id="rumelt"></div>
-    <button class="next" data-go="5">Plan the test →</button>
+    <button class="next" data-go="5">Plan the test</button>
   </section>
 
   <!-- STEP 5 -->
@@ -116,15 +116,15 @@
     <button id="clearLog" class="small ghost">Clear</button>
     <div id="log"></div>
     <div class="verdict" id="mintz"></div>
-    <button class="next" data-go="6">See the result →</button>
+    <button class="next" data-go="6">See the result</button>
   </section>
 
   <!-- RESULT -->
   <section class="step hidden" id="step6">
-    <h1>Go or No-Go?</h1>
+    <h1>Your entry decision</h1>
     <div id="result"></div>
     <div class="askai">
-      <button id="askAI" class="next">✨ Ask AI (Gemini)</button>
+      <button id="askAI" class="next">Ask Gemini about this result</button>
       <p class="small-note" id="askNote">Copies your full result as a prompt and opens Gemini. Paste it (Ctrl+V / long-press) and press Enter.</p>
       <details><summary>See the prompt</summary><textarea id="aiPrompt" rows="8" readonly></textarea></details>
     </div>
@@ -135,7 +135,7 @@
   </section>
 </main>
 
-<footer>Theory used: PESTEL · Porter's Five Forces · SWOT → TOWS · Rumelt · Mintzberg · Rogers</footer>
+<footer>Built on PESTEL, Porter's Five Forces, SWOT and TOWS, Rumelt's good and bad strategy, Mintzberg's deliberate and emergent strategy, and Rogers' diffusion of innovations.</footer>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

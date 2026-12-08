@@ -82,12 +82,12 @@ function chipGroup(el, items, key, labelFn) {
 function renderCards() {
   let html = "";
   CATEGORIES.filter((c) => S.cats.includes(c.id)).forEach((c) => {
-    html += `<div class="cathead">${c.icon} ${c.name}</div>`;
+    html += `<div class="cathead">${c.name}</div>`;
     DIMS.filter((d) => d.cat === c.id).forEach((d) => {
       const st = statusOf(d);
       html += `<div class="card ${st}">
-        <div class="t"><span>${esc(d.title)} <span class="tag">PESTEL: ${d.pestel}</span></span><span class="badge ${st}">${STATUS_TXT[st]}</span></div>
-        <div class="cmp"><div><b>${C(S.home)} (home)</b>${esc(d.v[S.home][1])}</div><div><b>${C(S.target)}</b>${esc(d.v[S.target][1])}</div></div>
+        <div class="t"><span>${esc(d.title)} <span class="tag">PESTEL: ${d.pestel}</span></span><span class="st ${st}">${STATUS_TXT[st]}</span></div>
+        <div class="cmp"><div><b>${COUNTRIES[S.home].name} (home)</b>${esc(d.v[S.home][1])}</div><div><b>${COUNTRIES[S.target].name}</b>${esc(d.v[S.target][1])}</div></div>
       </div>`;
     });
   });
@@ -114,7 +114,7 @@ function renderMarket() {
     const ds = checkedDims().filter((d) => d.pestel === k);
     if (!ds.length) return `<div class="bar"><span class="lbl">${name}</span><span class="tag">not covered, check it yourself</span></div>`;
     const v = Math.round((ds.reduce((a, d) => a + STATUS_PTS[statusOf(d)], 0) / ds.length) * 100);
-    const col = v >= 70 ? "var(--g)" : v >= 40 ? "var(--y)" : "var(--r)";
+    const col = v >= 70 ? "var(--ok)" : v >= 40 ? "var(--risk)" : "var(--no)";
     return `<div class="bar"><span class="lbl">${name}</span><span class="track"><span class="fill" style="display:block;width:${Math.max(v, 3)}%;background:${col}"></span></span><span>${v}</span></div>`;
   }).join("");
 }
@@ -174,14 +174,14 @@ function renderRumelt() {
 function drawCurve() {
   const pts = [];
   for (let x = 0; x <= 320; x += 4) { const z = (x - 160) / 50; pts.push([x, 125 - 105 * Math.exp(-z * z / 2)]); }
-  const seg = [[0, 60, "#0f5f5c", "Innovators 2.5%"], [60, 110, "#2e8b57", "Early adopters 13.5%"], [110, 160, "#c9c3b5", "Early majority 34%"], [160, 210, "#ddd8cc", "Late majority 34%"], [210, 320, "#ebe7de", "Laggards 16%"]];
+  const seg = [[0, 60, "#5e1b2b", "Innovators 2.5%"], [60, 110, "#8c4a57", "Early adopters 13.5%"], [110, 160, "#c5cec9", "Early majority 34%"], [160, 210, "#d4dbd7", "Late majority 34%"], [210, 320, "#e1e6e3", "Laggards 16%"]];
   let svg = "";
   seg.forEach(([a, b, col]) => {
     const p = pts.filter(([x]) => x >= a && x <= b);
     svg += `<path d="M${a},125 ${p.map(([x, y]) => `L${x},${y.toFixed(1)}`).join(" ")} L${b},125 Z" fill="${col}"/>`;
   });
   svg += `<text x="4" y="138" font-size="8">Innovators</text><text x="66" y="138" font-size="8" font-weight="700">Early adopters</text><text x="128" y="138" font-size="8">Early majority</text><text x="186" y="138" font-size="8">Late majority</text><text x="262" y="138" font-size="8">Laggards</text>`;
-  svg += `<text x="10" y="14" font-size="10" font-weight="700" fill="#0f5f5c">Test target: first 16%</text>`;
+  svg += `<text x="10" y="14" font-size="10" font-weight="700" fill="#5e1b2b">Test target: first 16%</text>`;
   $("curve").innerHTML = svg;
 }
 function initRogers() {
@@ -245,17 +245,21 @@ function renderResult() {
   const reds = checkedDims().filter((d) => statusOf(d) === "red");
   const yell = checkedDims().filter((d) => statusOf(d) === "yellow");
   let verdict, cls;
-  if (total >= 70 && reds.length <= 1) { verdict = "GO: test it"; cls = "green"; }
-  else if (total >= 45) { verdict = "TEST SMALL first"; cls = "yellow"; }
-  else { verdict = "NO-GO for now"; cls = "red"; }
-  if ((S.reason === "trend" || S.reason === "friend") && cls === "green") { verdict = "TEST SMALL first"; cls = "yellow"; }
+  if (total >= 70 && reds.length <= 1) { verdict = "Go: start with a small test"; cls = "green"; }
+  else if (total >= 45) { verdict = "Test small before spending more"; cls = "yellow"; }
+  else { verdict = "No-go for now"; cls = "red"; }
+  if ((S.reason === "trend" || S.reason === "friend") && cls === "green") { verdict = "Test small before spending more"; cls = "yellow"; }
   const fixes = [...reds, ...yell].slice(0, 3).map((d) => `${d.title}: ${d.v[S.target][1]}`);
   const tv = testVerdict();
-  $("result").innerHTML = `<div class="resultbig verdict ${cls}"><div>${C(S.home)} → ${C(S.target)}</div>
-    <div class="big">${total}/100</div><div style="font-size:1.4rem;font-weight:800">${verdict}</div></div>
-    <div class="bar"><span class="lbl">Culture fit (40%)</span><span class="track"><span class="fill" style="display:block;width:${c}%;background:var(--accent)"></span></span><span>${c}</span></div>
-    <div class="bar"><span class="lbl">Market, 5 Forces (35%)</span><span class="track"><span class="fill" style="display:block;width:${m}%;background:var(--accent)"></span></span><span>${m}</span></div>
-    <div class="bar"><span class="lbl">Adoption, Rogers (25%)</span><span class="track"><span class="fill" style="display:block;width:${a}%;background:var(--accent)"></span></span><span>${a}</span></div>
+  const stampWord = { green: "Admitted", yellow: "Admitted for testing", red: "Entry refused" }[cls];
+  const today = new Date().toISOString().slice(0, 10);
+  $("result").innerHTML = `<div class="stampwrap">
+      <div class="stamp ${cls}"><div class="s1">${S.home} → ${S.target}</div><div class="s2">${stampWord}</div><div class="s3">${today} · score ${total}</div></div>
+      <div class="scoreline"><div class="big">${total}<span class="tag"> / 100</span></div><div>${verdict}</div></div>
+    </div>
+    <div class="bar"><span class="lbl">Culture fit (40%)</span><span class="track"><span class="fill" style="display:block;width:${c}%;background:var(--ink)"></span></span><span>${c}</span></div>
+    <div class="bar"><span class="lbl">Market, Five Forces (35%)</span><span class="track"><span class="fill" style="display:block;width:${m}%;background:var(--ink)"></span></span><span>${m}</span></div>
+    <div class="bar"><span class="lbl">Adoption, Rogers (25%)</span><span class="track"><span class="fill" style="display:block;width:${a}%;background:var(--ink)"></span></span><span>${a}</span></div>
     <h2>3 things to change before launch</h2>${li(fixes, "Nothing major. Still run a small test.")}
     <h2>Strategy check</h2><div class="verdict ${$("rumelt").className.split(" ")[1] || ""}">${$("rumelt").innerHTML}</div>
     <h2>Test so far</h2><div class="verdict ${tv ? tv.cls : ""}">${tv ? tv.txt : "No test weeks logged yet."}</div>`;
@@ -291,7 +295,7 @@ function go(n) {
   window.scrollTo(0, 0);
 }
 function renderAll() {
-  $("pairLabel").textContent = COUNTRIES[S.home].flag + " → " + COUNTRIES[S.target].flag;
+  $("pairLabel").textContent = S.home + " → " + S.target;
   renderCards(); renderMarket(); renderStrategy(); renderTest(); renderResult();
   if ($("aiPrompt")) $("aiPrompt").value = aiPrompt();
 }
@@ -311,6 +315,6 @@ $("reset").onclick = () => { if (confirm("Clear all answers?")) { localStorage.r
 $("sources").innerHTML = SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("");
 
 initSetup();
-chipGroup("cats", CATEGORIES, "cats", (c) => c.icon + " " + c.name);
+chipGroup("cats", CATEGORIES, "cats", (c) => c.name);
 initForces(); initRogers(); drawCurve();
 renderAll(); go(S.step || 1);

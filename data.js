@@ -13,12 +13,12 @@ const COUNTRIES = {
 };
 
 const CATEGORIES = [
-  { id: "symbols", name: "Colours & symbols", icon: "🎨", pestel: "S" },
-  { id: "meetings", name: "Meetings & communication", icon: "🤝", pestel: "S" },
-  { id: "workers", name: "Workers & HR", icon: "👷", pestel: "L" },
-  { id: "payments", name: "Payments & shopping", icon: "💳", pestel: "E" },
-  { id: "law", name: "Marketing & law", icon: "⚖️", pestel: "L" },
-  { id: "calendar", name: "Calendar & seasons", icon: "📅", pestel: "S" }
+  { id: "symbols", name: "Colours & symbols", pestel: "S" },
+  { id: "meetings", name: "Meetings & communication", pestel: "S" },
+  { id: "workers", name: "Workers & HR", pestel: "L" },
+  { id: "payments", name: "Payments & shopping", pestel: "E" },
+  { id: "law", name: "Marketing & law", pestel: "L" },
+  { id: "calendar", name: "Calendar & seasons", pestel: "S" }
 ];
 
 const DIMS = [
