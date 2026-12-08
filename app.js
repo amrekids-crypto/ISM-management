@@ -10,7 +10,7 @@ const defaults = {
   rogers: { advantage: 3, simplicity: 3, trialability: 3, observability: 3 },
   budget: 500, weeks: 4, targetWeek: 10,
   stopRule: "Stop if we reach less than 50% of target for 2 weeks in a row, or spend the full budget.",
-  log: []
+  log: [], done: []
 };
 let S = Object.assign({}, defaults, JSON.parse(localStorage.getItem(KEY) || "{}"));
 // a shared link carries all answers in the URL (#s=...), no server needed
@@ -32,6 +32,7 @@ if (!COUNTRIES[S.home]) S.home = "LT";
 if (!COUNTRIES[S.target] || S.target === S.home) S.target = Object.keys(COUNTRIES).find((k) => k !== S.home);
 S.strengths = (S.strengths || []).filter((x) => STRENGTHS.includes(x));
 S.weaknesses = (S.weaknesses || []).filter((x) => WEAKNESSES.includes(x));
+S.done = Array.isArray(S.done) ? S.done : [];
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const C = (code) => COUNTRIES[code].name;
@@ -458,6 +459,18 @@ function marketMapHtml() {
     return `<div class="bar ${x.k === keep ? "me" : ""}"><span class="lbl"><span class="rk">${i}</span><img class="mflag" src="${flagUrl(x.k)}" alt="">${esc(trString(COUNTRIES[x.k].name))}</span><span class="track"><span class="fill" style="display:block;width:${x.v}%;background:${col}"></span></span><span>${x.v}</span></div>`;
   }).join("") + `</div>`;
 }
+// one list of everything to do before launch, ticks saved in this browser
+function checklistItems() {
+  const d = decision();
+  const rows = [...d.reds, ...d.yell].sort((a, b) => (a.id === "sunday") - (b.id === "sunday")).map((r) => FIX[r.id]).filter(Boolean);
+  return [...new Set([...rows, ...sectorTips(), ...sellingTips(), "Set up the stop rule and log every test week below."])];
+}
+function checklistHtml() {
+  const items = checklistItems(), done = S.done || [];
+  const n = items.filter((x) => done.includes(x)).length;
+  return `<p class="tag">${esc(T("{n} of {m} done. Your ticks are saved in this browser.", { n, m: items.length }))}</p>
+    <ul class="checklist">${items.map((x) => `<li><label><input type="checkbox" data-k="${esc(x)}" ${done.includes(x) ? "checked" : ""}> <span>${esc(trString(x))}</span></label></li>`).join("")}</ul>`;
+}
 function renderResult() {
   const { c, m, a, total, reds, yell, verdict, cls, fixes } = decision();
   const tv = testVerdict();
@@ -476,6 +489,7 @@ function renderResult() {
     <h2>${trString("Market map: all countries for your sector")}</h2><p class="tag">${trString("Culture fit from your home country, with your sector's key rows counted double. Your target is marked.")}</p>${marketMapHtml()}
     <h2>3 things to change before launch</h2>${li(fixes, "Nothing major. Still run a small test.")}
     <h2>${esc(T("Sector rules: {s}", { s: sector().name }))}</h2>${li(sectorTips(), "No extra sector rules on file.")}
+    <h2>${trString("Launch checklist")}</h2>${checklistHtml()}
     <h2>${trString("How you sell")}</h2><p class="tag">${esc(sellLabel(BUYERS, S.buyer))} · ${esc(sellLabel(CHANNELS, S.channel))} · ${esc(sellLabel(PRICES, S.price))}</p>${li(sellingTips(), "Nothing extra for this way of selling.")}
     <h2>Strategy check (Rumelt)</h2><p class="tag">A good strategy has a diagnosis, a guiding policy and coherent actions.</p><div class="verdict ${$("rumelt").dataset.cls || ""}">${$("rumelt").innerHTML}</div>
     <h2>${trString("Your test (Mintzberg)")}</h2>${tv ? `<div class="verdict ${tv.cls}">${tv.txt}</div>` : `<div>${testExampleHtml()}</div>`}`;
@@ -537,6 +551,11 @@ $("shareLink").onclick = () => {
   if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => {}, () => {});
   $("askNote").textContent = ok ? "Link copied. Anyone who opens it sees this result with your answers." : url; translatePage($("askNote"));
 };
+$("result").addEventListener("change", (e) => {
+  const k = e.target.dataset && e.target.dataset.k; if (!k) return;
+  S.done = e.target.checked ? [...new Set([...(S.done || []), k])] : (S.done || []).filter((x) => x !== k);
+  save(); renderAll();
+});
 $("logo").onclick = (e) => { e.preventDefault(); go(1); };
 $("reset").onclick = () => { if (confirm(trString("Clear all answers?"))) { localStorage.removeItem(KEY); location.reload(); } };
 $("sources").innerHTML = SOURCES.map(([t, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a></li>`).join("");

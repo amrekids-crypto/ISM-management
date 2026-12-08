@@ -222,3 +222,9 @@ label .ends { display: flex; justify-content: space-between; font-size: 12px; fo
   .curvelab span:nth-child(4)::before { background: #d4dbd7; }
   .curvelab span:nth-child(5)::before { background: #e1e6e3; }
 }
+
+.checklist { list-style: none; padding: 0; margin: 0 0 8px; }
+.checklist li { border-bottom: 1px solid var(--rule); }
+.checklist label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; min-height: 44px; cursor: pointer; }
+.checklist input { width: 20px; height: 20px; margin: 2px 0 0; flex: 0 0 auto; accent-color: var(--cover); }
+.checklist input:checked + span { text-decoration: line-through; color: var(--muted); }

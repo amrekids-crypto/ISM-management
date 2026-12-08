@@ -77,6 +77,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | QA round 2: Rogers labels as a legend (no overlap in LT/RU), plan check and test notes understand RU/LT words, PDF score and 'not covered' layout, gut verdict and market map in PDF and prompt, PDF button keeps language, '(home)' translated, share link no longer overwrites saved answers, home/target swap, phone tabs and test table. FEEDBACK.md copied to main | app.js, summary.js, style.css, index.html, i18n-fixes.js, FEEDBACK.md | 09:22 UTC |
 
+| Claude (session A) | Launch checklist on the result: every fix, sector rule and selling tip as a tick box, saved in the browser, EN/LT/RU | app.js, style.css, i18n-fixes.js | 09:24 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.

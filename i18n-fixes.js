@@ -1,6 +1,9 @@
 // LT and RU for strings found missing in the QA review
 Object.assign(I18N.lt, {
   "(home)": "(jūsų šalis)",
+  "Launch checklist": "Paleidimo sąrašas",
+  "{n} of {m} done. Your ticks are saved in this browser.": "Atlikta {n} iš {m}. Pažymėjimai išsaugomi šioje naršyklėje.",
+  "Set up the stop rule and log every test week below.": "Nustatykite sustojimo taisyklę ir žemiau įrašykite kiekvieną testo savaitę.",
   "You didn't move the market sliders, so the market score uses typical values for your sector.": "Rinkos slankiklių nejudinote, todėl rinkos balas skaičiuojamas pagal įprastas jūsų sektoriaus reikšmes.",
   "Best culture fit:": "Geriausiai tinka kultūriškai:",
   "You are viewing a shared result. Your own saved answers stay as they were until you change something.": "Žiūrite bendrinamą rezultatą. Jūsų išsaugoti atsakymai nepasikeis, kol ką nors nepakeisite.",
@@ -26,6 +29,9 @@ Object.assign(I18N.lt, {
 });
 Object.assign(I18N.ru, {
   "(home)": "(ваша страна)",
+  "Launch checklist": "Чеклист запуска",
+  "{n} of {m} done. Your ticks are saved in this browser.": "Сделано {n} из {m}. Галочки сохраняются в этом браузере.",
+  "Set up the stop rule and log every test week below.": "Задайте правило остановки и записывайте каждую неделю теста ниже.",
   "You didn't move the market sliders, so the market score uses typical values for your sector.": "Вы не двигали ползунки рынка, поэтому оценка рынка считается по типичным значениям для вашего сектора.",
   "Best culture fit:": "Лучше всего подходят по культуре:",
   "You are viewing a shared result. Your own saved answers stay as they were until you change something.": "Вы смотрите чужой результат по ссылке. Ваши сохранённые ответы не изменятся, пока вы что-нибудь не поменяете.",
