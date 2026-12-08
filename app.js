@@ -191,8 +191,28 @@ function initSetup() {
     $(id).value = S[id] || "";
     $(id).addEventListener("input", () => { S[id] = $(id).value; save(); renderAll(); });
   });
+  $("ytKey").value = localStorage.getItem(YT_KEY) || "";
+  $("ytKey").addEventListener("input", () => localStorage.setItem(YT_KEY, $("ytKey").value.trim()));
+  const showSource = () => {
+    const v = videoSource(S.hypeUrl);
+    $("ytBox").classList.toggle("hidden", v.kind !== "youtube");
+    $("hypeNote").textContent = v.kind === "closed" ? "TikTok and Instagram don't let websites read comments without logging in. Open the post, copy the comments and paste them below." : "";
+    translatePage($("hypeNote"));
+  };
+  $("hypeUrl").addEventListener("input", showSource); showSource();
+  $("ytFetch").onclick = async () => {
+    const v = videoSource(S.hypeUrl), key = $("ytKey").value.trim(), btn = $("ytFetch");
+    if (!key) { $("hypeNote").textContent = "Paste your YouTube API key first."; translatePage($("hypeNote")); return; }
+    btn.disabled = true; $("hypeNote").textContent = "Loading comments..."; translatePage($("hypeNote"));
+    try {
+      const list = await fetchYouTubeComments(v.id, key);
+      S.hypeText = list.join("\n"); $("hypeText").value = S.hypeText; save(); renderAll();
+      $("hypeNote").textContent = T("Loaded {n} comments.", { n: list.length });
+    } catch (e) { $("hypeNote").textContent = ytErrorText(e); translatePage($("hypeNote")); }
+    btn.disabled = false;
+  };
   $("hypeDemo").onclick = () => { S.hypeText = HYPE_DEMO; $("hypeText").value = HYPE_DEMO; save(); renderAll(); };
-  $("hypeClear").onclick = () => { S.hypeText = ""; S.hypeUrl = ""; $("hypeText").value = ""; $("hypeUrl").value = ""; save(); renderAll(); };
+  $("hypeClear").onclick = () => { S.hypeText = ""; S.hypeUrl = ""; $("hypeText").value = ""; $("hypeUrl").value = ""; save(); renderAll(); showSource(); };
   $("hypeBox").open = !!S.hypeText || reason().hunch;
   $("reason").addEventListener("input", () => { if (reason().hunch) $("hypeBox").open = true; });
   chipGroup("strengths", STRENGTHS, "strengths");

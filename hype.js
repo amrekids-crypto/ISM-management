@@ -109,3 +109,38 @@ const HYPE_DEMO = [
   "Gdzie można to kupić? Wysyłacie do Polski?", "piękne, ile kosztuje?", "Labai gražu, kur nusipirkti?",
   "c'est trop beau, vous livrez en France ?", "wie viel kostet das?", "bellissimo! 🇮🇹", "😍😍😍", "love it"
 ].join("\n");
+
+// ---------- fetch comments from a link ----------
+// YouTube has an open API (needs a free key that stays in this browser, never in the repo).
+// TikTok and Instagram only show comments to logged-in users, so a website can't read them.
+const YT_KEY = "culturefit-ytkey";
+function videoSource(url) {
+  const u = (url || "").trim();
+  const yt = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if (yt) return { kind: "youtube", id: yt[1] };
+  if (/tiktok\.com|instagram\.com|facebook\.com|fb\.watch|x\.com|twitter\.com/i.test(u)) return { kind: "closed" };
+  return u ? { kind: "other" } : { kind: "none" };
+}
+async function fetchYouTubeComments(id, key, pages = 3) {
+  const out = []; let token = "";
+  for (let i = 0; i < pages; i++) {
+    const url = `https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&maxResults=100&order=relevance&textFormat=plainText&videoId=${id}&key=${encodeURIComponent(key)}${token ? "&pageToken=" + token : ""}`;
+    const r = await fetch(url);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const why = (j.error && j.error.errors && j.error.errors[0] && j.error.errors[0].reason) || "";
+      const e = new Error(why || String(r.status)); e.reason = why; throw e;
+    }
+    (j.items || []).forEach((it) => out.push(it.snippet.topLevelComment.snippet.textOriginal.replace(/\s*\n+\s*/g, " ").trim()));
+    token = j.nextPageToken; if (!token) break;
+  }
+  return out.filter(Boolean);
+}
+function ytErrorText(e) {
+  const r = e.reason || "";
+  if (/commentsDisabled/.test(r)) return "Comments are turned off for this video.";
+  if (/videoNotFound/.test(r)) return "Video not found. Check the link.";
+  if (/quota/i.test(r)) return "The daily YouTube limit for this key is used up. Try again tomorrow or paste the comments.";
+  if (/keyInvalid|badRequest|forbidden|accessNotConfigured|API_KEY/i.test(r) || /^40[03]$/.test(e.message)) return "YouTube didn't accept the key. Check it and that YouTube Data API v3 is turned on for it.";
+  return "Couldn't load comments. Check your internet connection or paste the comments.";
+}

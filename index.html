@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CultureFit: Go or No-Go</title>
 <meta name="description" content="Help a young Lithuanian start-up choose and test its first foreign market.">
-<link rel="stylesheet" href="style.css?v=0957">
+<link rel="stylesheet" href="style.css?v=0958">
 </head>
 <body>
 <header class="top">
@@ -43,7 +43,13 @@
     </label>
     <details class="hype" id="hypeBox"><summary>Check the hype <span class="opt">(optional)</span></summary>
       <p class="hint">Did a TikTok, Instagram or YouTube post give you the idea? Paste its comments here, one per line. We check how many are in the language of your target country.</p>
-      <label>Link to the post <span class="opt">(optional)</span><input id="hypeUrl" placeholder="https://www.tiktok.com/@shop/video/..."></label>
+      <label>Link to the post <span class="opt">(optional)</span><input id="hypeUrl" placeholder="https://www.youtube.com/watch?v=..."></label>
+      <div id="ytBox" class="hidden">
+        <label>YouTube API key <span class="opt">(free, stays in this browser)</span><input id="ytKey" type="password" autocomplete="off" placeholder="AIza..."></label>
+        <p class="hint">Get one in two minutes: <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">Google Cloud</a>, turn on YouTube Data API v3, then Credentials, Create API key.</p>
+        <div class="btnrow"><button id="ytFetch" class="small" type="button">Get comments from YouTube</button></div>
+      </div>
+      <p class="small-note" id="hypeNote" aria-live="polite"></p>
       <label>Comments<textarea id="hypeText" rows="5" placeholder="where can i buy this??&#10;Gdzie można to kupić?"></textarea></label>
       <div class="btnrow"><button id="hypeDemo" class="small ghost" type="button">Try with demo comments</button><button id="hypeClear" class="small ghost" type="button">Clear</button></div>
       <div id="hypeOut"></div>
@@ -157,25 +163,25 @@
 </main>
 
 <footer>Built on PESTEL, Porter's Five Forces, SWOT and TOWS, Rumelt's good and bad strategy, Mintzberg's deliberate and emergent strategy, and Rogers' diffusion of innovations.</footer>
-<script src="i18n.js?v=0957"></script>
-<script src="i18n-lt.js?v=0957"></script>
-<script src="i18n-ru.js?v=0957"></script>
-<script src="i18n-lt-2.js?v=0957"></script>
-<script src="i18n-ru-2.js?v=0957"></script>
-<script src="data.js?v=0957"></script>
-<script src="data-more.js?v=0957"></script>
-<script src="data-more-2.js?v=0957"></script>
-<script src="sectors.js?v=0957"></script>
-<script src="sectors-more.js?v=0957"></script>
-<script src="i18n-sectors-2.js?v=0957"></script>
-<script src="sectors-tips-2.js?v=0957"></script>
-<script src="i18n-countries-2.js?v=0957"></script>
-<script src="selling.js?v=0957"></script>
-<script src="i18n-fixes.js?v=0957"></script>
-<script src="i18n-selling.js?v=0957"></script>
-<script src="hype.js?v=0957"></script>
-<script src="i18n-hype.js?v=0957"></script>
-<script src="summary.js?v=0957"></script>
-<script src="app.js?v=0957"></script>
+<script src="i18n.js?v=0958"></script>
+<script src="i18n-lt.js?v=0958"></script>
+<script src="i18n-ru.js?v=0958"></script>
+<script src="i18n-lt-2.js?v=0958"></script>
+<script src="i18n-ru-2.js?v=0958"></script>
+<script src="data.js?v=0958"></script>
+<script src="data-more.js?v=0958"></script>
+<script src="data-more-2.js?v=0958"></script>
+<script src="sectors.js?v=0958"></script>
+<script src="sectors-more.js?v=0958"></script>
+<script src="i18n-sectors-2.js?v=0958"></script>
+<script src="sectors-tips-2.js?v=0958"></script>
+<script src="i18n-countries-2.js?v=0958"></script>
+<script src="selling.js?v=0958"></script>
+<script src="i18n-fixes.js?v=0958"></script>
+<script src="i18n-selling.js?v=0958"></script>
+<script src="hype.js?v=0958"></script>
+<script src="i18n-hype.js?v=0958"></script>
+<script src="summary.js?v=0958"></script>
+<script src="app.js?v=0958"></script>
 </body>
 </html>
