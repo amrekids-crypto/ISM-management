@@ -227,7 +227,7 @@ function renderMarket() {
 function swotData() {
   const ds = checkedDims();
   const greens = ds.filter((d) => statusOf(d) === "green" && weight(d) > 0).sort((a, b) => weight(b) - weight(a));
-  const O = greens.length ? [trString("Works like at home:") + " " + greens.slice(0, 4).map((d) => trString(d.title).toLowerCase()).join(", ") + (greens.length > 4 ? T(" and {n} more", { n: greens.length - 4 }) : "")] : [];
+  const O = greens.length ? [trString("Works like at home:") + " " + greens.slice(0, 4).map((d) => trString(d.title).toLowerCase()).join(", ") + (greens.length > 4 ? " " + T("and {n} more", { n: greens.length - 4 }) : "")] : [];
   FORCES.filter((f) => S.forces[f.id] <= 2).forEach((f) => O.push(trString(f.low) + " (" + trString(f.name).toLowerCase() + ")"));
   const Th = ds.filter((d) => statusOf(d) === "red").slice(0, 4).map((d) => trString(d.title) + ": " + d.v[S.target][1]);
   const yl = ds.filter((d) => statusOf(d) === "yellow");
