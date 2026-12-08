@@ -102,6 +102,7 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 | Claude (session A) | RU: stamp 'Пробный въезд' instead of 'Въезд на тест'; country names after prepositions reworded ('в стране {T}', 'Ваш выбор: {c}') | i18n.js, i18n-ru-2.js | 10:35 UTC |
 | Claude (session A) | Dropped the passport/entry theme: result is now a score ring with a plain verdict (Go, Test first, Not now), heading 'Your result', no stamp. Same labels in the PDF | app.js, summary.js, style.css, index.html, i18n-fixes.js, README.md | 10:06 UTC |
 | Claude (session A) | README and BUILD_LOG: why Hype Check has no built-in YouTube key (AGENTS.md bans keys in a public repo), so users paste comments or use their own key | README.md, BUILD_LOG.md | 10:09 UTC |
+| Claude (session A) | LT/RU: 534 country notes and sector tips translated (new i18n-notes.js), notes in '3 things', SWOT threats and PDF now translated; RU wording fixes (TOWS, SO/ST/WO/WT, test verdicts, Five Forces line, product field); LT verdict 'Pirmiausia testas' | i18n-notes.js, i18n-ru.js, i18n-ru-2.js, i18n-fixes.js, i18n.js, app.js, summary.js, index.html | 10:23 UTC |
 
 ## Free tasks (claim one by moving it to "In progress")
 
@@ -109,4 +110,3 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 - Add the YouTube link to the hand-in (due 9 Dec 12:00).
 - Test on a phone: every step, every country pair, report bugs here.
 - Video script (2 to 3 min) for tomorrow.
-| Claude (session A) | LT/RU: 534 country notes and sector tips translated (new i18n-notes.js), notes in '3 things', SWOT threats and PDF now translated; RU wording fixes (TOWS, SO/ST/WO/WT, test verdicts, Five Forces line, product field); LT verdict 'Pirmiausia testas' | i18n-notes.js, i18n-ru.js, i18n-ru-2.js, i18n-fixes.js, i18n.js, app.js, summary.js, index.html | 10:23 UTC |
