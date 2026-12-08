@@ -37,6 +37,7 @@ We pasted the hackathon brief into Claude Code and asked: "Need to create a proj
 - The market score silently used default slider values. Now the result says so.
 - The AI wrote estimated times in WORKLOG that were ahead of the real clock; we corrected them from git.
 - A QA review by a second AI (Gemini) found the Rumelt box shown twice, the default sector using average Five Forces values, "Infinity%" when the weekly target was 0 and 20+ untranslated strings. We fixed these before the deadline.
+- Hype Check: we wanted to put our own YouTube API key in the app so it loads comments for every visitor. Our repo rules (AGENTS.md) ban keys in a public repo, since anyone could copy it and use up the daily quota. So we kept two ways: paste the comments, or use your own free key, which stays only in your browser.
 - The AI could not turn on GitHub Pages (no permission); we did it by hand in Settings.
 
 ## Course models inside the app and where the user sees them
