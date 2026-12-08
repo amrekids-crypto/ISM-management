@@ -99,6 +99,8 @@ Flow: 3 question screens (about you; the market: Five Forces + Rogers sliders + 
 
 | Claude (session A) | Hype Check loads YouTube comments by itself (YouTube Data API v3, up to 300 comments, user's own free key kept only in their browser, never in the repo or share link). TikTok/Instagram links get a note to paste comments, since those sites need a login | hype.js, i18n-hype.js, app.js, index.html | 10:30 UTC |
 
+| Claude (session A) | RU: stamp 'Пробный въезд' instead of 'Въезд на тест'; country names after prepositions reworded ('в стране {T}', 'Ваш выбор: {c}') | i18n.js, i18n-ru-2.js | 10:35 UTC |
+
 ## Free tasks (claim one by moving it to "In progress")
 
 - Check facts in `data.js` against official sources (minimum wages 2026, leave days, ad rules). Fix any wrong ones.
